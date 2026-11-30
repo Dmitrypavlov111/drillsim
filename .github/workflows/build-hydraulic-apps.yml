@@ -23,7 +23,8 @@ jobs:
           npm init -y
           npm install -D tailwindcss@3.4.17
           printf "@tailwind base;\n@tailwind components;\n@tailwind utilities;\n" > input.css
-          npx tailwindcss -c <(echo "module.exports = { content: ['./www/index.html'] }") -i input.css -o www/tailwind.min.css --minify
+          echo "module.exports = { content: ['./www/index.html'] };" > tailwind.config.js
+          npx tailwindcss -c tailwind.config.js -i input.css -o www/tailwind.min.css --minify
           python3 - << 'PY'
           import re
           html = open('www/index.html', encoding='utf-8').read()
