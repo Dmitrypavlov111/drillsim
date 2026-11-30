@@ -1,0 +1,2495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Полноценная гидравлическая схема NOV TDS-11SA — Картриджи, пилоты, жиклёры</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #090E1A;
+      color: #E2E8F0;
+      margin: 0;
+      overflow-x: hidden;
+    }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+    /* Hydraulic line styles */
+    .pipe-base { fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.2s ease; }
+    .pipe-pressure { stroke: #EF4444; stroke-width: 4.2; }
+    .pipe-pressure-mid { stroke: #F97316; stroke-width: 3; }
+    .pipe-return { stroke: #3B82F6; stroke-width: 3.5; }
+    .pipe-idle { stroke: #334155; stroke-width: 2.4; }
+
+    /* Dashed pilot & drain lines */
+    .pipe-drain-idle { stroke: #94A3B8; stroke-width: 2.1; stroke-dasharray: 7 5; }
+    .pipe-drain-pilot { stroke: #FBBF24; stroke-width: 2.5; stroke-dasharray: 7 4; }
+    .pipe-drain-active-red { stroke: #F87171; stroke-width: 2; stroke-dasharray: 6 4; }
+    .pipe-drain-active-blue { stroke: #38BDF8; stroke-width: 2; stroke-dasharray: 6 4; }
+
+    /* Animated flow overlays */
+    .flow-overlay {
+      fill: none; stroke-linecap: round; stroke-linejoin: round;
+      pointer-events: none; stroke-dasharray: 7 13; opacity: 0; transition: opacity 0.15s ease;
+    }
+    .flow-overlay.active-red { stroke: #FECACA; stroke-width: 2.1; opacity: 0.95; animation: flowMove 0.72s linear infinite; }
+    .flow-overlay.active-blue { stroke: #BAE6FD; stroke-width: 1.9; opacity: 0.9; animation: flowMove 0.85s linear infinite; }
+    .flow-overlay.active-drain { stroke: #FDE68A; stroke-width: 1.6; stroke-dasharray: 4 9; opacity: 0.95; animation: flowMove 0.65s linear infinite; }
+    .flow-overlay.reverse { animation-direction: reverse; }
+    @keyframes flowMove { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+
+    /* ISO Cartridge & Valve styles */
+    .cart-body { fill: #16223A; stroke: #64748B; stroke-width: 1.8; rx: 5; }
+    .cart-active { fill: #1E293B; stroke: #EF4444; stroke-width: 1.8; rx: 4; }
+    .cart-unload { fill: #14243D; stroke: #3B82F6; stroke-width: 1.8; rx: 4; }
+    .cart-warn { fill: #31151B; stroke: #F59E0B; stroke-width: 2; rx: 4; }
+    .iso-sym { fill: none; stroke: #CBD5E1; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+    .iso-sym-amber { fill: none; stroke: #F59E0B; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+    .manifold-zone { fill: #0E1729; fill-opacity: 0.55; stroke: #1E293B; stroke-width: 1.2; stroke-dasharray: 8 6; rx: 8; }
+    .port-badge { fill: #0B1222; stroke: #475569; stroke-width: 1.1; rx: 3; }
+
+    .inspectable { cursor: pointer; }
+    .inspectable:hover rect, .inspectable:hover circle { stroke: #38BDF8; }
+
+    input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; background: #1E293B; border-radius: 999px; outline: none; }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 15px; height: 15px; border-radius: 50%; background: #38BDF8; cursor: pointer; border: 2px solid #0F172A; }
+    input[type="range"]::-moz-range-thumb { width: 15px; height: 15px; border-radius: 50%; background: #38BDF8; cursor: pointer; border: 2px solid #0F172A; }
+
+    .tab-btn.active, .zoom-btn.active { background-color: #1D4ED8; color: #FFFFFF; border-color: #3B82F6; }
+  
+    .oil-red { stroke: #EF4444; stroke-width: 3.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .oil-blue { stroke: #3B82F6; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .oil-idle { stroke: #334155; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .oil-drain { stroke: #F59E0B; stroke-width: 2; stroke-dasharray: 5 4; fill: none; stroke-linecap: round; }
+    .oil-drain-blue { stroke: #38BDF8; stroke-width: 2; stroke-dasharray: 5 4; fill: none; stroke-linecap: round; }
+    .flow-dots { fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; stroke-dasharray: 6 12; opacity: 0; }
+    .flow-dots.red { stroke: #FECACA; stroke-width: 2; opacity: 0.95; animation: moveFlow 0.7s linear infinite; }
+    .flow-dots.blue { stroke: #BAE6FD; stroke-width: 1.9; opacity: 0.9; animation: moveFlow 0.85s linear infinite; }
+    .flow-dots.amber { stroke: #FDE68A; stroke-width: 1.6; stroke-dasharray: 4 9; opacity: 0.95; animation: moveFlow 0.65s linear infinite; }
+    @keyframes moveFlow { from { stroke-dashoffset: 18; } to { stroke-dashoffset: 0; } }
+    .card-cutaway { background: #111827; border: 1px solid #1F2937; border-radius: 12px; }
+    .clickable-unit { cursor: pointer; }
+    .mode-tab.active { background-color: #1D4ED8; color: #FFFFFF; border-color: #3B82F6; }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Bar -->
+  <header class="bg-slate-900/95 border-b border-slate-800 px-4 py-2.5 sticky top-0 z-20">
+    <div class="max-w-[1720px] mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" id="motorLed"></div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold tracking-tight text-white leading-tight">Полноценная гидросхема NOV TDS-11SA (ISO картриджи и пилотные линии)</h1>
+          <p class="text-[11px] text-slate-400">Все картриджи, обратные клапаны, жиклёры, пилотные/дренажные линии и 12 отказов · Кликни на любой элемент</p>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-300 bg-slate-950/80 border border-slate-800 rounded-lg px-3 py-1">
+        <span class="flex items-center gap-1.5"><span class="inline-block w-4 h-1 bg-red-500 rounded"></span> Напор</span>
+        <span class="flex items-center gap-1.5"><span class="inline-block w-4 h-1 bg-blue-500 rounded"></span> Слив/обратка</span>
+        <span class="flex items-center gap-1.5"><span class="inline-block w-4 h-0 border-t-2 border-dashed border-amber-400"></span> Пилот/дренаж</span>
+        <span class="flex items-center gap-1.5"><span class="mono text-amber-300 font-bold">)(</span> Жиклёр</span>
+        <span class="flex items-center gap-1.5"><span class="mono text-sky-300 font-bold">○◁</span> Обр. клапан</span>
+      </div>
+
+      <!-- Primary Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnMotorToggle" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer">
+          <span id="motorBtnLabel">Двигатель 10 HP: ВКЛ</span>
+        </button>
+        <select id="presetSelect" class="bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1.5 outline-none focus:border-blue-500">
+          <option value="normal">Пресет: Штатная настройка (SM00856)</option>
+          <option value="uv1_max">Пресет: UV1 завёрнут выше RV1</option>
+          <option value="rv1_stuck">Пресет: Залип RV1 в разгрузке</option>
+          <option value="pcc_zero">Пресет: PCC = 0 psi (MV молчит)</option>
+          <option value="cb_one_cyl">Пресет: Отказ правого цилиндра Stand Jump</option>
+          <option value="b5_clog">Пресет: Засор .094" B5 + PRV 1000 psi</option>
+          <option value="cnec_clog">Пресет: Засор CNEC (CR &gt; 100 psi)</option>
+          <option value="sa_dead">Пресет: Пустой аккумулятор SA</option>
+          <option value="cv12_leak">Пресет: Утечка CV1/CV2 (дрейф Float)</option>
+        </select>
+        <button id="btnReset" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">Сброс</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Unified Mode Switcher: ISO Schematic vs Visual Cutaway (same live hydraulic engine!) -->
+  <div class="bg-slate-950/90 border-b border-slate-800 px-4 py-2">
+    <div class="max-w-[1720px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <button data-mode="iso" class="mode-tab active px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-200 transition cursor-pointer">
+          1. Полная ISO-схема (все картриджи, пилоты, жиклёры)
+        </button>
+        <button data-mode="cutaway" class="mode-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+          2. Визуальный разрез манифольда и 6 цилиндров
+        </button>
+        <button data-mode="catalog" class="mode-tab px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 transition cursor-pointer">
+          3. Полный справочник клапанов SM00856 (40+ элементов)
+        </button>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnXray" class="hidden px-3 py-1 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition cursor-pointer">Рентген плиты: ВКЛ</button>
+        <span class="text-[11px] text-slate-400">Оба вида синхронизированы с одной живой моделью клапанов и 12 неисправностей</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- VIEW 1: FULL ISO SCHEMATIC -->
+  <div id="view-iso" class="max-w-[1720px] w-full mx-auto flex-1 flex flex-col gap-3 p-3">
+
+    <!-- Full-Width Schematic + Zoom/Pan + Telemetry -->
+    <div class="w-full flex flex-col gap-2.5">
+
+      <!-- Live Telemetry Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5">
+        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400 flex justify-between"><span>PV</span><span id="badgeUnload" class="text-[9px] px-1 rounded bg-blue-500/20 text-blue-300">UNLOAD</span></div>
+          <div class="mono text-sm font-bold text-white" id="readPV">0 psi</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">SA / P</div>
+          <div class="mono text-sm font-bold text-red-400" id="readSA">2000 psi</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">PF (RV2)</div>
+          <div class="mono text-sm font-bold text-amber-400" id="readPF">400 psi</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">CB / B9</div>
+          <div class="mono text-sm font-bold text-sky-400" id="readCB">1600 psi</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">P1 / B1</div>
+          <div class="mono text-sm font-bold text-slate-200" id="readB1">0 psi</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">B5 / CR</div>
+          <div class="mono text-sm font-bold text-slate-200" id="readB5">0 / 0</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">B8 / C4</div>
+          <div class="mono text-sm font-bold text-slate-200" id="readB8">0 psi</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5">
+          <div class="text-[10px] text-slate-400">Ток / Масло</div>
+          <div class="mono text-sm font-bold text-emerald-400" id="readAmps">6.2 A · 42°C</div>
+        </div>
+      </div>
+
+      <!-- View Focus / Zoom Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5">
+        <span class="text-[11px] font-semibold text-slate-300">Фокус схемы (увеличить блок):</span>
+        <div class="flex flex-wrap gap-1">
+          <button data-view="all" class="zoom-btn active px-2.5 py-1 rounded text-[11px] font-semibold border border-slate-700 bg-slate-800 text-slate-200 cursor-pointer">Вся схема</button>
+          <button data-view="hpu" class="zoom-btn px-2.5 py-1 rounded text-[11px] font-semibold border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">HPU · RV1 · UV1 · PF</button>
+          <button data-view="cb" class="zoom-btn px-2.5 py-1 rounded text-[11px] font-semibold border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">Тормоз · Противовес · Pre-Fill</button>
+          <button data-view="sp" class="zoom-btn px-2.5 py-1 rounded text-[11px] font-semibold border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">RLA · Shot Pin · CNEC · Clamp</button>
+          <button data-view="lt" class="zoom-btn px-2.5 py-1 rounded text-[11px] font-semibold border border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">IBOP · Link Tilt (LB6/CB6/CV1-2)</button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btnZoomOut" class="px-2.5 py-1 rounded text-xs font-bold border border-slate-700 bg-slate-800 hover:bg-slate-700 text-white cursor-pointer" title="Уменьшить">−</button>
+          <span id="lblZoomPct" class="mono text-[11px] text-sky-300 w-11 text-center">100%</span>
+          <button id="btnZoomIn" class="px-2.5 py-1 rounded text-xs font-bold border border-slate-700 bg-slate-800 hover:bg-slate-700 text-white cursor-pointer" title="Увеличить">+</button>
+          <span class="text-[10px] text-slate-400 hidden sm:inline">Колёсико = зум · Зажать ЛКМ = двигать</span>
+        </div>
+      </div>
+
+      <!-- FULL ISO SCHEMATIC SVG (FULL WIDTH + CAD ZOOM & PAN) -->
+      <div id="svgStage" class="bg-slate-950 border border-slate-700 rounded-xl p-1.5 relative overflow-hidden cursor-grab active:cursor-grabbing" style="height: clamp(500px, 66vh, 760px);">
+        <svg id="hydraulicSvg" viewBox="0 0 1620 920" preserveAspectRatio="xMidYMid meet" class="w-full h-full block select-none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="techGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+              <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1E293B" stroke-width="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="1620" height="920" fill="#090E1A" rx="8"/>
+          <rect width="1620" height="920" fill="url(#techGrid)" rx="8"/>
+
+          <!-- ==================== MANIFOLD ZONE FRAMES ==================== -->
+          <rect x="292" y="160" width="292" height="390" class="manifold-zone"/>
+          <text x="304" y="178" fill="#CBD5E1" font-size="11.5" class="mono">БЛОК ПИТАНИЯ И РАЗГРУЗКИ (PV / SA / RV1 / UV1)</text>
+
+          <rect x="610" y="140" width="994" height="450" class="manifold-zone"/>
+          <text x="622" y="158" fill="#CBD5E1" font-size="11.5" class="mono">ГЛАВНЫЙ ГИДРОМАНИФОЛЬД — КАРТРИДЖИ, СОЛЕНОИДЫ D03, ПИЛОТНЫЕ И ДРЕНАЖНЫЕ ЛИНИИ</text>
+
+          <!-- ==================== COMMON RETURN BUS (BLUE) & DRAIN BUS (DASHED) ==================== -->
+          <path id="pTankBus" class="pipe-base pipe-return" d="M 1592 854 L 256 854"/>
+          <path id="fTankBus" class="flow-overlay active-blue" d="M 1592 854 L 256 854"/>
+
+          <!-- Dedicated Case/Pilot Drain Header (Dashed) -->
+          <path id="pDrainBus" class="pipe-base pipe-drain-idle" d="M 1574 878 L 256 878"/>
+          <path id="fDrainBus" class="flow-overlay" d="M 1574 878 L 256 878"/>
+          <text x="390" y="894" fill="#CBD5E1" font-size="11.5" class="mono">ОТДЕЛЬНАЯ ДРЕНАЖНАЯ МАГИСТРАЛЬ (DR / P4 UV1 / ДРЕНАЖИ РЕДУКТОРОВ И МОТОРА RLA) → БАК</text>
+
+          <!-- Return Filter 6 um -->
+          <g class="inspectable" data-info="return_filter">
+            <rect x="272" y="836" width="60" height="34" class="cart-body"/>
+            <line x1="284" y1="853" x2="320" y2="853" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="302" y="849" fill="#93C5FD" font-size="10.5" font-weight="600" text-anchor="middle">Фильтр</text>
+            <text x="302" y="864" fill="#CBD5E1" font-size="10.0" class="mono" text-anchor="middle">6 µm</text>
+          </g>
+
+          <!-- ==================== HYDRAULIC TANK ==================== -->
+          <g class="inspectable" data-info="tank">
+            <rect x="18" y="792" width="238" height="106" rx="8" fill="#0F172A" stroke="#3B82F6" stroke-width="1.8"/>
+            <rect x="24" y="838" width="226" height="54" rx="4" fill="#1D4ED8" fill-opacity="0.28"/>
+            <text x="137" y="816" fill="#93C5FD" font-size="13.0" font-weight="700" text-anchor="middle">ГИДРОБАК (TANK · T1 · DR)</text>
+            <text x="137" y="868" fill="#60A5FA" font-size="12.5" class="mono" text-anchor="middle" id="svgOilTemp">Масло: 42°C · Уровень OK</text>
+          </g>
+
+          <!-- Suction Line Tank -> Dual Pump -->
+          <path id="pSuction" class="pipe-base pipe-return" d="M 88 792 L 88 616"/>
+          <path id="fSuction" class="flow-overlay active-blue" d="M 88 792 L 88 616"/>
+
+          <!-- ==================== 10 HP AC MOTOR + VARIABLE PUMP (PV) + FIXED PUMP (PF) ==================== -->
+          <g class="inspectable" data-info="motor_pump">
+            <rect x="18" y="454" width="144" height="162" class="cart-body"/>
+            <text x="90" y="472" fill="#E2E8F0" font-size="12.5" font-weight="700" text-anchor="middle">AC ДВИГАТЕЛЬ 10 HP</text>
+            <!-- Variable pump ISO symbol (circle + diagonal arrow + compensator dashed pilot) -->
+            <circle cx="90" cy="512" r="24" fill="#0F172A" stroke="#10B981" stroke-width="2.2"/>
+            <g id="motorBlades" transform="translate(90,512)">
+              <line x1="-15" y1="0" x2="15" y2="0" stroke="#34D399" stroke-width="2.2"/>
+              <line x1="0" y1="-15" x2="0" y2="15" stroke="#34D399" stroke-width="2.2"/>
+            </g>
+            <line x1="62" y1="536" x2="118" y2="488" stroke="#F59E0B" stroke-width="1.6"/>
+            <polygon points="118,488 110,489 114,496" fill="#F59E0B"/>
+            <!-- Fixed pump ISO symbol below on same shaft -->
+            <line x1="90" y1="536" x2="90" y2="554" stroke="#94A3B8" stroke-width="2"/>
+            <circle cx="90" cy="574" r="18" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
+            <polygon points="90,558 84,568 96,568" fill="#FBBF24"/>
+            <text x="90" y="606" fill="#FBBF24" font-size="11.5" class="mono" text-anchor="middle" id="svgCompLabel">Компенс.: пик 800 psi</text>
+          </g>
+          <!-- Pump compensator dashed pilot feedback from PV -->
+          <path id="pCompPilot" class="pipe-base pipe-drain-pilot" d="M 196 512 L 196 472 L 162 472"/>
+
+          <!-- ==================== BRANCH B: LUBE CIRCUIT (PF / RV2 / 3.0 in3/rev) ==================== -->
+          <path id="pPFLine" class="pipe-base pipe-pressure-mid" d="M 162 574 L 298 574 L 298 636 L 368 636"/>
+          <path id="fPFLine" class="flow-overlay active-red" d="M 162 574 L 298 574 L 298 636 L 368 636"/>
+          <rect x="186" y="548" width="76" height="20" class="port-badge"/>
+          <text x="224" y="561" fill="#FBBF24" font-size="11.5" class="mono" text-anchor="middle" id="svgPFBadge">PF: 400</text>
+
+          <!-- RV2 Cartridge (T-10A) + Pilot line from PF -->
+          <path id="pRV2Pilot" class="pipe-base pipe-drain-pilot" d="M 298 614 L 250 614 L 250 678 L 266 678"/>
+          <path id="pRV2Relief" class="pipe-base pipe-return" d="M 298 636 L 298 854"/>
+          <path id="fRV2Relief" class="flow-overlay" d="M 298 636 L 298 854"/>
+          <g class="inspectable" data-info="rv2">
+            <rect x="266" y="656" width="78" height="48" class="cart-body"/>
+            <!-- ISO relief arrow + spring -->
+            <path d="M 278 670 L 292 670 L 292 690 M 287 684 L 292 690 L 297 684" class="iso-sym"/>
+            <path d="M 332 666 L 336 671 L 328 676 L 336 681 L 328 686 L 332 691" class="iso-sym-amber"/>
+            <text x="305" y="672" fill="#FBBF24" font-size="11.5" font-weight="700" text-anchor="middle">RV2</text>
+            <text x="305" y="685" fill="#CBD5E1" font-size="10.0" class="mono" text-anchor="middle">T-10A</text>
+            <text x="305" y="698" fill="#CBD5E1" font-size="11.0" class="mono" text-anchor="middle" id="svgRV2Val">400 psi</text>
+          </g>
+
+          <!-- Lube Motor 3.0 in3/rev -->
+          <g class="inspectable" data-info="lube_motor">
+            <rect x="368" y="606" width="166" height="64" class="cart-body"/>
+            <circle cx="398" cy="638" r="16" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
+            <g id="lubeBlades" transform="translate(398,638)">
+              <line x1="-10" y1="0" x2="10" y2="0" stroke="#FBBF24" stroke-width="2"/>
+              <line x1="0" y1="-10" x2="0" y2="10" stroke="#FBBF24" stroke-width="2"/>
+            </g>
+            <text x="470" y="627" fill="#E2E8F0" font-size="12.0" font-weight="600" text-anchor="middle">Мотор смазки</text>
+            <text x="470" y="642" fill="#CBD5E1" font-size="11.0" class="mono" text-anchor="middle">3.0 in³/rev · Теплообм.</text>
+            <text x="470" y="658" fill="#34D399" font-size="11.0" class="mono" text-anchor="middle" id="svgLubeSwitch">Реле: OK (&gt;18 psi)</text>
+          </g>
+          <path id="pLubeRet" class="pipe-base pipe-return" d="M 451 670 L 451 854"/>
+          <path id="fLubeRet" class="flow-overlay active-blue" d="M 451 670 L 451 854"/>
+
+          <!-- ==================== BRANCH A: MAIN PUMP (PV -> RV1 + UV1 -> SA) ==================== -->
+          <path id="pPVLine" class="pipe-base pipe-pressure" d="M 162 512 L 266 512 L 266 266 L 336 266"/>
+          <path id="fPVLine" class="flow-overlay" d="M 162 512 L 266 512 L 266 266 L 336 266"/>
+          <rect x="180" y="518" width="72" height="20" class="port-badge"/>
+          <text x="216" y="531" fill="#F8FAFC" font-size="11.5" class="mono" text-anchor="middle" id="svgPVBadge">PV: 0</text>
+
+          <!-- RV1 Vented Relief Cartridge -->
+          <path id="pRV1In" class="pipe-base pipe-pressure" d="M 266 446 L 352 446"/>
+          <path id="fRV1In" class="flow-overlay" d="M 266 446 L 352 446"/>
+          <!-- RV1 internal pilot from PV (dashed) -->
+          <path id="pRV1IntPilot" class="pipe-base pipe-drain-pilot" d="M 326 446 L 326 488 L 352 488"/>
+          <path id="pRV1Out" class="pipe-base pipe-return" d="M 472 446 L 542 446 L 542 854"/>
+          <path id="fRV1Out" class="flow-overlay" d="M 472 446 L 542 446 L 542 854"/>
+
+          <g class="inspectable" data-info="rv1">
+            <rect id="boxRV1" x="352" y="410" width="120" height="86" class="cart-body"/>
+            <!-- ISO vented relief symbol -->
+            <path d="M 364 426 L 382 426 L 382 446 M 377 440 L 382 446 L 387 440" class="iso-sym"/>
+            <path d="M 456 420 L 461 426 L 451 432 L 461 438 L 451 444 L 456 450" class="iso-sym-amber"/>
+            <text x="412" y="432" fill="#F87171" font-size="13.0" font-weight="700" text-anchor="middle">RV1</text>
+            <text x="412" y="447" fill="#CBD5E1" font-size="10.5" class="mono" text-anchor="middle">Vented Relief</text>
+            <text x="412" y="463" fill="#CBD5E1" font-size="11.5" class="mono" text-anchor="middle" id="svgRV1Val">2200 psi</text>
+            <text x="412" y="482" fill="#CBD5E1" font-size="11.5" font-weight="600" text-anchor="middle" id="svgRV1State">ЗАКРЫТ</text>
+          </g>
+
+          <!-- Dashed Vent Pilot P3 (RV1 <-> UV1) -->
+          <path id="pUV1Pilot" class="pipe-base pipe-drain-pilot" d="M 412 318 L 412 410"/>
+          <path id="fUV1Pilot" class="flow-overlay" d="M 412 410 L 412 318"/>
+          <text x="404" y="366" fill="#F59E0B" font-size="11.0" class="mono" text-anchor="end">Vent P3</text>
+
+          <!-- Dashed Sense Pilot P2 (SA -> UV1) -->
+          <path id="pUV1Sense" class="pipe-base pipe-drain-active-red" d="M 526 266 L 526 202 L 412 202 L 412 222"/>
+          <text x="470" y="196" fill="#F87171" font-size="10.5" class="mono" text-anchor="middle">Пилот P2 (SA sense)</text>
+
+          <!-- Dedicated Drain P4 (UV1 -> Drain Bus -> Tank) -->
+          <path id="pUV1Drain" class="pipe-base pipe-drain-idle" d="M 470 318 L 470 356 L 560 356 L 560 878"/>
+          <path id="fUV1Drain" class="flow-overlay" d="M 470 318 L 470 356 L 560 356 L 560 878"/>
+          <text x="516" y="349" fill="#CBD5E1" font-size="10.5" class="mono" text-anchor="middle" id="svgP4Label">Дренаж P4</text>
+
+          <!-- UV1 Cartridge (Sun QCDB-LAN, T-21A) with explicit Check Valve symbol -->
+          <g class="inspectable" data-info="uv1">
+            <rect id="boxUV1" x="336" y="222" width="164" height="96" class="cart-body"/>
+            <!-- Internal Check Valve ISO symbol (Port 1 -> Port 2) -->
+            <circle cx="364" cy="242" r="5" class="iso-sym"/>
+            <path d="M 358 235 L 369 242 L 358 249" class="iso-sym"/>
+            <text x="434" y="242" fill="#38BDF8" font-size="13.0" font-weight="700" text-anchor="middle">UV1 (QCDB-LAN)</text>
+            <text x="418" y="259" fill="#CBD5E1" font-size="10.5" class="mono" text-anchor="middle">T-21A · Z1 · CDR · Δ20%</text>
+            <text x="418" y="276" fill="#E2E8F0" font-size="11.5" class="mono" text-anchor="middle" id="svgUV1Val">2000 / 1600 psi</text>
+            <text x="418" y="294" fill="#93C5FD" font-size="11.5" font-weight="600" text-anchor="middle" id="svgUV1State">РАЗГРУЖЕН</text>
+            <text x="348" y="311" fill="#CBD5E1" font-size="10.0" class="mono">P1</text>
+            <text x="484" y="311" fill="#CBD5E1" font-size="10.0" class="mono">P2</text>
+          </g>
+
+          <!-- ==================== SYSTEM ACCUMULATOR (SA) & MAIN GALLERY (P) ==================== -->
+          <path id="pSAGallery" class="pipe-base pipe-pressure" d="M 500 266 L 598 266 L 598 96 L 1474 96"/>
+          <path id="fSAGallery" class="flow-overlay" d="M 500 266 L 598 266 L 598 96 L 1474 96"/>
+
+          <path id="pSAAccLine" class="pipe-base pipe-pressure" d="M 548 266 L 548 156"/>
+          <path id="fSAAccLine" class="flow-overlay" d="M 548 266 L 548 156"/>
+          <g class="inspectable" data-info="sa_acc">
+            <rect x="520" y="50" width="56" height="106" rx="22" fill="#0F172A" stroke="#EF4444" stroke-width="2"/>
+            <rect id="saOilFill" x="524" y="96" width="48" height="56" rx="16" fill="#EF4444" fill-opacity="0.55"/>
+            <text x="548" y="72" fill="#CBD5E1" font-size="11.0" class="mono" text-anchor="middle" id="svgSAN2Text">N₂ 800</text>
+            <text x="548" y="86" fill="#CBD5E1" font-size="10.5" text-anchor="middle">125 in³</text>
+            <text x="548" y="40" fill="#FCA5A5" font-size="12.0" font-weight="700" text-anchor="middle">Аккум. SA</text>
+          </g>
+          <rect x="502" y="276" width="90" height="20" class="port-badge"/>
+          <text x="547" y="289" fill="#FCA5A5" font-size="11.0" class="mono" text-anchor="middle" id="svgSABadge">*SA/*P: 2000</text>
+
+          <!-- ==================== CIRCUIT 1: BRAKES (PC1 -> SV1 -> .071ø -> B1) x=668 ==================== -->
+          <path id="pBrakeIn" class="pipe-base pipe-pressure" d="M 668 96 L 668 176"/>
+          <path id="fBrakeIn" class="flow-overlay" d="M 668 96 L 668 176"/>
+
+          <!-- PC1 Reducing Cartridge (T-11A) + Pilot & Drain -->
+          <path id="pPC1Pilot" class="pipe-base pipe-drain-pilot" d="M 668 242 L 626 242 L 626 206 L 632 206"/>
+          <path id="pPC1Drain" class="pipe-base pipe-drain-idle" d="M 704 206 L 716 206 L 716 878"/>
+          <g class="inspectable" data-info="pc1">
+            <rect x="632" y="176" width="72" height="56" class="cart-body"/>
+            <path d="M 692 184 L 696 189 L 688 194 L 696 199 L 688 204 L 692 209" class="iso-sym-amber"/>
+            <text x="664" y="194" fill="#F8FAFC" font-size="11.5" font-weight="700" text-anchor="middle">PC1</text>
+            <text x="664" y="207" fill="#CBD5E1" font-size="10.0" class="mono" text-anchor="middle">T-11A Ред.</text>
+            <text x="664" y="222" fill="#38BDF8" font-size="10.5" class="mono" text-anchor="middle" id="svgPC1Val">P1: 1500</text>
+          </g>
+
+          <path id="pPC1ToSV1" class="pipe-base pipe-pressure" d="M 668 232 L 668 272"/>
+          <path id="fPC1ToSV1" class="flow-overlay" d="M 668 232 L 668 272"/>
+
+          <!-- SV1 Solenoid (D03) -->
+          <g class="inspectable" data-info="sv1">
+            <rect id="boxSV1" x="632" y="272" width="72" height="56" class="cart-body"/>
+            <!-- Solenoid coil symbol on left -->
+            <rect x="620" y="288" width="12" height="22" fill="#1E293B" stroke="#38BDF8" stroke-width="1.2"/>
+            <line x1="620" y1="310" x2="632" y2="288" stroke="#38BDF8" stroke-width="1"/>
+            <text x="668" y="292" fill="#E2E8F0" font-size="12.0" font-weight="700" text-anchor="middle">SV1 (D03)</text>
+            <text x="668" y="307" fill="#CBD5E1" font-size="10.0" class="mono" text-anchor="middle">Тормоз</text>
+            <text x="668" y="320" fill="#60A5FA" font-size="10.5" text-anchor="middle" id="svgSV1State">РАСТОРМ.</text>
+          </g>
+
+          <path id="pBrakeAct" class="pipe-base pipe-idle" d="M 668 328 L 668 624"/>
+          <path id="fBrakeAct" class="flow-overlay" d="M 668 328 L 668 624"/>
+
+          <!-- Orifice .071ø -->
+          <g class="inspectable" data-info="orif_071">
+            <path d="M 661 450 Q 666 458 661 466 M 675 450 Q 670 458 675 466" fill="none" stroke="#F59E0B" stroke-width="2"/>
+            <text x="679" y="462" fill="#FBBF24" font-size="10.5" class="mono">.071ø</text>
+          </g>
+
+          <!-- Brake Calipers -->
+          <g class="inspectable" data-info="brake_calipers">
+            <rect x="634" y="624" width="68" height="54" rx="6" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+            <circle cx="668" cy="651" r="15" fill="none" stroke="#64748B" stroke-width="3"/>
+            <rect id="brakePadL" x="644" y="643" width="8" height="16" rx="2" fill="#CBD5E1"/>
+            <rect id="brakePadR" x="684" y="643" width="8" height="16" rx="2" fill="#CBD5E1"/>
+            <text x="668" y="694" fill="#CBD5E1" font-size="11.5" font-weight="600" text-anchor="middle">Тормоз (B1)</text>
+            <text x="668" y="707" fill="#CBD5E1" font-size="10.5" class="mono" text-anchor="middle" id="svgB1Small">0 psi</text>
+          </g>
+
+          <path id="pBrakeRet" class="pipe-base pipe-return" d="M 632 314 L 614 314 L 614 854"/>
+          <path id="fBrakeRet" class="flow-overlay" d="M 632 314 L 614 314 L 614 854"/>
+
+          <!-- ==================== CIRCUIT 2: COUNTERBALANCE & STAND JUMP x=818 ==================== -->
+          <path id="pCBIn" class="pipe-base pipe-pressure" d="M 818 96 L 818 176"/>
+          <path id="fCBIn" class="flow-overlay" d="M 818 96 L 818 176"/>
+
+          <!-- PCC Cartridge (Reducing) -->
+          <path id="pPCCPilot" class="pipe-base pipe-drain-pilot" d="M 818 242 L 764 242 L 764 206 L 774 206"/>
+          <g class="inspectable" data-info="pcc_sv9">
+            <rect id="boxPCC" x="774" y="176" width="88" height="56" class="cart-body"/>
+            <path d="M 850 184 L 854 189 L 846 194 L 854 199 L 846 204 L 850 209" class="iso-sym-amber"/>
+            <text x="814" y="194" fill="#38BDF8" font-size="12.0" font-weight="700" text-anchor="middle">PCC (Ред.)</text>
+            <text x="814" y="209" fill="#CBD5E1" font-size="10.5" class="mono" text-anchor="middle" id="svgPCCVal">1600 psi</text>
+            <text x="814" y="223" fill="#CBD5E1" font-size="10.0" text-anchor="middle">База CB</text>
+          </g>
+
+          <!-- Separate SV9 (Stand Jump) + SJR Cartridge feeding dashed pilot to PCC -->
+          <path id="pSV9Pilot" class="pipe-base pipe-drain-pilot" d="M 874 204 L 862 204"/>
+          <path id="fSV9Pilot" class="flow-overlay" d="M 874 204 L 862 204"/>
+          <path id="pSV9In" class="pipe-base pipe-pressure" d="M 910 96 L 910 176"/>
+          <g class="inspectable" data-info="pcc_sv9">
+            <rect id="boxSV9" x="874" y="176" width="72" height="56" class="cart-body"/>
+            <text x="910" y="194" fill="#FBBF24" font-size="11.5" font-weight="700" text-anchor="middle">SV9 · SJR</text>
+            <text x="910" y="208" fill="#CBD5E1" font-size="10.0" class="mono" text-anchor="middle">+200 psi</text>
+            <text x="910" y="222" fill="#CBD5E1" font-size="10.0" text-anchor="middle" id="svgSJState">SJ: OFF</text>
+          </g>
+
+          <path id="pPCCToMV" class="pipe-base pipe-pressure" d="M 818 232 L 818 274"/>
+          <path id="fPCCToMV" class="flow-overlay" d="M 818 232 L 818 274"/>
+
+          <!-- Separate Check Valve CV3 (75 psi) inline -->
+          <g class="inspectable" data-info="mv_valve">
+            <circle cx="818" cy="253" r="5.5" class="iso-sym"/>
+            <path d="M 811 248 L 818 258 L 825 248" class="iso-sym"/>
+            <text x="830" y="257" fill="#CBD5E1" font-size="10.0" class="mono">CV3 75</text>
+          </g>
+
+          <!-- MV (D03) 3-Pos Manual Valve -->
+          <g class="inspectable" data-info="mv_valve">
+            <rect id="boxCB" x="768" y="274" width="100" height="56" class="cart-body"/>
+            <!-- 3-cell spool lines -->
+            <line x1="801" y1="274" x2="801" y2="290" stroke="#475569" stroke-width="1"/>
+            <line x1="835" y1="274" x2="835" y2="290" stroke="#475569" stroke-width="1"/>
+            <text x="818" y="294" fill="#E2E8F0" font-size="12.0" font-weight="700" text-anchor="middle">MV (D03)</text>
+            <text x="818" y="309" fill="#38BDF8" font-size="11.0" class="mono" text-anchor="middle" id="svgMVState">RUN</text>
+            <text x="818" y="323" fill="#CBD5E1" font-size="10.5" class="mono" text-anchor="middle" id="svgCBVal">CB: 1600</text>
+          </g>
+
+          <!-- Dashed XC Pilot (90 psi) + .010ø Orifice -> Pre-Fill & NO-Logic -->
+          <path id="pCBXC" class="pipe-base pipe-drain-pilot" d="M 868 310 L 906 310 L 906 392"/>
+          <path id="fCBXC" class="flow-overlay" d="M 868 310 L 906 310 L 906 392"/>
+          <g class="inspectable" data-info="orif_010">
+            <path d="M 899 342 Q 904 350 899 358 M 913 342 Q 908 350 913 358" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+            <text x="916" y="354" fill="#F59E0B" font-size="10.0" class="mono">.010ø XC</text>
+          </g>
+
+          <!-- Main CB flow MV -> Pre-Fill Cartridges -->
+          <path id="pCBToPF" class="pipe-base pipe-pressure" d="M 818 330 L 818 392"/>
+          <path id="fCBToPF" class="flow-overlay" d="M 818 330 L 818 392"/>
+
+          <!-- Pre-Fill Manifold: TWO separate cartridges (Seq 30107236-1DN + NO Logic) -->
+          <g class="inspectable" data-info="prefill">
+            <rect id="boxPreFill" x="762" y="392" width="160" height="76" rx="5" fill="#131D31" stroke="#F59E0B" stroke-width="1.4" stroke-dasharray="5 3"/>
+            <text x="842" y="406" fill="#FBBF24" font-size="10.5" class="mono" text-anchor="middle">PRE-FILL MANIFOLD (M854000258-2)</text>
+            <!-- Cartridge 1: Sequence Valve -->
+            <rect x="770" y="414" width="68" height="46" class="cart-body"/>
+            <text x="804" y="431" fill="#F8FAFC" font-size="11.0" font-weight="700" text-anchor="middle">Seq Valve</text>
+            <text x="804" y="443" fill="#CBD5E1" font-size="9.5" class="mono" text-anchor="middle">30107236</text>
+            <text x="804" y="454" fill="#34D399" font-size="9.5" text-anchor="middle" id="svgPreFillState">ОТКРЫТ</text>
+            <!-- Cartridge 2: NO Logic -->
+            <rect x="846" y="414" width="68" height="46" class="cart-body"/>
+            <text x="880" y="431" fill="#38BDF8" font-size="11.0" font-weight="700" text-anchor="middle">NO Logic</text>
+            <text x="880" y="443" fill="#CBD5E1" font-size="9.5" class="mono" text-anchor="middle">LODC · XC 90</text>
+            <text x="880" y="454" fill="#CBD5E1" font-size="9.5" text-anchor="middle">Норм.-откр.</text>
+          </g>
+
+          <!-- Independent Left & Right CB Cylinder Lines -->
+          <path id="pCBActL" class="pipe-base pipe-pressure" d="M 796 468 L 796 624"/>
+          <path id="fCBActL" class="flow-overlay" d="M 796 468 L 796 624"/>
+          <path id="pCBActR" class="pipe-base pipe-pressure" d="M 840 468 L 840 624"/>
+          <path id="fCBActR" class="flow-overlay" d="M 840 468 L 840 624"/>
+
+          <!-- CB Cylinders (Left & Right) + CB Accumulator 728 in3 -->
+          <g class="inspectable" data-info="cb_cyls">
+            <rect x="764" y="624" width="122" height="78" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+            <rect x="780" y="636" width="18" height="50" fill="#1E293B" stroke="#64748B"/>
+            <rect id="cbRodL" x="786" y="628" width="6" height="28" fill="#38BDF8"/>
+            <rect x="824" y="636" width="18" height="50" fill="#1E293B" stroke="#64748B"/>
+            <rect id="cbRodR" x="830" y="628" width="6" height="28" fill="#38BDF8"/>
+            <text x="789" y="696" fill="#CBD5E1" font-size="10.0" text-anchor="middle">ЛЕВ</text>
+            <text x="833" y="696" fill="#CBD5E1" font-size="10.0" text-anchor="middle">ПРАВ</text>
+            <!-- CB Accumulator -->
+            <rect x="858" y="636" width="20" height="52" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.3"/>
+            <rect id="cbAccFill" x="860" y="656" width="16" height="30" rx="6" fill="#38BDF8" fill-opacity="0.55"/>
+            <text x="825" y="718" fill="#CBD5E1" font-size="11.5" font-weight="600" text-anchor="middle">Цилиндры CB + Акк.</text>
+            <text x="825" y="731" fill="#CBD5E1" font-size="10.0" class="mono" text-anchor="middle">OR1/2 .075ø · ZC 2500 · N₂ 900</text>
+          </g>
+
+          <!-- CB Shutdown Return Line (channel x=742) with .055ø orifice -->
+          <path id="pCBRet" class="pipe-base pipe-return" d="M 768 308 L 742 308 L 742 854"/>
+          <path id="fCBRet" class="flow-overlay" d="M 768 308 L 742 308 L 742 854"/>
+          <g class="inspectable" data-info="orif_055">
+            <path id="sym055" d="M 735 552 Q 740 560 735 568 M 749 552 Q 744 560 749 568" fill="none" stroke="#F59E0B" stroke-width="2"/>
+            <text x="731" y="564" fill="#FBBF24" font-size="10.5" class="mono" text-anchor="end" id="svgCBOrifice">.055ø</text>
+          </g>
+
+          <!-- ==================== CIRCUIT 3: RLA ROTATION (SV2, Orifice, 2×PRV 1600, Case Drain) x=1016 ==================== -->
+          <path id="pRLAIn" class="pipe-base pipe-pressure" d="M 1016 96 L 1016 176"/>
+          <path id="fRLAIn" class="flow-overlay" d="M 1016 96 L 1016 176"/>
+
+          <g class="inspectable" data-info="sv2">
+            <rect id="boxSV2" x="974" y="176" width="84" height="56" class="cart-body"/>
+            <text x="1016" y="195" fill="#E2E8F0" font-size="12.0" font-weight="700" text-anchor="middle">SV2 (D03)</text>
+            <text x="1016" y="210" fill="#CBD5E1" font-size="10.0" class="mono" text-anchor="middle">3-поз. RLA</text>
+            <text x="1016" y="224" fill="#60A5FA" font-size="10.5" text-anchor="middle" id="svgRLAState">СТОП</text>
+          </g>
+
+          <!-- Dual lines A2 & B2 -->
+          <path id="pRLAAct" class="pipe-base pipe-idle" d="M 998 232 L 998 628"/>
+          <path id="fRLAAct" class="flow-overlay" d="M 998 232 L 998 628"/>
+          <path id="pRLAB2" class="pipe-base pipe-idle" d="M 1034 232 L 1034 628"/>
+          <path id="fRLAB2" class="flow-overlay" d="M 1034 232 L 1034 628"/>
+
+          <!-- RLA Flow Orifice -->
+          <g class="inspectable" data-info="rla_orif">
+            <path d="M 991 278 Q 996 286 991 294 M 1005 278 Q 1000 286 1005 294" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+            <text x="986" y="290" fill="#FBBF24" font-size="10.0" class="mono" text-anchor="end">Дросс.</text>
+          </g>
+
+          <!-- TWO SEPARATE CROSS-PORT RELIEF CARTRIDGES (PRV-L & PRV-R 1600 psi) -->
+          <g class="inspectable" data-info="sv2">
+            <rect x="974" y="346" width="84" height="46" class="cart-body"/>
+            <text x="1016" y="365" fill="#F87171" font-size="11.5" font-weight="700" text-anchor="middle">PRV-L / PRV-R</text>
+            <text x="1016" y="381" fill="#CBD5E1" font-size="10.5" class="mono" text-anchor="middle">2× 1600 psi</text>
+          </g>
+
+          <!-- RLA Motor + Case Drain (Dashed) -->
+          <path id="pRLADrain" class="pipe-base pipe-drain-idle" d="M 1044 656 L 1066 656 L 1066 878"/>
+          <g class="inspectable" data-info="rla_motor">
+            <circle cx="1016" cy="656" r="28" fill="#0F172A" stroke="#475569" stroke-width="2"/>
+            <g id="rlaRotor" transform="translate(1016,656)">
+              <line x1="-18" y1="0" x2="18" y2="0" stroke="#94A3B8" stroke-width="2.5"/>
+              <line x1="0" y1="-18" x2="0" y2="18" stroke="#94A3B8" stroke-width="2.5"/>
+            </g>
+            <text x="1016" y="700" fill="#CBD5E1" font-size="11.5" font-weight="600" text-anchor="middle">Мотор RLA</text>
+            <text x="1016" y="713" fill="#CBD5E1" font-size="10.5" class="mono" text-anchor="middle">A2 / B2 + Дрен.</text>
+          </g>
+
+          <path id="pRLARet" class="pipe-base pipe-return" d="M 974 206 L 958 206 L 958 854"/>
+          <path id="fRLARet" class="flow-overlay" d="M 974 206 L 958 206 L 958 854"/>
+
+          <!-- ==================== CIRCUIT 4: SHOT PIN & CLAMP (SV5, PRV T-10A, 2×.094ø, C5, CNEC) x=1174 ==================== -->
+          <path id="pSPIn" class="pipe-base pipe-pressure" d="M 1174 96 L 1174 176"/>
+          <path id="fSPIn" class="flow-overlay" d="M 1174 96 L 1174 176"/>
+
+          <!-- SV5 Solenoid -->
+          <g class="inspectable" data-info="sv5">
+            <rect id="boxSV5" x="1132" y="176" width="84" height="52" class="cart-body"/>
+            <text x="1174" y="195" fill="#E2E8F0" font-size="12.0" font-weight="700" text-anchor="middle">SV5 (D03)</text>
+            <text x="1174" y="210" fill="#CBD5E1" font-size="10.0" class="mono" text-anchor="middle">Shot Pin/Clamp</text>
+            <text x="1174" y="222" fill="#60A5FA" font-size="10.0" text-anchor="middle" id="svgSV5State">ОТКРЫТ (500)</text>
+          </g>
+
+          <!-- Line B5 (left x=1148) & Line A5 (right x=1200) -->
+          <path id="pSPAct" class="pipe-base pipe-idle" d="M 1148 228 L 1148 624"/>
+          <path id="fSPAct" class="flow-overlay" d="M 1148 228 L 1148 624"/>
+          <path id="pSPA5" class="pipe-base pipe-pressure" d="M 1200 228 L 1200 624"/>
+          <path id="fSPA5" class="flow-overlay" d="M 1200 228 L 1200 624"/>
+
+          <!-- Separate PRV Cartridge (T-10A, 400 psi) on B5 -->
+          <g class="inspectable" data-info="sv5">
+            <rect x="1112" y="264" width="70" height="44" class="cart-body"/>
+            <text x="1147" y="281" fill="#FBBF24" font-size="11.5" font-weight="700" text-anchor="middle">PRV T-10A</text>
+            <text x="1147" y="296" fill="#CBD5E1" font-size="10.5" class="mono" text-anchor="middle" id="svgB5Val">B5: 0 psi</text>
+          </g>
+
+          <!-- TWO SEPARATE .094ø ORIFICES (on B5 and A5) -->
+          <g class="inspectable" data-info="orif_094">
+            <path id="sym094" d="M 1141 334 Q 1146 342 1141 350 M 1155 334 Q 1150 342 1155 350" fill="none" stroke="#F59E0B" stroke-width="2"/>
+            <text x="1136" y="346" fill="#FBBF24" font-size="10.0" class="mono" text-anchor="end" id="svgSPOrifice">.094ø</text>
+            <path d="M 1193 334 Q 1198 342 1193 350 M 1207 334 Q 1202 342 1207 350" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+            <text x="1212" y="346" fill="#FBBF24" font-size="10.0" class="mono">.094ø</text>
+          </g>
+
+          <!-- Separate Pilot-to-Open Check Valve C5 + Dashed Pilot from Shot Pin -->
+          <path id="pC5Pilot" class="pipe-base pipe-drain-pilot" d="M 1148 416 L 1184 416"/>
+          <g class="inspectable" data-info="cnec">
+            <rect x="1174" y="392" width="66" height="44" class="cart-body"/>
+            <text x="1207" y="408" fill="#38BDF8" font-size="11.0" font-weight="700" text-anchor="middle">C5 · CV5 ○◁</text>
+            <text x="1207" y="421" fill="#CBD5E1" font-size="9.5" class="mono" text-anchor="middle">PC5 500 · LC5</text>
+          </g>
+
+          <!-- Separate CNEC Cartridge + CR Pilot -->
+          <g class="inspectable" data-info="cnec">
+            <rect id="boxCNEC" x="1164" y="468" width="84" height="54" class="cart-body"/>
+            <text x="1206" y="485" fill="#38BDF8" font-size="11.5" font-weight="700" text-anchor="middle">CNEC Картр.</text>
+            <text x="1206" y="499" fill="#CBD5E1" font-size="10.5" class="mono" text-anchor="middle" id="svgCRVal">CR: 0 psi</text>
+            <text x="1206" y="514" fill="#34D399" font-size="10.0" text-anchor="middle" id="svgCNECState">ЧИСТЫЙ</text>
+          </g>
+
+          <path id="pClampAct" class="pipe-base pipe-idle" d="M 1206 522 L 1206 624"/>
+          <path id="fClampAct" class="flow-overlay" d="M 1206 522 L 1206 624"/>
+
+          <!-- Shot Pin + Clamp Visual -->
+          <g class="inspectable" data-info="shotpin_clamp">
+            <rect x="1126" y="624" width="112" height="72" rx="6" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+            <rect id="shotPinBar" x="1138" y="636" width="24" height="11" rx="2" fill="#F59E0B"/>
+            <text x="1200" y="645" fill="#CBD5E1" font-size="10.5" text-anchor="middle">Shot Pin (B5)</text>
+            <rect id="clampJawL" x="1138" y="662" width="20" height="20" rx="2" fill="#CBD5E1"/>
+            <rect id="clampJawR" x="1204" y="662" width="20" height="20" rx="2" fill="#CBD5E1"/>
+            <text x="1182" y="712" fill="#CBD5E1" font-size="11.5" font-weight="600" text-anchor="middle">Shot Pin &amp; Clamp</text>
+            <text x="1182" y="725" fill="#CBD5E1" font-size="10.5" class="mono" text-anchor="middle">400 / 500 / 2000 psi</text>
+          </g>
+
+          <path id="pSPRet" class="pipe-base pipe-return" d="M 1132 206 L 1094 206 L 1094 854"/>
+          <path id="fSPRet" class="flow-overlay" d="M 1132 206 L 1094 206 L 1094 854"/>
+
+          <!-- ==================== CIRCUIT 5: UPPER IBOP (SV8, 2×.031ø, Time-Delay Acc) x=1340 ==================== -->
+          <path id="pIBOPIn" class="pipe-base pipe-pressure" d="M 1340 96 L 1340 176"/>
+          <path id="fIBOPIn" class="flow-overlay" d="M 1340 96 L 1340 176"/>
+
+          <g class="inspectable" data-info="sv8">
+            <rect id="boxSV8" x="1296" y="176" width="88" height="56" class="cart-body"/>
+            <text x="1340" y="195" fill="#E2E8F0" font-size="12.0" font-weight="700" text-anchor="middle">SV8 (IBOP)</text>
+            <text x="1340" y="210" fill="#CBD5E1" font-size="10.5" class="mono" text-anchor="middle" id="svgB8Val">B8: 0 psi</text>
+            <text x="1340" y="224" fill="#34D399" font-size="10.5" text-anchor="middle" id="svgIBOPState">ОТКРЫТ</text>
+          </g>
+
+          <path id="pIBOPAct" class="pipe-base pipe-idle" d="M 1340 232 L 1340 624"/>
+          <path id="fIBOPAct" class="flow-overlay" d="M 1340 232 L 1340 624"/>
+
+          <!-- 2x .031ø Orifices -->
+          <g class="inspectable" data-info="orif_031">
+            <path d="M 1333 306 Q 1338 314 1333 322 M 1347 306 Q 1342 314 1347 322" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+            <text x="1352" y="318" fill="#FBBF24" font-size="10.0" class="mono">.031ø</text>
+            <path d="M 1333 416 Q 1338 424 1333 432 M 1347 416 Q 1342 424 1347 432" fill="none" stroke="#F59E0B" stroke-width="1.8"/>
+            <text x="1352" y="428" fill="#FBBF24" font-size="10.0" class="mono">.031ø</text>
+          </g>
+
+          <!-- Dashed pilot decay line to B8 -->
+          <path id="pIBOPPilot" class="pipe-base pipe-drain-pilot" d="M 1340 368 L 1304 368 L 1304 218"/>
+
+          <g class="inspectable" data-info="ibop_acc">
+            <rect x="1296" y="624" width="88" height="72" rx="6" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+            <circle id="ibopBall" cx="1324" cy="660" r="14" fill="#0F172A" stroke="#34D399" stroke-width="2.5"/>
+            <line id="ibopPass" x1="1324" y1="648" x2="1324" y2="672" stroke="#34D399" stroke-width="3"/>
+            <rect x="1356" y="636" width="18" height="46" rx="7" fill="#0F172A" stroke="#F59E0B" stroke-width="1.3"/>
+            <rect id="ibopAccFill" x="1358" y="664" width="14" height="16" rx="5" fill="#F59E0B" fill-opacity="0.6"/>
+            <text x="1340" y="712" fill="#CBD5E1" font-size="11.5" font-weight="600" text-anchor="middle">Верх. IBOP (C4)</text>
+            <text x="1340" y="725" fill="#CBD5E1" font-size="10.5" class="mono" text-anchor="middle">Acc 30 in³ · N₂ 800</text>
+          </g>
+
+          <path id="pIBOPRet" class="pipe-base pipe-return" d="M 1296 206 L 1274 206 L 1274 854"/>
+          <path id="fIBOPRet" class="flow-overlay" d="M 1296 206 L 1274 206 L 1274 854"/>
+
+          <!-- ==================== CIRCUIT 6: LINK TILT & FLOAT (SV6, SV4, LB6, CB6, CA6, CV1/CV2) x=1498 ==================== -->
+          <path id="pLTIn" class="pipe-base pipe-pressure" d="M 1474 96 L 1474 176"/>
+          <path id="fLTIn" class="flow-overlay" d="M 1474 96 L 1474 176"/>
+          <path id="pSV4In" class="pipe-base pipe-pressure" d="M 1474 96 L 1546 96 L 1546 176"/>
+
+          <!-- Separate SV6 (Link Tilt) & SV4 (Float) -->
+          <g class="inspectable" data-info="sv6_sv4">
+            <rect id="boxSV6" x="1434" y="176" width="76" height="54" class="cart-body"/>
+            <text x="1472" y="195" fill="#E2E8F0" font-size="11.5" font-weight="700" text-anchor="middle">SV6 (D03)</text>
+            <text x="1472" y="209" fill="#CBD5E1" font-size="10.0" class="mono" text-anchor="middle">Link Tilt</text>
+            <text x="1472" y="222" fill="#60A5FA" font-size="10.0" text-anchor="middle" id="svgLTState">НЕЙТР.</text>
+          </g>
+          <g class="inspectable" data-info="sv6_sv4">
+            <rect id="boxSV4" x="1516" y="176" width="60" height="54" class="cart-body"/>
+            <text x="1546" y="196" fill="#FBBF24" font-size="11.5" font-weight="700" text-anchor="middle">SV4</text>
+            <text x="1546" y="211" fill="#CBD5E1" font-size="10.0" class="mono" text-anchor="middle">Float</text>
+            <text x="1546" y="223" fill="#CBD5E1" font-size="10.0" text-anchor="middle" id="svgFloatState">OFF</text>
+          </g>
+
+          <!-- Dashed pilot from SV6/SV4 to LB6 & CB6/CA6 -->
+          <path id="pLTPilot" class="pipe-base pipe-drain-pilot" d="M 1546 230 L 1546 312 L 1518 312 M 1546 312 L 1546 408 L 1518 408"/>
+          <path id="pLTToLogic" class="pipe-base pipe-idle" d="M 1472 230 L 1472 624"/>
+          <path id="fLTToLogic" class="flow-overlay" d="M 1472 230 L 1472 624"/>
+
+          <!-- Separate Logic Cartridge LB6 -->
+          <g class="inspectable" data-info="lt_logic">
+            <rect id="boxLB6" x="1434" y="286" width="84" height="48" class="cart-body"/>
+            <text x="1476" y="305" fill="#38BDF8" font-size="11.5" font-weight="700" text-anchor="middle">LA6 · LB6 (Logic)</text>
+            <text x="1476" y="321" fill="#CBD5E1" font-size="10.0" class="mono" text-anchor="middle">Пилот SV6/SV4</text>
+          </g>
+
+          <!-- Separate Counterbalance Cartridges CB6 & CA6 (1500 psi) -->
+          <g class="inspectable" data-info="lt_logic">
+            <rect id="boxCB6" x="1434" y="382" width="84" height="52" class="cart-body"/>
+            <text x="1476" y="400" fill="#F87171" font-size="11.5" font-weight="700" text-anchor="middle">CB6 · CA6</text>
+            <text x="1476" y="415" fill="#CBD5E1" font-size="10.5" class="mono" text-anchor="middle">4× 1500 psi</text>
+            <text x="1476" y="428" fill="#CBD5E1" font-size="9.5" text-anchor="middle">Балансировка</text>
+          </g>
+
+          <!-- Separate Check Valves CV1 & CV2 -->
+          <g class="inspectable" data-info="lt_logic">
+            <rect id="boxLTLogic" x="1434" y="478" width="84" height="52" class="cart-body"/>
+            <circle cx="1456" cy="496" r="4.5" class="iso-sym"/>
+            <path d="M 1450 492 L 1456 501 L 1462 492" class="iso-sym"/>
+            <text x="1488" y="499" fill="#38BDF8" font-size="11.0" font-weight="700" text-anchor="middle">CV1·CV2·CV4</text>
+            <text x="1476" y="520" fill="#34D399" font-size="10.0" text-anchor="middle" id="svgCV12State">ГЕРМЕТИЧНЫ</text>
+          </g>
+
+          <!-- Link Tilt Pendulum Visual -->
+          <g class="inspectable" data-info="lt_cyls">
+            <rect x="1432" y="624" width="88" height="72" rx="6" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+            <g id="ltArm" transform="translate(1476,634) rotate(0)">
+              <line x1="0" y1="0" x2="0" y2="48" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="0" cy="48" r="6" fill="#0EA5E9"/>
+            </g>
+            <text x="1476" y="712" fill="#CBD5E1" font-size="11.5" font-weight="600" text-anchor="middle">Штропы (Link Tilt)</text>
+            <text x="1476" y="725" fill="#CBD5E1" font-size="10.0" class="mono" text-anchor="middle">A4·L4·A6·B6·E6·G6</text>
+          </g>
+
+          <!-- Return & Drain for Link Tilt -->
+          <path id="pLTRet" class="pipe-base pipe-return" d="M 1576 206 L 1592 206 L 1592 854"/>
+          <path id="fLTRet" class="flow-overlay" d="M 1576 206 L 1592 206 L 1592 854"/>
+          <path id="pLTDrain" class="pipe-base pipe-drain-idle" d="M 1518 420 L 1574 420 L 1574 878"/>
+
+          <!-- Alert Banner inside SVG -->
+          <g id="svgAlertGroup" style="display:none;">
+            <rect x="18" y="14" width="484" height="32" rx="6" fill="#7F1D1D" stroke="#EF4444" stroke-width="1.5"/>
+            <text id="svgAlertText" x="32" y="34" fill="#FEE2E2" font-size="12.5" font-weight="600">Внимание</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Inspector + Oscilloscope -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+        <div class="md:col-span-5 bg-slate-900 border border-slate-800 rounded-xl p-3 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-bold text-sky-400" id="inspTitle">Инспектор картриджа (кликни на схему)</span>
+              <span class="mono text-[10px] text-slate-400" id="inspCode">SM00856</span>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed" id="inspDesc">
+              Кликни на любой картридж (`UV1`, `RV1`, `PC1`, `PCC`, `Seq 30107236`, `NO Logic`, `CNEC`, `LB6`, `CB6`, `CV1/CV2`) или жиклёр — здесь откроется его назначение, уставка и путь масла.
+            </p>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-slate-800 text-[11px] text-slate-400" id="liveSummaryText">
+            Насос разгружен (PV ≈ 0 psi), SA/P удерживает 2000 psi.
+          </div>
+        </div>
+
+        <div class="md:col-span-7 bg-slate-900 border border-slate-800 rounded-xl p-3">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold text-slate-200">Осциллограф давлений (PV / SA / CB)</span>
+            <div class="flex items-center gap-3 text-[10px] mono">
+              <span class="text-red-400">● SA/P</span>
+              <span class="text-sky-400">● PV</span>
+              <span class="text-amber-400">● CB</span>
+            </div>
+          </div>
+          <div class="relative h-28 w-full">
+            <canvas id="scopeCanvas" class="w-full h-full block rounded bg-slate-950 border border-slate-800"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Full-Width Control Deck -->
+    <div class="w-full flex flex-col gap-2.5">
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
+        <button data-tab="actuators" class="tab-btn active py-2 px-2 rounded-lg text-xs font-semibold border border-transparent transition cursor-pointer">Пульт и функции</button>
+        <button data-tab="valves" class="tab-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-300 border border-transparent hover:bg-slate-800 transition cursor-pointer">Настройка клапанов</button>
+        <button data-tab="faults" class="tab-btn py-2 px-2 rounded-lg text-xs font-semibold text-slate-300 border border-transparent hover:bg-slate-800 transition cursor-pointer">Неисправности (12)</button>
+      </div>
+
+      <!-- TAB 1: ACTUATORS -->
+      <div id="tab-actuators" class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-3">
+        <div class="flex items-center justify-between bg-slate-950/70 border border-slate-800 rounded-lg px-3 py-2">
+          <div>
+            <div class="text-xs font-semibold text-amber-300">Ручной дублёр (Manual Override)</div>
+            <div class="text-[10px] text-slate-400">Обходит обрыв электросигнала на соленоидах</div>
+          </div>
+          <button id="btnOverride" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">ВЫКЛ</button>
+        </div>
+
+        <div class="border-b border-slate-800 pb-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold text-white">Клапан MV (D03) — Противовес</span>
+            <span class="mono text-[11px] text-sky-400" id="lblMVMode">RUN</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button data-mv="RIG-UP" class="mv-btn py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">RIG-UP</button>
+            <button data-mv="RUN" class="mv-btn py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white border border-blue-500 cursor-pointer">RUN</button>
+            <button data-mv="SHUTDOWN" class="mv-btn py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">SHUTDOWN</button>
+          </div>
+          <div class="mt-2 flex items-center justify-between">
+            <span class="text-xs text-slate-300">SV9 — Stand Jump (+200 psi)</span>
+            <button id="btnStandJump" class="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">ВЫКЛ</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 border-b border-slate-800 pb-3">
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-2">
+            <div class="text-[11px] font-semibold text-slate-200 mb-1.5">SV1 — Тормоз (B1)</div>
+            <button id="btnBrake" class="w-full py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">РАСТОРМОЖЕН</button>
+          </div>
+          <div class="bg-slate-950/60 border border-slate-800 rounded-lg p-2">
+            <div class="text-[11px] font-semibold text-slate-200 mb-1.5">SV8 — Верх. IBOP</div>
+            <button id="btnIBOP" class="w-full py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-500 cursor-pointer">ОТКРЫТ</button>
+          </div>
+        </div>
+
+        <div class="border-b border-slate-800 pb-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold text-white">SV5 — Shot Pin → Clamp</span>
+            <span class="mono text-[11px] text-amber-400" id="lblSPStatus">Втянут</span>
+          </div>
+          <button id="btnClamp" class="w-full py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer">
+            Включить SV5 (Shot Pin 400 → Clamp 2000)
+          </button>
+        </div>
+
+        <div class="border-b border-slate-800 pb-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold text-white">SV2 — Вращение RLA (1600 psi)</span>
+            <span class="mono text-[11px] text-slate-400" id="lblRLA">СТОП</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button data-rla="LEFT" class="rla-btn py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">◄ ЛЕВО</button>
+            <button data-rla="STOP" class="rla-btn py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white border border-blue-500 cursor-pointer">СТОП</button>
+            <button data-rla="RIGHT" class="rla-btn py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">ПРАВО ►</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold text-white">SV6 / SV4 — Штропы (Link Tilt)</span>
+            <button id="btnFloat" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">SV4 Float: OFF</button>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button data-lt="DRILL" class="lt-btn py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">DRILL</button>
+            <button data-lt="NEUTRAL" class="lt-btn py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white border border-blue-500 cursor-pointer">НЕЙТР.</button>
+            <button data-lt="MOUSEHOLE" class="lt-btn py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">MOUSEHOLE</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: VALVES -->
+      <div id="tab-valves" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-3 max-h-[620px] overflow-y-auto">
+        <div><div class="flex justify-between text-xs mb-1"><label for="slRV1" class="font-semibold text-red-400">RV1 — Предохранительный (2200)</label><span class="mono text-white" id="valRV1">2200 psi</span></div><input id="slRV1" type="range" min="0" max="2500" step="25" value="2200"></div>
+        <div><div class="flex justify-between text-xs mb-1"><label for="slUV1" class="font-semibold text-sky-400">UV1 (QCDB-LAN) — Разгрузка (2000)</label><span class="mono text-white" id="valUV1">2000 psi</span></div><input id="slUV1" type="range" min="100" max="2500" step="25" value="2000"><div class="text-[10px] text-slate-400 mt-0.5 mono" id="valUV1Reload">Перезагрузка (-20%): 1600 psi</div></div>
+        <div><div class="flex justify-between text-xs mb-1"><label for="slPCC" class="font-semibold text-sky-300">PCC — Противовес (1600)</label><span class="mono text-white" id="valPCC">1600 psi</span></div><input id="slPCC" type="range" min="0" max="2000" step="25" value="1600"></div>
+        <div><div class="flex justify-between text-xs mb-1"><label for="slPC1" class="font-semibold text-slate-200">PC1 — Тормоз (1500)</label><span class="mono text-white" id="valPC1">1500 psi</span></div><input id="slPC1" type="range" min="0" max="2000" step="25" value="1500"></div>
+        <div><div class="flex justify-between text-xs mb-1"><label for="slPRV5" class="font-semibold text-amber-400">PRV T-10A — Shot Pin B5 (400)</label><span class="mono text-white" id="valPRV5">400 psi</span></div><input id="slPRV5" type="range" min="0" max="1500" step="25" value="400"></div>
+        <div><div class="flex justify-between text-xs mb-1"><label for="slRV2" class="font-semibold text-amber-300">RV2 — Смазка PF (400)</label><span class="mono text-white" id="valRV2">400 psi</span></div><input id="slRV2" type="range" min="0" max="600" step="25" value="400"></div>
+        <div><div class="flex justify-between text-xs mb-1"><label for="slSAN2" class="font-semibold text-slate-300">Предзаряд азота SA (800)</label><span class="mono text-white" id="valSAN2">800 psi</span></div><input id="slSAN2" type="range" min="0" max="1000" step="50" value="800"></div>
+        <div><div class="flex justify-between text-xs mb-1"><label for="slLeak" class="font-semibold text-slate-400">Внутренняя микроутечка</label><span class="mono text-white" id="valLeak">Норма</span></div><input id="slLeak" type="range" min="0" max="10" step="1" value="2"></div>
+      </div>
+
+      <!-- TAB 3: 12 FAULTS -->
+      <div id="tab-faults" class="hidden bg-slate-900 border border-slate-800 rounded-xl p-3.5 flex flex-col gap-1.5 max-h-[620px] overflow-y-auto">
+        <div class="text-xs font-semibold text-white mb-0.5">Имитация 12 типовых неисправностей:</div>
+        <label class="flex items-start gap-2 p-1.5 rounded bg-slate-950/70 border border-slate-800 cursor-pointer text-[11px]"><input id="fRV1Stuck" type="checkbox" class="mt-0.5 accent-red-500"><span><strong class="text-white">1. Залип золотник RV1</strong> — PV ≈ 0, нет перезагрузки.</span></label>
+        <label class="flex items-start gap-2 p-1.5 rounded bg-slate-950/70 border border-slate-800 cursor-pointer text-[11px]"><input id="fP4Back" type="checkbox" class="mt-0.5 accent-amber-500"><span><strong class="text-white">2. Подпор дренажа P4 UV1</strong> — PV не падает ниже 640 psi.</span></label>
+        <label class="flex items-start gap-2 p-1.5 rounded bg-slate-950/70 border border-slate-800 cursor-pointer text-[11px]"><input id="fCompOff" type="checkbox" class="mt-0.5 accent-amber-500"><span><strong class="text-white">3. Сбит компенсатор PV</strong> — вялый набор, высокий ток.</span></label>
+        <label class="flex items-start gap-2 p-1.5 rounded bg-slate-950/70 border border-slate-800 cursor-pointer text-[11px]"><input id="fSANoN2" type="checkbox" class="mt-0.5 accent-red-500"><span><strong class="text-white">4. Нет азота в SA</strong> — частые циклы UV1 (&lt;10 с).</span></label>
+        <label class="flex items-start gap-2 p-1.5 rounded bg-slate-950/70 border border-slate-800 cursor-pointer text-[11px]"><input id="chkClog055" type="checkbox" class="mt-0.5 accent-amber-500"><span><strong class="text-white">5. Засор жиклёра .055ø</strong> — SHUTDOWN не сбрасывает CB.</span></label>
+        <label class="flex items-start gap-2 p-1.5 rounded bg-slate-950/70 border border-slate-800 cursor-pointer text-[11px]"><input id="fMVPin" type="checkbox" class="mt-0.5 accent-red-500"><span><strong class="text-white">6. Срезан штифт ручки MV</strong> — золотник застрял.</span></label>
+        <label class="flex items-start gap-2 p-1.5 rounded bg-slate-950/70 border border-slate-800 cursor-pointer text-[11px]"><input id="fPreFillStuck" type="checkbox" class="mt-0.5 accent-amber-500"><span><strong class="text-white">7. Клин Pre-Fill (30107236)</strong> — цилиндры CB отсечены.</span></label>
+        <label class="flex items-start gap-2 p-1.5 rounded bg-slate-950/70 border border-slate-800 cursor-pointer text-[11px]"><input id="fCBRightDead" type="checkbox" class="mt-0.5 accent-red-500"><span><strong class="text-white">8. Перекрыт РВД прав. CB</strong> — Stand Jump на одном цилиндре.</span></label>
+        <label class="flex items-start gap-2 p-1.5 rounded bg-slate-950/70 border border-slate-800 cursor-pointer text-[11px]"><input id="chkClogB5" type="checkbox" class="mt-0.5 accent-red-500"><span><strong class="text-white">9. Засор жиклёра .094ø (B5)</strong> — палец Shot Pin не уходит.</span></label>
+        <label class="flex items-start gap-2 p-1.5 rounded bg-slate-950/70 border border-slate-800 cursor-pointer text-[11px]"><input id="fCNEC" type="checkbox" class="mt-0.5 accent-amber-500"><span><strong class="text-white">10. Засор CNEC (CR &gt; 100)</strong> — Shot Pin есть, Clamp стоит.</span></label>
+        <label class="flex items-start gap-2 p-1.5 rounded bg-slate-950/70 border border-slate-800 cursor-pointer text-[11px]"><input id="fCV12Leak" type="checkbox" class="mt-0.5 accent-amber-500"><span><strong class="text-white">11. Утечка CV1 / CV2</strong> — дрейф штропов в Float.</span></label>
+        <label class="flex items-start gap-2 p-1.5 rounded bg-slate-950/70 border border-slate-800 cursor-pointer text-[11px]"><input id="fCoilOpen" type="checkbox" class="mt-0.5 accent-red-500"><span><strong class="text-white">12. Обрыв катушек SV5/SV9</strong> — тест через дублёр.</span></label>
+        <div class="mt-1.5 pt-1.5 border-t border-slate-800">
+          <div id="diagFeed" class="text-[11px] text-slate-300 space-y-1 bg-slate-950/80 border border-slate-800 rounded-lg p-2 min-h-[60px]"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 2: VISUAL MANIFOLD & 6 CUTAWAY CYLINDERS (SYNCED WITH LIVE STATE) -->
+  <div id="view-cutaway" class="hidden max-w-[1720px] w-full mx-auto flex-1 flex flex-col gap-3.5 p-3.5">
+
+
+    <!-- SECTION 1: PHYSICAL MANIFOLD BLOCK (X-RAY CUTAWAY) -->
+    <section class="bg-slate-900 border border-slate-800 rounded-xl p-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-bold text-white uppercase tracking-wide">Главный гидроманифольд NOV TDS-11SA (физический блок в разрезе)</span>
+          <span class="mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-sky-300" id="lblManifoldMode">PV: 15 psi · SA/P: 2000 psi · UNLOAD</span>
+        </div>
+        <div class="text-[11px] text-slate-400">Нажимайте на соленоиды и ручку <strong class="text-sky-300">MV</strong> прямо на блоке или на карточках ниже</div>
+      </div>
+
+      <svg id="manifoldSvg" viewBox="0 0 1320 250" class="w-full h-auto block select-none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="blockMetal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#334155"/>
+            <stop offset="50%" stop-color="#1E293B"/>
+            <stop offset="100%" stop-color="#0F172A"/>
+          </linearGradient>
+          <linearGradient id="steelRod" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#94A3B8"/>
+            <stop offset="50%" stop-color="#F1F5F9"/>
+            <stop offset="100%" stop-color="#64748B"/>
+          </linearGradient>
+          <linearGradient id="brassHex" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F59E0B"/>
+            <stop offset="100%" stop-color="#92400E"/>
+          </linearGradient>
+        </defs>
+
+        <rect width="1320" height="250" fill="#0B1120" rx="8"/>
+
+        <!-- Main Physical Manifold Aluminum/Steel Block -->
+        <rect id="manifoldBlockBody" x="150" y="64" width="1020" height="122" rx="10" fill="url(#blockMetal)" stroke="#475569" stroke-width="2"/>
+        <!-- Mounting bolts on corners -->
+        <circle cx="168" cy="82" r="5" fill="#0F172A" stroke="#64748B" stroke-width="1.5"/>
+        <circle cx="1152" cy="82" r="5" fill="#0F172A" stroke="#64748B" stroke-width="1.5"/>
+        <circle cx="168" cy="168" r="5" fill="#0F172A" stroke="#64748B" stroke-width="1.5"/>
+        <circle cx="1152" cy="168" r="5" fill="#0F172A" stroke="#64748B" stroke-width="1.5"/>
+
+        <!-- X-Ray Internal Drilled Galleries inside the Manifold Block -->
+        <g id="xrayLayer">
+          <!-- High Pressure Main Gallery P / SA (Red) -->
+          <path id="mGalP" class="oil-red" d="M 328 106 L 1110 106"/>
+          <path id="mGalPFlow" class="flow-dots red" d="M 328 106 L 1110 106"/>
+          <!-- Pump Input PV Gallery -->
+          <path id="mGalPV" class="oil-blue" d="M 46 106 L 328 106"/>
+          <path id="mGalPVFlow" class="flow-dots blue" d="M 46 106 L 328 106"/>
+          <!-- Return Gallery T1 (Blue) -->
+          <path id="mGalT" class="oil-blue" d="M 1110 150 L 46 150"/>
+          <path id="mGalTFlow" class="flow-dots blue" d="M 1110 150 L 46 150"/>
+          <!-- Dedicated Drain / Pilot Channel (Dashed) -->
+          <path id="mGalD" class="oil-drain-blue" d="M 1110 172 L 46 172"/>
+          <path id="mGalDFlow" class="flow-dots amber" d="M 1110 172 L 46 172"/>
+
+          <!-- Vertical internal drillings to each solenoid & cartridge -->
+          <line x1="250" y1="64" x2="250" y2="150" stroke="#475569" stroke-width="2" stroke-dasharray="3 3"/>
+          <line x1="330" y1="64" x2="330" y2="172" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 3"/>
+          <line x1="450" y1="64" x2="450" y2="150" stroke="#64748B" stroke-width="2"/>
+          <line x1="570" y1="64" x2="570" y2="150" stroke="#64748B" stroke-width="2"/>
+          <line x1="690" y1="64" x2="690" y2="150" stroke="#64748B" stroke-width="2"/>
+          <line x1="810" y1="64" x2="810" y2="150" stroke="#64748B" stroke-width="2"/>
+          <line x1="930" y1="64" x2="930" y2="150" stroke="#64748B" stroke-width="2"/>
+          <line x1="1050" y1="64" x2="1050" y2="150" stroke="#64748B" stroke-width="2"/>
+        </g>
+
+        <!-- Left External Pump & Tank Pipes -->
+        <text x="86" y="96" fill="#CBD5E1" font-size="10" class="mono" text-anchor="middle" id="mPVLbl">← PV (Насос)</text>
+        <text x="86" y="142" fill="#93C5FD" font-size="10" class="mono" text-anchor="middle">→ T1 (В бак)</text>
+        <text x="86" y="166" fill="#FBBF24" font-size="9.5" class="mono" text-anchor="middle">→ DR (Дренаж)</text>
+
+        <!-- TOP-MOUNTED CARTRIDGES & SOLENOIDS (PHYSICAL LOOK) -->
+        <!-- RV1 Screw-in Cartridge -->
+        <g class="clickable-unit" data-focus="power">
+          <rect x="228" y="34" width="44" height="30" rx="3" fill="url(#brassHex)" stroke="#FDE68A" stroke-width="1"/>
+          <rect x="242" y="20" width="16" height="14" rx="2" fill="#94A3B8"/>
+          <text x="250" y="53" fill="#0F172A" font-size="10" font-weight="700" text-anchor="middle">RV1</text>
+          <text x="250" y="14" fill="#F87171" font-size="9" class="mono" text-anchor="middle" id="mRV1Txt">2200</text>
+        </g>
+
+        <!-- UV1 Screw-in Cartridge (QCDB-LAN) -->
+        <g class="clickable-unit" data-focus="power">
+          <rect id="mUV1Cap" x="304" y="30" width="52" height="34" rx="3" fill="#0284C7" stroke="#7DD3FC" stroke-width="1.2"/>
+          <rect x="322" y="16" width="16" height="14" rx="2" fill="#CBD5E1"/>
+          <text x="330" y="51" fill="#FFFFFF" font-size="10" font-weight="700" text-anchor="middle">UV1</text>
+          <text x="330" y="11" fill="#38BDF8" font-size="9" class="mono" text-anchor="middle" id="mUV1Txt">2000</text>
+        </g>
+
+        <!-- SV1 Solenoid Coil (Brake) -->
+        <g class="clickable-unit" data-toggle="brake">
+          <rect id="mSV1Coil" x="418" y="22" width="64" height="42" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+          <rect x="430" y="12" width="40" height="10" rx="2" fill="#0F172A" stroke="#475569"/>
+          <text x="450" y="42" fill="#F8FAFC" font-size="10.5" font-weight="700" text-anchor="middle">SV1</text>
+          <text x="450" y="56" fill="#94A3B8" font-size="8.5" text-anchor="middle">Тормоз</text>
+        </g>
+
+        <!-- SV9 + PCC (Counterbalance / Stand Jump) -->
+        <g class="clickable-unit" data-toggle="sj">
+          <rect id="mSV9Coil" x="538" y="22" width="64" height="42" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+          <text x="570" y="42" fill="#F8FAFC" font-size="10.5" font-weight="700" text-anchor="middle">SV9/PCC</text>
+          <text x="570" y="56" fill="#94A3B8" font-size="8.5" text-anchor="middle">Stand Jump</text>
+        </g>
+
+        <!-- SV2 Solenoid Coil (RLA) -->
+        <g class="clickable-unit" data-toggle="rla">
+          <rect id="mSV2Coil" x="658" y="22" width="64" height="42" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+          <text x="690" y="42" fill="#F8FAFC" font-size="10.5" font-weight="700" text-anchor="middle">SV2</text>
+          <text x="690" y="56" fill="#94A3B8" font-size="8.5" text-anchor="middle">Поворот</text>
+        </g>
+
+        <!-- SV5 Solenoid Coil (Shot Pin / Clamp) -->
+        <g class="clickable-unit" data-toggle="clamp">
+          <rect id="mSV5Coil" x="778" y="22" width="64" height="42" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+          <text x="810" y="42" fill="#F8FAFC" font-size="10.5" font-weight="700" text-anchor="middle">SV5</text>
+          <text x="810" y="56" fill="#94A3B8" font-size="8.5" text-anchor="middle">Shot Pin</text>
+        </g>
+
+        <!-- SV8 Solenoid Coil (Upper IBOP) -->
+        <g class="clickable-unit" data-toggle="ibop">
+          <rect id="mSV8Coil" x="898" y="22" width="64" height="42" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+          <text x="930" y="42" fill="#F8FAFC" font-size="10.5" font-weight="700" text-anchor="middle">SV8</text>
+          <text x="930" y="56" fill="#94A3B8" font-size="8.5" text-anchor="middle">IBOP</text>
+        </g>
+
+        <!-- SV6 / SV4 Solenoid Coil (Link Tilt / Float) -->
+        <g class="clickable-unit" data-toggle="lt">
+          <rect id="mSV6Coil" x="1018" y="22" width="64" height="42" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+          <text x="1050" y="42" fill="#F8FAFC" font-size="10.5" font-weight="700" text-anchor="middle">SV6/SV4</text>
+          <text x="1050" y="56" fill="#94A3B8" font-size="8.5" text-anchor="middle">Штропы</text>
+        </g>
+
+        <!-- RIGHT-SIDE MANUAL LEVER MV (RIG-UP / RUN / SHUTDOWN) -->
+        <g class="clickable-unit" data-toggle="mv">
+          <rect x="1170" y="92" width="44" height="66" rx="5" fill="#1E293B" stroke="#38BDF8" stroke-width="1.8"/>
+          <g id="mvLeverArm" transform="translate(1192,125) rotate(0)">
+            <line x1="0" y1="0" x2="54" y2="0" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="54" cy="0" r="9" fill="#EF4444" stroke="#FCA5A5" stroke-width="1.5"/>
+          </g>
+          <text x="1244" y="88" fill="#38BDF8" font-size="10" font-weight="700" text-anchor="middle">Ручка MV</text>
+          <text x="1244" y="176" fill="#F8FAFC" font-size="10" class="mono" text-anchor="middle" id="mMVTxt">RUN</text>
+        </g>
+
+        <!-- BOTTOM TEST PORTS (QUICK DISCONNECT NIPPLES) -->
+        <g font-size="9.5" class="mono" text-anchor="middle">
+          <rect x="234" y="186" width="32" height="16" rx="2" fill="#475569"/><text x="250" y="216" fill="#E2E8F0" id="tpPV">PV: 15</text>
+          <rect x="314" y="186" width="32" height="16" rx="2" fill="#EF4444"/><text x="330" y="216" fill="#FCA5A5" id="tpSA">*SA: 2000</text>
+          <rect x="434" y="186" width="32" height="16" rx="2" fill="#475569"/><text x="450" y="216" fill="#CBD5E1" id="tpB1">B1: 0</text>
+          <rect x="554" y="186" width="32" height="16" rx="2" fill="#0284C7"/><text x="570" y="216" fill="#7DD3FC" id="tpCB">CB: 1600</text>
+          <rect x="674" y="186" width="32" height="16" rx="2" fill="#475569"/><text x="690" y="216" fill="#CBD5E1" id="tpA2">A2/B2</text>
+          <rect x="794" y="186" width="32" height="16" rx="2" fill="#D97706"/><text x="810" y="216" fill="#FDE68A" id="tpB5">B5: 0</text>
+          <rect x="914" y="186" width="32" height="16" rx="2" fill="#475569"/><text x="930" y="216" fill="#CBD5E1" id="tpB8">B8: 0</text>
+          <rect x="1034" y="186" width="32" height="16" rx="2" fill="#475569"/><text x="1050" y="216" fill="#CBD5E1" id="tpLT">A6/B6</text>
+        </g>
+      </svg>
+    </section>
+
+    <!-- SECTION 2: 6 LIVE MECHANICAL CUTAWAY UNITS (GRID) -->
+    <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
+
+      <!-- CUTAWAY 1: UV1 + RV1 + SA ACCUMULATOR IN CROSS-SECTION -->
+      <div class="card-cutaway p-3 flex flex-col justify-between" id="card-power">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 class="text-xs font-bold text-white">1. Разрез картриджа UV1 / RV1 и Аккумулятора SA</h2>
+            <p class="text-[11px] text-slate-400">Видно мембрану азота N₂ и сброс насоса PV в бак</p>
+          </div>
+          <span class="mono text-[11px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300" id="c1Badge">UNLOAD</span>
+        </div>
+
+        <svg viewBox="0 0 420 210" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800 mb-2.5">
+          <!-- SA Accumulator Cutaway -->
+          <rect x="292" y="20" width="96" height="168" rx="44" fill="#0F172A" stroke="#64748B" stroke-width="2.5"/>
+          <!-- Nitrogen Gas Upper Chamber -->
+          <rect id="c1N2Rect" x="298" y="26" width="84" height="74" rx="34" fill="#38BDF8" fill-opacity="0.18"/>
+          <text x="340" y="56" fill="#7DD3FC" font-size="10" class="mono" text-anchor="middle">Азот N₂</text>
+          <text x="340" y="70" fill="#BAE6FD" font-size="9" class="mono" text-anchor="middle">800 psi</text>
+          <!-- Flexible Bladder / Piston Divider -->
+          <line id="c1Bladder" x1="298" y1="100" x2="382" y2="100" stroke="#F8FAFC" stroke-width="3"/>
+          <!-- Hydraulic Oil Lower Chamber -->
+          <rect id="c1OilRect" x="298" y="102" width="84" height="80" rx="28" fill="#EF4444" fill-opacity="0.65"/>
+          <text x="340" y="154" fill="#FEE2E2" font-size="10" class="mono" text-anchor="middle" id="c1SAText">2000 psi</text>
+
+          <!-- Pipe PV -> UV1 -> SA -->
+          <path id="c1PipePV" class="oil-blue" d="M 16 74 L 112 74"/>
+          <path id="c1PipePVF" class="flow-dots blue" d="M 16 74 L 112 74"/>
+          <path id="c1PipeSA" class="oil-red" d="M 224 74 L 298 134"/>
+          <path id="c1PipeSAF" class="flow-dots red" d="M 224 74 L 298 134"/>
+
+          <!-- UV1 Cutaway Body -->
+          <rect x="112" y="42" width="112" height="64" rx="6" fill="#172033" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="168" y="58" fill="#38BDF8" font-size="10" font-weight="700" text-anchor="middle">UV1 (QCDB-LAN)</text>
+          <!-- Moving Check Ball -->
+          <circle id="c1CheckBall" cx="144" cy="78" r="7" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.5"/>
+          <!-- Moving Spool -->
+          <rect id="c1UVSpool" x="174" y="68" width="34" height="18" rx="3" fill="url(#steelRod)"/>
+          <text x="168" y="100" fill="#94A3B8" font-size="8.5" class="mono" text-anchor="middle" id="c1UVTxt">P3→P4 ОТКРЫТ</text>
+
+          <!-- Dashed Vent P3 -> RV1 -->
+          <path id="c1Vent" class="oil-drain-blue" d="M 168 106 L 168 136"/>
+          <path id="c1VentF" class="flow-dots amber" d="M 168 136 L 168 106"/>
+
+          <!-- RV1 Cutaway Body -->
+          <rect x="112" y="136" width="112" height="54" rx="6" fill="#172033" stroke="#EF4444" stroke-width="1.5"/>
+          <text x="168" y="152" fill="#F87171" font-size="10" font-weight="700" text-anchor="middle">RV1 (Сброс в бак)</text>
+          <rect id="c1RVPoppet" x="148" y="160" width="40" height="14" rx="3" fill="#94A3B8"/>
+          <path id="c1TankOut" class="oil-blue" d="M 112 168 L 16 168"/>
+          <path id="c1TankOutF" class="flow-dots blue" d="M 112 168 L 16 168"/>
+          <text x="54" y="184" fill="#60A5FA" font-size="9" class="mono" text-anchor="middle">В БАК (T1)</text>
+          <text x="54" y="64" fill="#CBD5E1" font-size="9" class="mono" text-anchor="middle" id="c1PVText">PV: 15</text>
+        </svg>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <div>
+            <div class="flex justify-between text-[11px] mb-0.5"><span class="text-sky-300">UV1 разгрузка</span><span class="mono" id="vUV1">2000</span></div>
+            <input id="sUV1" type="range" min="400" max="2500" step="50" value="2000">
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-0.5"><span class="text-red-300">RV1 защита</span><span class="mono" id="vRV1">2200</span></div>
+            <input id="sRV1" type="range" min="400" max="2500" step="50" value="2200">
+          </div>
+        </div>
+      </div>
+
+      <!-- CUTAWAY 2: SHOT PIN + GEAR HOLE + CLAMP ON DRILL PIPE -->
+      <div class="card-cutaway p-3 flex flex-col justify-between" id="card-shotpin">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 class="text-xs font-bold text-white">2. Разрез Shot Pin, сальника, шестерни и Зажима Clamp</h2>
+            <p class="text-[11px] text-slate-400">Последовательность: B5 (400 psi) → палец в шестерню → Clamp (2000 psi)</p>
+          </div>
+          <span class="mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-amber-300" id="c2Badge">B5: 0 psi</span>
+        </div>
+
+        <svg viewBox="0 0 420 210" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800 mb-2.5">
+          <!-- Shot Pin Cylinder Housing Cutaway -->
+          <rect x="24" y="24" width="166" height="62" rx="5" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+          <!-- B5 Extend Chamber (Left of piston) -->
+          <rect id="c2B5Fill" x="28" y="28" width="18" height="54" fill="#3B82F6" fill-opacity="0.35"/>
+          <!-- A5 Retract Chamber (Right of piston) -->
+          <rect id="c2A5Fill" x="62" y="28" width="124" height="54" fill="#EF4444" fill-opacity="0.5"/>
+          <!-- Moving Shot Pin Piston & Rod -->
+          <g id="c2PinGroup" transform="translate(0,0)">
+            <rect x="46" y="28" width="18" height="54" rx="2" fill="url(#steelRod)" stroke="#0F172A" stroke-width="1"/>
+            <rect x="64" y="42" width="152" height="26" rx="3" fill="url(#steelRod)" stroke="#475569" stroke-width="1"/>
+            <!-- Highlighted Rod Seal on Pin -->
+            <rect id="c2SealRing" x="180" y="39" width="7" height="32" rx="2" fill="#F59E0B"/>
+          </g>
+          <text x="116" y="18" fill="#CBD5E1" font-size="9" class="mono" text-anchor="middle">B5 (400) · Shot Pin · A5 (2000)</text>
+
+          <!-- Rotating Gear Wheel with Pin Hole -->
+          <rect x="234" y="16" width="38" height="78" rx="4" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="234" y="40" width="38" height="30" fill="#0B1120" stroke="#64748B" stroke-width="1"/>
+          <text x="253" y="106" fill="#94A3B8" font-size="9" text-anchor="middle">Шестерня</text>
+
+          <!-- Clamp Cylinder & Drill Pipe Cross-Section (Bottom) -->
+          <rect x="24" y="122" width="248" height="72" rx="6" fill="#172033" stroke="#475569" stroke-width="1.5"/>
+          <!-- Drill Pipe in center -->
+          <circle cx="198" cy="158" r="24" fill="#0F172A" stroke="#94A3B8" stroke-width="5"/>
+          <text x="198" y="162" fill="#CBD5E1" font-size="9" font-weight="600" text-anchor="middle">Труба</text>
+          <!-- Clamp Oil Chamber -->
+          <rect id="c2ClampOil" x="28" y="132" width="34" height="52" fill="#3B82F6" fill-opacity="0.35"/>
+          <!-- Moving Clamp Piston & Jaw -->
+          <g id="c2ClampGroup" transform="translate(0,0)">
+            <rect x="62" y="132" width="18" height="52" fill="url(#steelRod)"/>
+            <rect x="80" y="148" width="52" height="20" fill="url(#steelRod)"/>
+            <rect x="132" y="134" width="16" height="48" rx="2" fill="#F59E0B"/>
+          </g>
+          <!-- Fixed Jaw Right -->
+          <rect x="232" y="134" width="16" height="48" rx="2" fill="#64748B"/>
+          <text x="148" y="116" fill="#CBD5E1" font-size="9.5" class="mono" text-anchor="middle">Цилиндр зажима Clamp (500 / 2000 psi)</text>
+
+          <!-- Status Callout on Right -->
+          <rect x="288" y="24" width="118" height="170" rx="6" fill="#0F172A" stroke="#1E293B"/>
+          <text x="347" y="46" fill="#FBBF24" font-size="10" font-weight="700" text-anchor="middle">Состояние узла</text>
+          <text x="347" y="70" fill="#E2E8F0" font-size="9.5" class="mono" text-anchor="middle" id="c2PinTxt">Палец: Втянут</text>
+          <text x="347" y="92" fill="#94A3B8" font-size="9.5" class="mono" text-anchor="middle" id="c2ClampTxt">Clamp: 500 psi</text>
+          <text x="347" y="120" fill="#34D399" font-size="9" text-anchor="middle" id="c2SealTxt">Сальник: Норма</text>
+          <text x="347" y="144" fill="#94A3B8" font-size="8.5" class="mono" text-anchor="middle">Жиклёр .094ø</text>
+          <text x="347" y="160" fill="#38BDF8" font-size="8.5" class="mono" text-anchor="middle" id="c2OrifTxt">Чистый</text>
+        </svg>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="bToggleClamp" class="flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 cursor-pointer">SV5: Включить Shot Pin → Clamp</button>
+          <div class="w-28">
+            <div class="flex justify-between text-[10px]"><span class="text-amber-300">B5 PRV</span><span class="mono" id="vPRV5">400</span></div>
+            <input id="sPRV5" type="range" min="100" max="1200" step="50" value="400">
+          </div>
+        </div>
+      </div>
+
+      <!-- CUTAWAY 3: COUNTERBALANCE CYLINDERS + SWIVEL BAIL ON HOOK + STAND JUMP -->
+      <div class="card-cutaway p-3 flex flex-col justify-between" id="card-cb">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 class="text-xs font-bold text-white">3. Разрез противовеса: серьга на крюке + 2 цилиндра</h2>
+            <p class="text-[11px] text-slate-400">Видно отрыв серьги от крюка при Stand Jump и сброс в Shutdown</p>
+          </div>
+          <span class="mono text-[11px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300" id="c3Badge">CB: 1600 psi</span>
+        </div>
+
+        <svg viewBox="0 0 420 210" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800 mb-2.5">
+          <!-- Fixed Hook Ears Bar (Top) -->
+          <rect x="64" y="16" width="212" height="22" rx="6" fill="#475569" stroke="#94A3B8" stroke-width="1.5"/>
+          <text x="170" y="31" fill="#F8FAFC" font-size="10" font-weight="700" text-anchor="middle">КРЮК ТАЛЕВОЙ СИСТЕМЫ (HOOK)</text>
+
+          <!-- Left & Right Counterbalance Cylinders (Cutaway) -->
+          <!-- Left Cylinder -->
+          <rect x="86" y="38" width="34" height="106" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="1.8"/>
+          <rect id="c3OilL" x="90" y="96" width="26" height="44" fill="#EF4444" fill-opacity="0.65"/>
+          <rect id="c3PistL" x="90" y="84" width="26" height="12" fill="url(#steelRod)"/>
+          <rect id="c3RodL" x="98" y="38" width="10" height="46" fill="url(#steelRod)"/>
+
+          <!-- Right Cylinder -->
+          <rect x="220" y="38" width="34" height="106" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="1.8"/>
+          <rect id="c3OilR" x="224" y="96" width="26" height="44" fill="#EF4444" fill-opacity="0.65"/>
+          <rect id="c3PistR" x="224" y="84" width="26" height="12" fill="url(#steelRod)"/>
+          <rect id="c3RodR" x="232" y="38" width="10" height="46" fill="url(#steelRod)"/>
+
+          <!-- Moving Top Drive Swivel Bail (Bottom) -->
+          <g id="c3BailGroup" transform="translate(0,0)">
+            <rect x="76" y="148" width="188" height="36" rx="8" fill="#D97706" stroke="#FDE68A" stroke-width="1.8"/>
+            <text x="170" y="170" fill="#0F172A" font-size="11" font-weight="700" text-anchor="middle">СЕРЬГА СВП (SWIVEL BAIL)</text>
+          </g>
+          <text x="170" y="200" fill="#94A3B8" font-size="9" class="mono" text-anchor="middle" id="c3LiftTxt">СВП сбалансирован (RUN)</text>
+
+          <!-- CB Accumulator 728 in3 (Right) -->
+          <rect x="314" y="26" width="76" height="156" rx="34" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>
+          <rect x="320" y="32" width="64" height="66" rx="28" fill="#38BDF8" fill-opacity="0.18"/>
+          <text x="352" y="64" fill="#7DD3FC" font-size="9.5" class="mono" text-anchor="middle">N₂ 900</text>
+          <line id="c3AccLine" x1="320" y1="100" x2="384" y2="100" stroke="#F8FAFC" stroke-width="2.5"/>
+          <rect id="c3AccOil" x="320" y="102" width="64" height="74" rx="26" fill="#EF4444" fill-opacity="0.6"/>
+          <text x="352" y="198" fill="#7DD3FC" font-size="9" class="mono" text-anchor="middle">Акк. CB 728 in³</text>
+        </svg>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button data-mv="RIG-UP" class="cmv-btn px-2 py-1.5 rounded text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer">RIG-UP</button>
+          <button data-mv="RUN" class="cmv-btn px-2 py-1.5 rounded text-[11px] font-semibold bg-blue-600 text-white border border-blue-500 cursor-pointer">RUN</button>
+          <button data-mv="SHUTDOWN" class="cmv-btn px-2 py-1.5 rounded text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer">SHUTDOWN</button>
+          <button id="bToggleSJ" class="flex-1 py-1.5 px-2 rounded text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 cursor-pointer">SV9 Stand Jump</button>
+        </div>
+      </div>
+
+      <!-- CUTAWAY 4: HYDRAULIC DISC BRAKES (SV1 / PC1 1500 PSI) -->
+      <div class="card-cutaway p-3 flex flex-col justify-between" id="card-brake">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 class="text-xs font-bold text-white">4. Разрез дисковых тормозов AC-двигателя (SV1)</h2>
+            <p class="text-[11px] text-slate-400">PC1 (1500 psi) → жиклёр .071ø → поршни двух суппортов (B1)</p>
+          </div>
+          <span class="mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300" id="c4Badge">B1: 0 psi</span>
+        </div>
+
+        <svg viewBox="0 0 420 190" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800 mb-2.5">
+          <!-- Rotating Rotor Disc -->
+          <rect x="196" y="20" width="28" height="150" rx="4" fill="#475569" stroke="#CBD5E1" stroke-width="1.5"/>
+          <line id="c4DiscStripe" x1="202" y1="36" x2="218" y2="36" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+          <text x="210" y="183" fill="#94A3B8" font-size="9" text-anchor="middle">Тормозной диск</text>
+
+          <!-- Left Caliper Cutaway -->
+          <rect x="64" y="54" width="118" height="82" rx="6" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+          <rect id="c4OilL" x="70" y="66" width="38" height="58" fill="#3B82F6" fill-opacity="0.35"/>
+          <g id="c4PistL" transform="translate(0,0)">
+            <rect x="108" y="66" width="28" height="58" fill="url(#steelRod)"/>
+            <rect x="136" y="72" width="20" height="46" rx="2" fill="#F59E0B"/>
+          </g>
+
+          <!-- Right Caliper Cutaway -->
+          <rect x="238" y="54" width="118" height="82" rx="6" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+          <rect id="c4OilR" x="312" y="66" width="38" height="58" fill="#3B82F6" fill-opacity="0.35"/>
+          <g id="c4PistR" transform="translate(0,0)">
+            <rect x="284" y="66" width="28" height="58" fill="url(#steelRod)"/>
+            <rect x="264" y="72" width="20" height="46" rx="2" fill="#F59E0B"/>
+          </g>
+
+          <!-- Feed lines to both calipers -->
+          <path id="c4Pipe" class="oil-idle" d="M 64 95 L 20 95 L 20 26 L 400 26 L 400 95 L 356 95"/>
+          <text x="210" y="16" fill="#CBD5E1" font-size="9.5" class="mono" text-anchor="middle" id="c4Txt">Расторможен (диск вращается)</text>
+        </svg>
+
+        <button id="bToggleBrake" class="w-full py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 cursor-pointer">SV1: Включить дисковый тормоз (1500 psi)</button>
+      </div>
+
+      <!-- CUTAWAY 5: UPPER IBOP BALL VALVE + ACTUATOR + TIME-DELAY ACCUMULATOR -->
+      <div class="card-cutaway p-3 flex flex-col justify-between" id="card-ibop">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 class="text-xs font-bold text-white">5. Разрез верхнего шарового крана IBOP (SV8)</h2>
+            <p class="text-[11px] text-slate-400">Поворот шара на 90° + аккумулятор задержки 30 in³ (порт C4 / B8)</p>
+          </div>
+          <span class="mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300" id="c5Badge">ОТКРЫТ</span>
+        </div>
+
+        <svg viewBox="0 0 420 190" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800 mb-2.5">
+          <!-- Drill string bore (vertical) -->
+          <rect x="160" y="10" width="60" height="170" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+          <rect id="c5MudFlow" x="176" y="10" width="28" height="170" fill="#0EA5E9" fill-opacity="0.3"/>
+
+          <!-- Ball Valve Cutaway in Center -->
+          <circle cx="190" cy="95" r="34" fill="#334155" stroke="#CBD5E1" stroke-width="2"/>
+          <g id="c5BallRot" transform="translate(190,95) rotate(0)">
+            <rect x="-14" y="-34" width="28" height="68" fill="#0EA5E9" fill-opacity="0.65" stroke="#38BDF8" stroke-width="1.5"/>
+          </g>
+
+          <!-- Actuator Cylinder Left -->
+          <rect x="28" y="64" width="94" height="62" rx="5" fill="#1E293B" stroke="#64748B" stroke-width="1.8"/>
+          <rect id="c5Oil" x="32" y="70" width="24" height="50" fill="#3B82F6" fill-opacity="0.35"/>
+          <rect id="c5Pist" x="56" y="70" width="16" height="50" fill="url(#steelRod)"/>
+          <line id="c5Link" x1="72" y1="95" x2="156" y2="95" stroke="#CBD5E1" stroke-width="5"/>
+          <text x="75" y="144" fill="#94A3B8" font-size="9" text-anchor="middle">Привод SV8</text>
+
+          <!-- Time-Delay Accumulator 30 in3 (Right) -->
+          <rect x="294" y="34" width="70" height="122" rx="30" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
+          <rect x="300" y="40" width="58" height="52" rx="22" fill="#F59E0B" fill-opacity="0.16"/>
+          <text x="329" y="68" fill="#FDE68A" font-size="9" class="mono" text-anchor="middle">N₂ 800</text>
+          <rect id="c5AccOil" x="300" y="120" width="58" height="30" rx="14" fill="#EF4444" fill-opacity="0.6"/>
+          <text x="329" y="172" fill="#FBBF24" font-size="9" class="mono" text-anchor="middle" id="c5B8Txt">B8: 0 psi · 30 in³</text>
+        </svg>
+
+        <button id="bToggleIBOP" class="w-full py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-500 cursor-pointer">SV8: Закрыть верхний IBOP</button>
+      </div>
+
+      <!-- CUTAWAY 6: LINK TILT CYLINDERS & ELEVATOR LINKS (SV6 / SV4) -->
+      <div class="card-cutaway p-3 flex flex-col justify-between" id="card-lt">
+        <div class="flex items-center justify-between mb-2">
+          <div>
+            <h2 class="text-xs font-bold text-white">6. Разрез цилиндров отклонения штропов (SV6 / SV4)</h2>
+            <p class="text-[11px] text-slate-400">Наклон элеватора (1500 psi) в Drill / Mousehole и режим Float</p>
+          </div>
+          <span class="mono text-[11px] px-2 py-0.5 rounded bg-slate-800 text-sky-300" id="c6Badge">НЕЙТРАЛЬ</span>
+        </div>
+
+        <svg viewBox="0 0 420 190" class="w-full h-auto bg-slate-950 rounded-lg border border-slate-800 mb-2.5">
+          <!-- Well Center Reference Line -->
+          <line x1="210" y1="16" x2="210" y2="176" stroke="#334155" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <text x="72" y="28" fill="#94A3B8" font-size="9.5" class="mono" text-anchor="middle">← DRILL</text>
+          <text x="348" y="28" fill="#94A3B8" font-size="9.5" class="mono" text-anchor="middle">MOUSEHOLE →</text>
+
+          <!-- Pivot Top Drive Link Adapter -->
+          <rect x="176" y="16" width="68" height="22" rx="4" fill="#475569" stroke="#94A3B8"/>
+
+          <!-- Swinging Links + Elevator -->
+          <g id="c6LinksGroup" transform="translate(210,38) rotate(0)">
+            <line x1="-10" y1="0" x2="-10" y2="112" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+            <line x1="10" y1="0" x2="10" y2="112" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+            <rect x="-26" y="108" width="52" height="22" rx="5" fill="#DC2626" stroke="#FCA5A5" stroke-width="1.5"/>
+            <text x="0" y="123" fill="#FFFFFF" font-size="9" font-weight="700" text-anchor="middle">Элеватор</text>
+          </g>
+
+          <!-- Horizontal Cutaway Tilt Cylinder pushing the links -->
+          <rect x="34" y="70" width="110" height="32" rx="4" fill="#1E293B" stroke="#64748B" stroke-width="1.8"/>
+          <rect id="c6OilLeft" x="38" y="74" width="46" height="24" fill="#3B82F6" fill-opacity="0.45"/>
+          <rect id="c6OilRight" x="96" y="74" width="44" height="24" fill="#3B82F6" fill-opacity="0.45"/>
+          <rect id="c6Piston" x="84" y="74" width="12" height="24" fill="url(#steelRod)"/>
+          <line id="c6Rod" x1="96" y1="86" x2="200" y2="86" stroke="#CBD5E1" stroke-width="4.5"/>
+        </svg>
+
+        <div class="grid grid-cols-4 gap-1.5">
+          <button data-lt="DRILL" class="clt-btn py-1.5 rounded text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer">DRILL</button>
+          <button data-lt="NEUTRAL" class="clt-btn py-1.5 rounded text-[11px] font-semibold bg-blue-600 text-white border border-blue-500 cursor-pointer">ЦЕНТР</button>
+          <button data-lt="MOUSEHOLE" class="clt-btn py-1.5 rounded text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer">MOUSEH.</button>
+          <button id="bToggleFloat" class="py-1.5 rounded text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer">FLOAT</button>
+        </div>
+      </div>
+
+    </section>
+  
+  </div>
+
+  <!-- VIEW 3: COMPLETE SM00856 MANUAL REFERENCE CATALOG -->
+  <div id="view-catalog" class="hidden max-w-[1720px] w-full mx-auto flex-1 flex flex-col gap-3 p-3.5">
+    <div class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h2 class="text-sm font-bold text-white">Полный справочник клапанов, картриджей, жиклёров и портов NOV TDS-11SA (SM00856)</h2>
+        <p class="text-xs text-slate-400">Все тонкости схемы: гнёзда картриджей (T-21A, T-11A, T-10A, T-3A), уставки, пилотные связи и типовые отказы</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="catSearch" type="text" placeholder="Поиск (UV1, CNEC, .094, B5, LA6...)" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white outline-none focus:border-blue-500 w-64">
+        <select id="catFilter" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 outline-none">
+          <option value="ALL">Все контуры</option>
+          <option value="HPU">Питание / HPU / UV1 / RV1 / PF</option>
+          <option value="BRAKE">Тормоз (SV1 / PC1)</option>
+          <option value="CB">Противовес / Stand Jump / Pre-Fill</option>
+          <option value="RLA">Вращение RLA (SV2)</option>
+          <option value="SP">Shot Pin и Clamp (SV5 / CNEC)</option>
+          <option value="IBOP">Верхний IBOP (SV8)</option>
+          <option value="LT">Штропы Link Tilt / Float (SV6 / SV4)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="bg-slate-900 border border-slate-800 rounded-xl overflow-x-auto">
+      <table class="w-full text-left border-collapse text-xs">
+        <thead>
+          <tr class="border-b border-slate-700 bg-slate-950/70 mono text-[11px] text-slate-300">
+            <th class="py-2.5 px-3">Код</th>
+            <th class="py-2.5 px-3">Контур</th>
+            <th class="py-2.5 px-3">Тип / Гнездо / P/N</th>
+            <th class="py-2.5 px-3">Уставка / Размер</th>
+            <th class="py-2.5 px-3">Как работает и тонкости в схеме SM00856</th>
+          </tr>
+        </thead>
+        <tbody id="catTableBody" class="divide-y divide-slate-800/80 text-slate-300"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const VIEWBOXES = {
+        all: '0 0 1620 920',
+        hpu: '0 30 620 880',
+        cb: '580 80 390 820',
+        sp: '930 80 350 820',
+        lt: '1245 80 375 820'
+      };
+
+      const INSPECTOR = {
+        tank: { title: 'Гидробак (Tank / T1 / DR)', code: 'Reservoir', desc: 'Принимает синие обратные линии через фильтр 6 µm и отдельную пунктирную дренажную магистраль (P4 UV1, дренажи редукторов и корпуса мотора RLA).' },
+        return_filter: { title: 'Возвратный фильтр 6 µm', code: 'Return Filter', desc: 'Засорение фильтра создаёт противодавление на сливе и нарушает работу разгрузочного картриджа UV1.' },
+        motor_pump: { title: 'Двигатель 10 HP + Сдвоенный насос', code: 'PV + PF', desc: 'Насос PV имеет компенсатор с пунктирным пилотом от выхода (пик тока на 800 psi); насос PF на том же валу питает смазку редуктора.' },
+        rv2: { title: 'Картридж RV2 (T-10A)', code: '400 psi', desc: 'Предохранительный клапан с пилотом от линии PF. Поддерживает 400 psi для гидромотора смазки.' },
+        lube_motor: { title: 'Гидромотор смазки редуктора', code: '3.0 in³/rev', desc: 'Приводит маслонасос редуктора; контроль по реле давления смазки (норма >18 psi, тревога <11 psi).' },
+        rv1: { title: 'Картридж RV1 (Vented Relief)', code: '2200 psi', desc: 'Имеет внутренний пилот от PV и внешний пунктирный пилот разгрузки Vent P3 от UV1. При сбросе P3 в бак переводит насос в холостой ход (PV ≈ 0).' },
+        uv1: { title: 'Картридж UV1 (Sun QCDB-LAN)', code: '107028-1ANB · T-21A', desc: 'Встроенный обратный клапан (P1→P2), пунктирный пилот считывания P2 (SA sense), линия разгрузки P3 (к RV1) и отдельный дренаж P4 в бак. Дифференциал 20%.' },
+        sa_acc: { title: 'Системный аккумулятор SA', code: '125 in³ · N₂ 800 psi', desc: 'Аккумулирует системное давление 2000 psi и обеспечивает плавный цикл Load/Unload.' },
+        pc1: { title: 'Картридж PC1 (T-11A, Редуктор)', code: 'P1 = 1500 psi', desc: 'Нормально-открытый редукционный клапан с пунктирным пилотом от выхода P1 и отдельным дренажем в бак.' },
+        sv1: { title: 'Соленоид SV1 (D03)', code: 'Brake', desc: 'Подаёт 1500 psi через жиклёр .071ø на дисковые тормоза (B1) и сбрасывает в бак при растормаживании.' },
+        orif_071: { title: 'Жиклёр тормозов .071ø', code: 'Orifice', desc: 'Смягчает включение и растормаживание дисковых суппортов AC-двигателей.' },
+        brake_calipers: { title: 'Дисковые суппорты (×2)', code: 'Порт B1', desc: 'Тормозные суппорты на верхних концах двух буровых AC-двигателей.' },
+        pcc_sv9: { title: 'Картридж PCC + SV9 / SJR (Stand Jump)', code: '1600 + 200 psi', desc: 'Редукционный картридж PCC задаёт базу противовеса. Соленоид SV9 с картриджем SJR подаёт пунктирный пилот на повышение давления CB на 190–300 psi.' },
+        mv_valve: { title: 'Ручной клапан MV (D03) + CV3 (75 psi)', code: 'Rig-Up / Run / Shut', desc: 'Обратный клапан CV3 (75 psi) и 3-позиционный ручной распределитель MV управляют режимами противовеса и сбросом давления в SHUTDOWN.' },
+        orif_010: { title: 'Пилотный жиклёр .010ø (линия XC)', code: 'XC 90 psi', desc: 'Калиброванный жиклёр на пунктирной пилотной линии XC к блоку Pre-Fill и нормально-открытому логическому картриджу.' },
+        prefill: { title: 'Блок Pre-Fill Manifold (2 картриджа)', code: 'M854000258-2', desc: 'Включает клапан последовательности Sequence 30107236-1DN и нормально-открытый логический картридж NO Logic, управляемый по линии XC.' },
+        cb_cyls: { title: 'Цилиндры противовеса (ЛЕВ/ПРАВ) + Акк. CB', code: '728 in³ · N₂ 900 psi', desc: 'Два параллельных цилиндра между серьгой и крюком. При перекрытии одного РВД возникает опасный перекос серьги.' },
+        orif_055: { title: 'Жиклёр слива противовеса .055ø', code: 'CB Drain', desc: 'Демпфирует сброс давления из 728-куб. аккумулятора CB при переводе MV в SHUTDOWN.' },
+        sv2: { title: 'Соленоид SV2 + 2× картриджа PRV-L / PRV-R', code: '1600 psi Fwd/Rev', desc: 'Два отдельных перекрёстных предохранительных картриджа ограничивают момент вращения RLA в обе стороны на 1600 psi.' },
+        rla_orif: { title: 'Дроссель скорости RLA', code: 'Flow Orifice', desc: 'Ограничивает скорость вращения гидромотора поворотного адаптера штропов.' },
+        rla_motor: { title: 'Гидромотор RLA + дренаж корпуса', code: 'A2 / B2 + Drain', desc: 'Гидромотор вращения поворотной головки с отдельной пунктирной линией дренажа корпуса в бак.' },
+        sv5: { title: 'Соленоид SV5 + картридж PRV (T-10A)', code: 'B5 = 400 psi', desc: 'Отдельный предохранительный/редукционный картридж T-10A ограничивает давление выдвижения пальца Shot Pin на 400 psi.' },
+        orif_094: { title: 'Два жиклёра .094ø (линии B5 и A5)', code: '2× .094ø', desc: 'Стоят на обеих линиях цилиндра Shot Pin. При засоре жиклёра B5 давление запирается и палец не втягивается.' },
+        cnec: { title: 'Картриджи C5 (PO-Check) и CNEC', code: 'CR < 100 psi', desc: 'После входа пальца Shot Pin пунктирный пилот открывает управляемый обратный клапан C5 и подаёт 2000 psi через CNEC на зажим Clamp.' },
+        shotpin_clamp: { title: 'Цилиндры Shot Pin и Clamp', code: '400 / 500 / 2000 psi', desc: 'Последовательность: в покое Shot Pin втянут (2000), Clamp открыт (500); при команде Shot Pin выходит (400), затем Clamp сжимается (2000).' },
+        sv8: { title: 'Соленоид верхнего IBOP (SV8)', code: 'D03 · Порт B8', desc: 'Управляет цилиндром верхнего шарового крана. После сброса B8 должен упасть ниже 100 psi.' },
+        orif_031: { title: 'Два жиклёра .031ø (IBOP)', code: '2× .031ø', desc: 'Совместно с аккумулятором 30 in³ создают задержку спада давления на порту C4.' },
+        ibop_acc: { title: 'Верхний IBOP + Аккумулятор задержки', code: '30 in³ · N₂ 800 psi', desc: 'Шаровой кран IBOP и аккумулятор задержки времени.' },
+        sv6_sv4: { title: 'Отдельные соленоиды SV6 (Tilt) и SV4 (Float)', code: 'D03', desc: 'SV6 наклоняет штропы (Drill/Mousehole), а SV4 подаёт пилот на перевод цилиндров в свободное плавание (Float).' },
+        lt_logic: { title: 'Картриджи LB6, CB6/CA6 (1500) и CV1/CV2', code: 'Link Tilt Stack', desc: 'Логический картридж LB6, балансировочные CB6/CA6 (4×1500 psi) с пунктирным дренажем и обратные клапаны CV1/CV2.' },
+        lt_cyls: { title: 'Цилиндры Link Tilt (×2)', code: '3.250" Dia', desc: 'Отклоняют штропы с элеватором от центра скважины к шурфу (Mousehole).' }
+      };
+
+      const state = {
+        motorOn: true, manualOverride: false,
+        rv1: 2200, uv1: 2000, rv2: 400, pc1: 1500, pcc: 1600, prv5: 400, saN2: 800, leakLevel: 2,
+        fRV1Stuck: false, fP4Back: false, fCompOff: false, fSANoN2: false, clog055: false,
+        fMVPin: false, fPreFillStuck: false, fCBRightDead: false, clogB5: false, fCNEC: false, fCV12Leak: false, fCoilOpen: false,
+        mvMode: 'RUN', mvActual: 'RUN', standJump: false, brakeOn: false, rlaDir: 'STOP', clampOn: false, ibopClosed: false, ltDir: 'NEUTRAL', ltFloat: false,
+        pv: 0, sa: 2000, pf: 400, cb: 1600, b1: 0, b5: 0, cr: 0, b8: 0,
+        unloaded: true, oilTemp: 42, motorAmps: 6.2,
+        rotorAngle: 0, rlaAngle: 0, ltAngle: 0, cbExtL: 0.48, cbExtR: 0.48, shotPinPos: 0, clampPos: 0, brakePos: 0,
+        histPV: new Array(160).fill(0), histSA: new Array(160).fill(2000), histCB: new Array(160).fill(1600), scopeTick: 0,
+        xray: true, discY: 36, ibopAngle: 0
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function stepSimulation(dt) {
+        const effSAN2 = state.fSANoN2 ? 40 : state.saN2;
+        const accCap = Math.max(0.10, effSAN2 / 800);
+        const reloadThreshold = state.uv1 * 0.80;
+        if (!state.fMVPin) state.mvActual = state.mvMode;
+        const sv9Eff = state.standJump && (!state.fCoilOpen || state.manualOverride);
+        const sv5Eff = state.clampOn && (!state.fCoilOpen || state.manualOverride);
+
+        state.pf += ((state.motorOn ? Math.min(state.rv2, 400) : 0) - state.pf) * Math.min(1, dt * 8);
+
+        let demand = state.leakLevel * 8;
+        if (state.mvActual === 'SHUTDOWN' && !state.clog055) demand += 420;
+        if (state.mvActual === 'RIG-UP' && !state.fPreFillStuck && state.pcc > 50 && state.cbExtL < 0.96) demand += 210;
+        if (sv9Eff && state.mvActual === 'RUN' && !state.fPreFillStuck && state.cb < Math.min(state.sa, state.pcc + 200) - 10) demand += 180;
+        if (state.brakeOn && state.b1 < Math.min(state.sa, state.pc1) - 15) demand += 190;
+        if (state.rlaDir !== 'STOP') demand += 340;
+        if (sv5Eff && state.clampPos < 0.98 && !state.fCNEC) demand += 250;
+        if (state.ltDir !== 'NEUTRAL' && !state.ltFloat) {
+          const tgt = state.ltDir === 'DRILL' ? -24 : 24;
+          if (Math.abs(state.ltAngle - tgt) > 1) demand += 230;
+        }
+        if (state.fCV12Leak && state.ltFloat) demand += 45;
+
+        if (!state.motorOn) {
+          state.unloaded = false;
+          state.pv += (0 - state.pv) * Math.min(1, dt * 10);
+          state.sa = Math.max(0, state.sa - (demand / accCap) * dt);
+          state.oilTemp += (36 - state.oilTemp) * dt * 0.15;
+          state.motorAmps += (0 - state.motorAmps) * Math.min(1, dt * 10);
+        } else {
+          if (state.fRV1Stuck) state.unloaded = true;
+          else if (state.uv1 > state.rv1) state.unloaded = false;
+          else {
+            if (!state.unloaded && state.sa >= state.uv1) state.unloaded = true;
+            else if (state.unloaded && state.sa <= reloadThreshold) state.unloaded = false;
+          }
+
+          if (state.unloaded) {
+            state.pv += ((state.fP4Back ? 640 : 15) - state.pv) * Math.min(1, dt * 12);
+            state.sa = Math.max(0, state.sa - (demand / accCap) * dt);
+            state.oilTemp += ((state.fP4Back ? 58 : 42) - state.oilTemp) * dt * 0.14;
+            state.motorAmps += ((state.fP4Back ? 9.4 : 6.2) - state.motorAmps) * Math.min(1, dt * 8);
+          } else {
+            const maxP = state.rv1;
+            const compFactor = state.fCompOff ? 0.32 : 1.0;
+            state.sa = Math.max(0, Math.min(maxP, state.sa + ((680 * compFactor - demand * 0.52) / accCap) * dt));
+            state.pv += (Math.min(maxP, Math.max(state.sa + 35, 120)) - state.pv) * Math.min(1, dt * 12);
+            state.oilTemp += ((state.uv1 > state.rv1 ? 79 : (state.fCompOff ? 58 : 48)) - state.oilTemp) * dt * 0.22;
+            const targetAmps = state.fCompOff ? 15.8 : (state.pv > 700 && state.pv < 1000 ? 12.6 : 10.4);
+            state.motorAmps += (targetAmps - state.motorAmps) * Math.min(1, dt * 8);
+          }
+        }
+
+        if (state.mvActual === 'SHUTDOWN') {
+          if (!state.clog055 && !state.fPreFillStuck) state.cb += (0 - state.cb) * Math.min(1, dt * 2.5);
+        } else if (!state.fPreFillStuck) {
+          const desired = (state.mvActual === 'RUN' && sv9Eff) ? state.pcc + 200 : state.pcc;
+          state.cb += (Math.min(state.sa, desired) - state.cb) * Math.min(1, dt * 5);
+        }
+
+        const targetExt = state.fPreFillStuck ? state.cbExtL
+          : state.mvActual === 'SHUTDOWN' ? 0.1
+          : state.mvActual === 'RIG-UP' ? (state.cb > 200 ? 0.95 : 0.12)
+          : (sv9Eff && state.cb > 1000 ? 0.90 : (state.cb > 400 ? 0.50 : 0.15));
+        state.cbExtL += (targetExt - state.cbExtL) * Math.min(1, dt * 3);
+        state.cbExtR += ((state.fCBRightDead ? 0.15 : targetExt) - state.cbExtR) * Math.min(1, dt * 3);
+
+        state.b1 += ((state.brakeOn ? Math.min(state.sa, state.pc1) : 0) - state.b1) * Math.min(1, dt * 8);
+        state.brakePos += ((state.b1 > 300 ? 1 : 0) - state.brakePos) * Math.min(1, dt * 8);
+
+        if (sv5Eff) state.b5 += (Math.min(state.sa, state.prv5) - state.b5) * Math.min(1, dt * 8);
+        else if (!state.clogB5) state.b5 += (0 - state.b5) * Math.min(1, dt * 8);
+        state.shotPinPos += ((state.b5 > 180 ? 1 : 0) - state.shotPinPos) * Math.min(1, dt * 6);
+        state.cr += (((sv5Eff && state.shotPinPos > 0.85) ? (state.fCNEC ? 480 : 45) : 0) - state.cr) * Math.min(1, dt * 7);
+        state.clampPos += (((sv5Eff && state.shotPinPos > 0.85 && !state.fCNEC && state.sa > 600) ? 1 : 0) - state.clampPos) * Math.min(1, dt * 5);
+
+        state.b8 += ((state.ibopClosed ? Math.min(state.sa, 1800) : 0) - state.b8) * Math.min(1, dt * (state.ibopClosed ? 6 : 1.3));
+        state.ibopAngle += ((state.ibopClosed ? 90 : 0) - state.ibopAngle) * Math.min(1, dt * 5);
+        if (state.brakePos < 0.4) { state.discY += dt * 180; if (state.discY > 154) state.discY = 30; }
+
+        if (state.motorOn) state.rotorAngle = (state.rotorAngle + dt * 360) % 360;
+        if (state.rlaDir !== 'STOP' && state.sa > 250) state.rlaAngle = (state.rlaAngle + (state.rlaDir === 'RIGHT' ? 1 : -1) * dt * 210) % 360;
+
+        let targetLT = 0;
+        if (state.ltFloat) targetLT = state.fCV12Leak && state.sa > 200 ? 19 : 0;
+        else if (state.sa > 300) targetLT = state.ltDir === 'DRILL' ? -26 : (state.ltDir === 'MOUSEHOLE' ? 26 : 0);
+        state.ltAngle += (targetLT - state.ltAngle) * Math.min(1, dt * (state.ltFloat && state.fCV12Leak ? 1.2 : 4.5));
+
+        state.scopeTick += dt;
+        if (state.scopeTick >= 0.07) {
+          state.scopeTick = 0;
+          state.histPV.push(state.pv); state.histSA.push(state.sa); state.histCB.push(state.cb);
+          if (state.histPV.length > 160) { state.histPV.shift(); state.histSA.shift(); state.histCB.shift(); }
+        }
+      }
+
+      function setPipe(pipeId, flowId, pipeClass, flowClass, reverse) {
+        const p = el(pipeId), f = el(flowId);
+        if (p) p.setAttribute('class', 'pipe-base ' + pipeClass);
+        if (f) {
+          let cls = 'flow-overlay';
+          if (flowClass) cls += ' ' + flowClass;
+          if (reverse) cls += ' reverse';
+          f.setAttribute('class', cls);
+        }
+      }
+
+      function renderUI() {
+        const pv = Math.round(state.pv), sa = Math.round(state.sa), pf = Math.round(state.pf),
+              cb = Math.round(state.cb), b1 = Math.round(state.b1), b5 = Math.round(state.b5),
+              cr = Math.round(state.cr), b8 = Math.round(state.b8);
+
+        el('readPV').textContent = pv + ' psi';
+        el('readSA').textContent = sa + ' psi';
+        el('readPF').textContent = pf + ' psi';
+        el('readCB').textContent = cb + ' psi';
+        el('readB1').textContent = b1 + ' psi';
+        el('readB5').textContent = b5 + ' / ' + cr;
+        el('readB8').textContent = b8 + ' psi';
+        el('readAmps').textContent = state.motorAmps.toFixed(1) + ' A · ' + Math.round(state.oilTemp) + '°C';
+
+        const badge = el('badgeUnload');
+        if (!state.motorOn) { badge.textContent = 'СТОП'; badge.className = 'text-[9px] px-1 rounded bg-slate-700 text-slate-300'; }
+        else if (state.unloaded) { badge.textContent = 'UNLOAD'; badge.className = 'text-[9px] px-1 rounded bg-blue-500/20 text-blue-300'; }
+        else { badge.textContent = 'LOAD'; badge.className = 'text-[9px] px-1 rounded bg-red-500/25 text-red-300'; }
+
+        el('svgPVBadge').textContent = 'PV: ' + pv;
+        el('svgPFBadge').textContent = 'PF: ' + pf;
+        el('svgSABadge').textContent = '*SA/*P: ' + sa;
+        el('svgRV1Val').textContent = state.rv1 + ' psi';
+        el('svgRV2Val').textContent = state.rv2 + ' psi';
+        el('svgUV1Val').textContent = state.uv1 + ' / ' + Math.round(state.uv1 * 0.8) + ' psi';
+        el('svgSAN2Text').textContent = 'N₂ ' + (state.fSANoN2 ? 0 : state.saN2);
+        el('svgCompLabel').textContent = state.fCompOff ? 'КОМПЕНС. СБИТ!' : 'Компенс.: пик 800 psi';
+        el('svgCompLabel').setAttribute('fill', state.fCompOff ? '#EF4444' : '#FBBF24');
+        el('svgOilTemp').textContent = 'Масло: ' + Math.round(state.oilTemp) + '°C · ' + (state.oilTemp > 65 ? 'ПЕРЕГРЕВ!' : 'Уровень OK');
+        el('svgLubeSwitch').textContent = pf > 150 ? 'Реле: OK (>18 psi)' : 'ТРЕВОГА СМАЗКИ!';
+        el('svgLubeSwitch').setAttribute('fill', pf > 150 ? '#34D399' : '#EF4444');
+        el('svgP4Label').textContent = state.fP4Back ? 'P4 ПОДПОР!' : 'Дренаж P4';
+        el('svgP4Label').setAttribute('fill', state.fP4Back ? '#EF4444' : '#94A3B8');
+
+        const rv1Open = state.motorOn && (state.unloaded || state.pv >= state.rv1 - 15);
+        el('svgRV1State').textContent = !state.motorOn ? 'СТОП' : state.fRV1Stuck ? 'ЗАЛИП!' : state.unloaded ? 'РАЗГРУЗКА' : (state.pv >= state.rv1 - 15 ? 'СБРОС!' : 'ЗАКРЫТ');
+        el('svgUV1State').textContent = !state.motorOn ? 'СТОП' : (state.uv1 > state.rv1 ? 'ВЫШЕ RV1!' : (state.unloaded ? 'РАЗГРУЖЕН' : 'ЗАГРУЗКА'));
+        el('boxUV1').setAttribute('class', state.fP4Back ? 'cart-warn' : (state.unloaded && state.motorOn ? 'cart-unload' : (state.motorOn ? 'cart-active' : 'cart-body')));
+        el('boxRV1').setAttribute('class', state.fRV1Stuck ? 'cart-warn' : (rv1Open ? 'cart-unload' : 'cart-body'));
+
+        el('motorBlades').setAttribute('transform', 'translate(90,512) rotate(' + state.rotorAngle.toFixed(1) + ')');
+        el('lubeBlades').setAttribute('transform', 'translate(398,638) rotate(' + (state.motorOn ? state.rotorAngle.toFixed(1) : 0) + ')');
+        el('rlaRotor').setAttribute('transform', 'translate(1016,656) rotate(' + state.rlaAngle.toFixed(1) + ')');
+        el('ltArm').setAttribute('transform', 'translate(1476,634) rotate(' + state.ltAngle.toFixed(1) + ')');
+
+        const saH = Math.max(8, Math.round(Math.min(1, sa / 2200) * 66));
+        el('saOilFill').setAttribute('y', String(152 - saH)); el('saOilFill').setAttribute('height', String(saH));
+        const cbH = Math.max(6, Math.round(Math.min(1, cb / 2000) * 42));
+        el('cbAccFill').setAttribute('y', String(686 - cbH)); el('cbAccFill').setAttribute('height', String(cbH));
+        const ibH = Math.max(6, Math.round(Math.min(1, b8 / 1800) * 38));
+        el('ibopAccFill').setAttribute('y', String(680 - ibH)); el('ibopAccFill').setAttribute('height', String(ibH));
+
+        const padShift = Math.round(state.brakePos * 7);
+        el('brakePadL').setAttribute('x', String(644 + padShift)); el('brakePadR').setAttribute('x', String(684 - padShift));
+        el('brakePadL').setAttribute('fill', state.brakePos > 0.5 ? '#EF4444' : '#94A3B8');
+        el('brakePadR').setAttribute('fill', state.brakePos > 0.5 ? '#EF4444' : '#94A3B8');
+        el('svgPC1Val').textContent = 'P1: ' + Math.min(sa, state.pc1);
+        el('svgSV1State').textContent = state.b1 > 200 ? 'ЗАТОРМ.' : 'РАСТОРМ.';
+        el('svgB1Small').textContent = b1 + ' psi';
+        el('boxSV1').setAttribute('class', state.brakeOn ? 'cart-active' : 'cart-body');
+
+        el('cbRodL').setAttribute('y', String(Math.round(646 - state.cbExtL * 18)));
+        el('cbRodR').setAttribute('y', String(Math.round(646 - state.cbExtR * 18)));
+        el('cbRodR').setAttribute('fill', state.fCBRightDead ? '#EF4444' : '#38BDF8');
+        el('svgPCCVal').textContent = state.pcc + ' psi';
+        const sv9Eff = state.standJump && (!state.fCoilOpen || state.manualOverride);
+        el('svgSJState').textContent = state.standJump ? (sv9Eff ? 'SJ: ON' : 'НЕТ СИГН.') : 'SJ: OFF';
+        el('boxSV9').setAttribute('class', sv9Eff ? 'cart-active' : (state.standJump && !sv9Eff ? 'cart-warn' : 'cart-body'));
+        el('svgMVState').textContent = state.fMVPin ? 'ШТИФТ!' : state.mvActual;
+        el('svgCBVal').textContent = 'CB: ' + cb;
+        el('svgCBOrifice').textContent = state.clog055 ? '.055ø ЗАС!' : '.055ø';
+        el('svgCBOrifice').setAttribute('fill', state.clog055 ? '#EF4444' : '#FBBF24');
+        el('sym055').setAttribute('stroke', state.clog055 ? '#EF4444' : '#F59E0B');
+        el('svgPreFillState').textContent = state.fPreFillStuck ? 'КЛИН!' : 'ОТКРЫТ';
+        el('svgPreFillState').setAttribute('fill', state.fPreFillStuck ? '#EF4444' : '#34D399');
+        el('boxCB').setAttribute('class', state.fMVPin ? 'cart-warn' : (state.mvActual === 'SHUTDOWN' ? 'cart-unload' : (cb > 200 ? 'cart-active' : 'cart-body')));
+
+        el('svgRLAState').textContent = state.rlaDir === 'STOP' ? 'СТОП' : (state.rlaDir === 'LEFT' ? '◄ ЛЕВО' : 'ПРАВО ►');
+        el('boxSV2').setAttribute('class', state.rlaDir !== 'STOP' ? 'cart-active' : 'cart-body');
+
+        const sv5Eff = state.clampOn && (!state.fCoilOpen || state.manualOverride);
+        el('shotPinBar').setAttribute('x', String(1138 + Math.round(state.shotPinPos * 20)));
+        el('shotPinBar').setAttribute('fill', state.b5 > 600 ? '#EF4444' : '#F59E0B');
+        const jawShift = Math.round(state.clampPos * 14);
+        el('clampJawL').setAttribute('x', String(1138 + jawShift)); el('clampJawR').setAttribute('x', String(1204 - jawShift));
+        el('clampJawL').setAttribute('fill', state.clampPos > 0.5 ? '#EF4444' : '#64748B');
+        el('clampJawR').setAttribute('fill', state.clampPos > 0.5 ? '#EF4444' : '#64748B');
+        el('svgB5Val').textContent = 'B5: ' + b5 + ' psi';
+        el('svgSPOrifice').textContent = state.clogB5 ? '.094ø ЗАС!' : '.094ø';
+        el('svgSPOrifice').setAttribute('fill', state.clogB5 ? '#EF4444' : '#FBBF24');
+        el('sym094').setAttribute('stroke', state.clogB5 ? '#EF4444' : '#F59E0B');
+        el('svgCRVal').textContent = 'CR: ' + cr + ' psi';
+        el('svgCNECState').textContent = state.fCNEC ? 'ЗАСОР!' : 'ЧИСТЫЙ';
+        el('svgCNECState').setAttribute('fill', state.fCNEC ? '#EF4444' : '#34D399');
+        el('boxCNEC').setAttribute('class', state.fCNEC ? 'cart-warn' : (state.clampPos > 0.5 ? 'cart-active' : 'cart-body'));
+        el('svgSV5State').textContent = state.clampPos > 0.5 ? 'ЗАЖАТ' : (state.shotPinPos > 0.5 ? 'PIN ВЫДВ.' : 'ОТКРЫТ');
+        el('boxSV5').setAttribute('class', (state.fCoilOpen && state.clampOn && !state.manualOverride) ? 'cart-warn' : (state.clampOn || state.b5 > 100 ? 'cart-active' : 'cart-body'));
+        el('lblSPStatus').textContent = state.b5 > 100 && !state.clampOn ? 'ЗАВИС (B5=' + b5 + ')' : (state.clampPos > 0.5 ? 'Pin + Clamp' : (state.shotPinPos > 0.5 ? 'Pin выдвинут' : 'Втянут'));
+
+        el('svgB8Val').textContent = 'B8: ' + b8 + ' psi';
+        el('svgIBOPState').textContent = state.ibopClosed ? 'ЗАКРЫТ' : (b8 > 100 ? 'ЗАДЕРЖКА' : 'ОТКРЫТ');
+        el('ibopBall').setAttribute('stroke', state.ibopClosed ? '#EF4444' : '#34D399');
+        el('ibopPass').setAttribute('stroke', state.ibopClosed ? '#EF4444' : '#34D399');
+        el('ibopPass').setAttribute('transform', state.ibopClosed ? 'rotate(90 1324 660)' : '');
+        el('boxSV8').setAttribute('class', state.ibopClosed ? 'cart-active' : 'cart-body');
+
+        el('svgLTState').textContent = state.ltDir === 'NEUTRAL' ? 'НЕЙТР.' : state.ltDir;
+        el('svgFloatState').textContent = state.ltFloat ? 'ON' : 'OFF';
+        el('boxSV4').setAttribute('class', state.ltFloat ? 'cart-active' : 'cart-body');
+        el('boxSV6').setAttribute('class', state.ltDir !== 'NEUTRAL' && !state.ltFloat ? 'cart-active' : 'cart-body');
+        el('boxLB6').setAttribute('class', (state.ltFloat || state.ltDir !== 'NEUTRAL') ? 'cart-active' : 'cart-body');
+        el('svgCV12State').textContent = state.fCV12Leak ? 'УТЕЧКА!' : 'ГЕРМЕТИЧНЫ';
+        el('svgCV12State').setAttribute('fill', state.fCV12Leak ? '#EF4444' : '#34D399');
+        el('boxLTLogic').setAttribute('class', state.fCV12Leak ? 'cart-warn' : 'cart-body');
+
+        // ==================== PIPES & FLOW ANIMATIONS ====================
+        const saHigh = sa > 150;
+        setPipe('pSuction', 'fSuction', 'pipe-return', state.motorOn ? 'active-blue' : '');
+        setPipe('pTankBus', 'fTankBus', 'pipe-return', (state.motorOn || (state.mvActual === 'SHUTDOWN' && !state.clog055 && (sa > 5 || cb > 5))) ? 'active-blue' : '');
+        setPipe('pDrainBus', 'fDrainBus', (state.motorOn && state.unloaded && !state.fP4Back) ? 'pipe-drain-active-blue' : 'pipe-drain-idle', (state.motorOn && state.unloaded && !state.fP4Back) ? 'active-drain' : '');
+
+        setPipe('pPFLine', 'fPFLine', pf > 50 ? 'pipe-pressure-mid' : 'pipe-idle', state.motorOn ? 'active-red' : '');
+        setPipe('pLubeRet', 'fLubeRet', 'pipe-return', state.motorOn ? 'active-blue' : '');
+        setPipe('pRV2Relief', 'fRV2Relief', 'pipe-return', (state.motorOn && state.rv2 < 400) ? 'active-blue' : '');
+
+        const pvPress = state.motorOn && !state.unloaded && pv > 80;
+        setPipe('pPVLine', 'fPVLine', pvPress ? 'pipe-pressure' : (state.motorOn ? 'pipe-return' : 'pipe-idle'), pvPress ? 'active-red' : (state.motorOn ? 'active-blue' : ''));
+        setPipe('pRV1In', 'fRV1In', pvPress ? 'pipe-pressure' : (state.motorOn ? 'pipe-return' : 'pipe-idle'), rv1Open ? (state.unloaded ? 'active-blue' : 'active-red') : '');
+        setPipe('pRV1Out', 'fRV1Out', 'pipe-return', rv1Open ? 'active-blue' : '');
+
+        if (state.motorOn && state.unloaded) {
+          setPipe('pUV1Pilot', 'fUV1Pilot', 'pipe-drain-active-blue', 'active-drain');
+          setPipe('pUV1Drain', 'fUV1Drain', state.fP4Back ? 'pipe-drain-active-red' : 'pipe-drain-active-blue', state.fP4Back ? '' : 'active-drain');
+        } else if (state.motorOn && saHigh) {
+          setPipe('pUV1Pilot', 'fUV1Pilot', 'pipe-drain-active-red', '');
+          setPipe('pUV1Drain', 'fUV1Drain', 'pipe-drain-idle', '');
+        } else {
+          setPipe('pUV1Pilot', 'fUV1Pilot', 'pipe-drain-idle', '');
+          setPipe('pUV1Drain', 'fUV1Drain', 'pipe-drain-idle', '');
+        }
+        el('pUV1Sense').setAttribute('class', 'pipe-base ' + (saHigh ? 'pipe-drain-active-red' : 'pipe-drain-idle'));
+
+        const galFlow = (state.motorOn && !state.unloaded) || state.rlaDir !== 'STOP' || (state.mvActual === 'SHUTDOWN' && !state.clog055 && sa > 10);
+        setPipe('pSAGallery', 'fSAGallery', saHigh ? 'pipe-pressure' : 'pipe-idle', (saHigh && galFlow) ? 'active-red' : '');
+        setPipe('pSAAccLine', 'fSAAccLine', saHigh ? 'pipe-pressure' : 'pipe-idle', (state.motorOn && !state.unloaded) ? 'active-red' : '');
+
+        // Brake
+        setPipe('pBrakeIn', 'fBrakeIn', saHigh ? 'pipe-pressure' : 'pipe-idle', (state.brakeOn && b1 < state.pc1 - 20) ? 'active-red' : '');
+        setPipe('pPC1ToSV1', 'fPC1ToSV1', saHigh ? 'pipe-pressure' : 'pipe-idle', (state.brakeOn && b1 < state.pc1 - 20) ? 'active-red' : '');
+        setPipe('pBrakeAct', 'fBrakeAct', b1 > 100 ? 'pipe-pressure' : 'pipe-idle', (state.brakeOn && b1 < state.pc1 - 20) ? 'active-red' : '');
+        setPipe('pBrakeRet', 'fBrakeRet', 'pipe-return', (!state.brakeOn && b1 > 20) ? 'active-blue' : '');
+
+        // Counterbalance
+        const cbBleed = state.mvActual === 'SHUTDOWN' && !state.clog055 && !state.fPreFillStuck && cb > 10;
+        setPipe('pCBIn', 'fCBIn', saHigh ? 'pipe-pressure' : 'pipe-idle', (state.mvActual !== 'SHUTDOWN' && cb < state.pcc - 20 && saHigh) ? 'active-red' : '');
+        setPipe('pSV9Pilot', 'fSV9Pilot', sv9Eff ? 'pipe-drain-active-red' : 'pipe-drain-idle', sv9Eff ? 'active-drain' : '');
+        setPipe('pPCCToMV', 'fPCCToMV', (saHigh && state.pcc > 50) ? 'pipe-pressure' : 'pipe-idle', (sv9Eff && cb < state.pcc + 190) ? 'active-red' : '');
+        setPipe('pCBToPF', 'fCBToPF', cb > 100 ? 'pipe-pressure' : (state.mvActual === 'SHUTDOWN' ? 'pipe-return' : 'pipe-idle'), cbBleed ? 'active-blue' : (sv9Eff && cb < state.pcc + 190 ? 'active-red' : ''), state.mvActual === 'SHUTDOWN');
+        setPipe('pCBXC', 'fCBXC', cb > 100 ? 'pipe-drain-pilot' : 'pipe-drain-idle', cbBleed ? 'active-drain' : '');
+        setPipe('pCBActL', 'fCBActL', cb > 100 && !state.fPreFillStuck ? 'pipe-pressure' : 'pipe-idle', cbBleed ? 'active-blue' : '', state.mvActual === 'SHUTDOWN');
+        setPipe('pCBActR', 'fCBActR', (cb > 100 && !state.fPreFillStuck && !state.fCBRightDead) ? 'pipe-pressure' : 'pipe-idle', (cbBleed && !state.fCBRightDead) ? 'active-blue' : '', state.mvActual === 'SHUTDOWN');
+        setPipe('pCBRet', 'fCBRet', 'pipe-return', cbBleed ? 'active-blue' : '');
+
+        // RLA
+        const rlaActive = state.rlaDir !== 'STOP' && saHigh;
+        setPipe('pRLAIn', 'fRLAIn', saHigh ? 'pipe-pressure' : 'pipe-idle', rlaActive ? 'active-red' : '');
+        setPipe('pRLAAct', 'fRLAAct', (rlaActive && state.rlaDir === 'RIGHT') ? 'pipe-pressure' : (rlaActive ? 'pipe-return' : 'pipe-idle'), rlaActive ? (state.rlaDir === 'RIGHT' ? 'active-red' : 'active-blue') : '', state.rlaDir === 'LEFT');
+        setPipe('pRLAB2', 'fRLAB2', (rlaActive && state.rlaDir === 'LEFT') ? 'pipe-pressure' : (rlaActive ? 'pipe-return' : 'pipe-idle'), rlaActive ? (state.rlaDir === 'LEFT' ? 'active-red' : 'active-blue') : '', state.rlaDir === 'RIGHT');
+        setPipe('pRLARet', 'fRLARet', 'pipe-return', rlaActive ? 'active-blue' : '');
+
+        // Shot Pin & Clamp
+        setPipe('pSPIn', 'fSPIn', saHigh ? 'pipe-pressure' : 'pipe-idle', (sv5Eff && state.clampPos < 0.95 && !state.fCNEC) ? 'active-red' : '');
+        setPipe('pSPAct', 'fSPAct', b5 > 80 ? 'pipe-pressure' : 'pipe-idle', (sv5Eff && state.shotPinPos < 0.95) ? 'active-red' : '');
+        setPipe('pSPA5', 'fSPA5', (!sv5Eff && saHigh) ? 'pipe-pressure' : 'pipe-return', (!sv5Eff && !state.clogB5 && b5 > 15) ? 'active-red' : '');
+        el('pC5Pilot').setAttribute('class', 'pipe-base ' + (state.shotPinPos > 0.7 ? 'pipe-drain-active-red' : 'pipe-drain-idle'));
+        setPipe('pClampAct', 'fClampAct', (sv5Eff && state.shotPinPos > 0.85 && !state.fCNEC) ? 'pipe-pressure' : 'pipe-idle', (sv5Eff && state.clampPos < 0.95 && !state.fCNEC) ? 'active-red' : '');
+        setPipe('pSPRet', 'fSPRet', 'pipe-return', (!sv5Eff && !state.clogB5 && b5 > 15) ? 'active-blue' : '');
+
+        // IBOP
+        setPipe('pIBOPIn', 'fIBOPIn', saHigh ? 'pipe-pressure' : 'pipe-idle', (state.ibopClosed && b8 < 1700) ? 'active-red' : '');
+        setPipe('pIBOPAct', 'fIBOPAct', b8 > 100 ? 'pipe-pressure' : 'pipe-idle', (state.ibopClosed && b8 < 1700) ? 'active-red' : (!state.ibopClosed && b8 > 25 ? 'active-blue' : ''), !state.ibopClosed);
+        setPipe('pIBOPRet', 'fIBOPRet', 'pipe-return', (!state.ibopClosed && b8 > 25) ? 'active-blue' : '');
+
+        // Link Tilt
+        const ltActive = state.ltDir !== 'NEUTRAL' && !state.ltFloat && saHigh;
+        setPipe('pLTIn', 'fLTIn', saHigh ? 'pipe-pressure' : 'pipe-idle', ltActive ? 'active-red' : '');
+        setPipe('pLTToLogic', 'fLTToLogic', (ltActive || (state.ltFloat && state.fCV12Leak)) ? 'pipe-pressure' : (state.ltFloat ? 'pipe-return' : 'pipe-idle'), ltActive ? 'active-red' : '');
+        el('pLTPilot').setAttribute('class', 'pipe-base ' + ((state.ltFloat || ltActive) ? 'pipe-drain-pilot' : 'pipe-drain-idle'));
+        setPipe('pLTRet', 'fLTRet', 'pipe-return', (state.ltFloat || ltActive) ? 'active-blue' : '');
+
+        // Diagnostics
+        const alerts = [];
+        if (!state.motorOn) alerts.push('Двигатель 10 HP выключен — подачи на PV и PF нет.');
+        if (state.fRV1Stuck) alerts.push('Залип золотник RV1 в разгрузке: PV ≈ 0 psi, перезагрузка не происходит.');
+        if (state.fP4Back) alerts.push('Подпор дренажа P4 UV1: разгрузка неполная (PV ≈ 640 psi), масло греется.');
+        if (state.motorOn && state.uv1 > state.rv1) alerts.push('UV1 выше RV1 (' + state.uv1 + ' > ' + state.rv1 + ' psi): насос не разгружается!');
+        if (state.fCompOff) alerts.push('Сбит компенсатор насоса PV: вялый набор давления и высокий ток.');
+        if (state.fSANoN2 || state.saN2 < 300) alerts.push('Нет азота в SA: мгновенные провалы SA и частые циклы UV1.');
+        if (state.mvActual !== 'SHUTDOWN' && state.pcc < 100) alerts.push('PCC = ' + state.pcc + ' psi: контур противовеса без питания.');
+        if (state.fMVPin) alerts.push('Срезан штифт ручки MV (D03): золотник застрял в ' + state.mvActual + '.');
+        if (state.fPreFillStuck) alerts.push('Заклинил Pre-Fill (30107236-1DN): цилиндры CB отсечены.');
+        if (state.clog055 && state.mvActual === 'SHUTDOWN' && cb > 50) alerts.push('Засор жиклёра .055ø: в SHUTDOWN CB не сбрасывается.');
+        if (state.fCBRightDead) alerts.push('Перекрыт РВД правого цилиндра CB: Stand Jump на одном цилиндре!');
+        if (state.clogB5 && !sv5Eff && b5 > 100) alerts.push('Засор жиклёра .094ø (B5): заперто ' + b5 + ' psi, палец не возвращается!');
+        if (state.prv5 > 500) alerts.push('PRV Shot Pin накручен на ' + state.prv5 + ' psi вместо 400 psi!');
+        if (state.fCNEC && sv5Eff) alerts.push('Засор CNEC (CR = ' + cr + ' psi): Shot Pin вошёл, Clamp стоит.');
+        if (state.fCV12Leak && state.ltFloat) alerts.push('Утечка CV1/CV2: штропы самопроизвольно уплывают в Float.');
+        if (state.fCoilOpen && !state.manualOverride && (state.clampOn || state.standJump)) alerts.push('Обрыв катушки SV5/SV9: включите Ручной дублёр.');
+
+        const ag = el('svgAlertGroup');
+        if (alerts.length > 0) {
+          ag.style.display = 'block';
+          el('svgAlertText').textContent = '⚠ ' + alerts[0].slice(0, 72) + (alerts[0].length > 72 ? '…' : '');
+          el('diagFeed').innerHTML = alerts.map(a => '<div class="text-amber-300">• ' + a + '</div>').join('');
+          el('liveSummaryText').textContent = alerts[0];
+        } else {
+          ag.style.display = 'none';
+          el('diagFeed').innerHTML = '<div class="text-emerald-400">• Все 12 контрольных узлов в норме SM00856.</div>';
+          el('liveSummaryText').textContent = state.unloaded
+            ? 'Насос разгружен (PV ≈ 0 psi), SA/P = ' + sa + ' psi. Используй кнопки фокуса выше, чтобы увеличить любой блок картриджей.'
+            : 'Идёт загрузка насоса (PV = ' + pv + ' psi) — красный поток заряжает SA до ' + state.uv1 + ' psi.';
+        }
+      }
+
+      const scopeCanvas = el('scopeCanvas'), sctx = scopeCanvas.getContext('2d');
+      function drawScope() {
+        const rect = scopeCanvas.getBoundingClientRect();
+        const w = Math.max(180, Math.floor(rect.width)), h = Math.max(88, Math.floor(rect.height));
+        if (scopeCanvas.width !== w || scopeCanvas.height !== h) { scopeCanvas.width = w; scopeCanvas.height = h; }
+        sctx.clearRect(0, 0, w, h); sctx.fillStyle = '#020617'; sctx.fillRect(0, 0, w, h);
+        sctx.strokeStyle = '#1E293B'; sctx.lineWidth = 1; sctx.fillStyle = '#64748B'; sctx.font = '9px "JetBrains Mono", monospace';
+        [500, 1000, 1500, 2000].forEach(val => {
+          const y = h - (val / 2500) * (h - 12) - 5;
+          sctx.beginPath(); sctx.moveTo(32, y); sctx.lineTo(w, y); sctx.stroke(); sctx.fillText(String(val), 3, y + 3);
+        });
+        function plot(arr, col) {
+          sctx.beginPath(); sctx.strokeStyle = col; sctx.lineWidth = 1.8;
+          const dx = (w - 36) / (arr.length - 1);
+          for (let i = 0; i < arr.length; i++) {
+            const x = 34 + i * dx, y = h - (Math.min(2500, arr[i]) / 2500) * (h - 12) - 5;
+            if (i === 0) sctx.moveTo(x, y); else sctx.lineTo(x, y);
+          }
+          sctx.stroke();
+        }
+        plot(state.histCB, '#F59E0B'); plot(state.histPV, '#38BDF8'); plot(state.histSA, '#EF4444');
+      }
+
+      function syncControlUI() {
+        el('motorBtnLabel').textContent = state.motorOn ? 'Двигатель 10 HP: ВКЛ' : 'Двигатель 10 HP: ВЫКЛ';
+        el('btnMotorToggle').className = state.motorOn
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-700 hover:bg-rose-600 text-white transition cursor-pointer';
+        el('motorLed').className = state.motorOn ? 'w-3 h-3 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]' : 'w-3 h-3 rounded-full bg-rose-500';
+        el('btnOverride').textContent = state.manualOverride ? 'ВКЛ' : 'ВЫКЛ';
+        el('btnOverride').className = state.manualOverride ? 'px-2.5 py-1 rounded text-[11px] font-semibold bg-amber-600 text-white border border-amber-400 cursor-pointer' : 'px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer';
+
+        el('slRV1').value = state.rv1; el('valRV1').textContent = state.rv1 + ' psi';
+        el('slUV1').value = state.uv1; el('valUV1').textContent = state.uv1 + ' psi';
+        el('valUV1Reload').textContent = 'Перезагрузка (-20%): ' + Math.round(state.uv1 * 0.8) + ' psi';
+        el('slPCC').value = state.pcc; el('valPCC').textContent = state.pcc + ' psi';
+        el('slPC1').value = state.pc1; el('valPC1').textContent = state.pc1 + ' psi';
+        el('slPRV5').value = state.prv5; el('valPRV5').textContent = state.prv5 + ' psi';
+        el('slRV2').value = state.rv2; el('valRV2').textContent = state.rv2 + ' psi';
+        el('slSAN2').value = state.saN2; el('valSAN2').textContent = state.saN2 + ' psi';
+        el('slLeak').value = state.leakLevel;
+        el('valLeak').textContent = state.leakLevel === 0 ? '0' : (state.leakLevel <= 3 ? 'Норма' : (state.leakLevel <= 6 ? 'Средняя' : 'Сильная'));
+
+        ['fRV1Stuck','fP4Back','fCompOff','fSANoN2','fMVPin','fPreFillStuck','fCBRightDead','fCNEC','fCV12Leak','fCoilOpen'].forEach(k => { el(k).checked = state[k]; });
+        el('chkClog055').checked = state.clog055; el('chkClogB5').checked = state.clogB5;
+
+        el('lblMVMode').textContent = state.mvMode;
+        document.querySelectorAll('.mv-btn').forEach(b => {
+          const on = b.getAttribute('data-mv') === state.mvMode;
+          b.className = on ? 'mv-btn py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white border border-blue-500 cursor-pointer' : 'mv-btn py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer';
+        });
+        el('btnStandJump').textContent = state.standJump ? 'ВКЛ (+200)' : 'ВЫКЛ';
+        el('btnStandJump').className = state.standJump ? 'px-3 py-1 rounded-lg text-xs font-semibold bg-red-600 text-white border border-red-400 cursor-pointer' : 'px-3 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer';
+        el('btnBrake').textContent = state.brakeOn ? 'ЗАТОРМОЖЕН' : 'РАСТОРМОЖЕН';
+        el('btnBrake').className = state.brakeOn ? 'w-full py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white border border-red-400 cursor-pointer' : 'w-full py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer';
+        el('btnIBOP').textContent = state.ibopClosed ? 'ЗАКРЫТ' : 'ОТКРЫТ';
+        el('btnIBOP').className = state.ibopClosed ? 'w-full py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white border border-red-400 cursor-pointer' : 'w-full py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-500 cursor-pointer';
+        el('btnClamp').textContent = state.clampOn ? 'SV5 ВКЛ (Снять зажим)' : 'Включить SV5 (Shot Pin 400 → Clamp 2000)';
+        el('btnClamp').className = state.clampOn ? 'w-full py-2 rounded-lg text-xs font-semibold bg-red-600 text-white border border-red-400 cursor-pointer' : 'w-full py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 cursor-pointer';
+        el('lblRLA').textContent = state.rlaDir === 'STOP' ? 'СТОП' : (state.rlaDir === 'LEFT' ? 'ВЛЕВО' : 'ВПРАВО');
+        document.querySelectorAll('.rla-btn').forEach(b => {
+          const on = b.getAttribute('data-rla') === state.rlaDir;
+          b.className = on ? 'rla-btn py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white border border-blue-500 cursor-pointer' : 'rla-btn py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer';
+        });
+        el('btnFloat').textContent = state.ltFloat ? 'SV4 Float: ON' : 'SV4 Float: OFF';
+        el('btnFloat').className = state.ltFloat ? 'px-2.5 py-1 rounded text-[11px] font-semibold bg-amber-600 text-white border border-amber-400 cursor-pointer' : 'px-2.5 py-1 rounded text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer';
+        document.querySelectorAll('.lt-btn').forEach(b => {
+          const on = b.getAttribute('data-lt') === state.ltDir;
+          b.className = on ? 'lt-btn py-1.5 rounded-lg text-xs font-semibold bg-blue-600 text-white border border-blue-500 cursor-pointer' : 'lt-btn py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer';
+        });
+      }
+
+      function applyPreset(name) {
+        Object.assign(state, {
+          motorOn: true, manualOverride: false,
+          rv1: 2200, uv1: 2000, rv2: 400, pc1: 1500, pcc: 1600, prv5: 400, saN2: 800, leakLevel: 2,
+          fRV1Stuck: false, fP4Back: false, fCompOff: false, fSANoN2: false, clog055: false,
+          fMVPin: false, fPreFillStuck: false, fCBRightDead: false, clogB5: false, fCNEC: false, fCV12Leak: false, fCoilOpen: false,
+          mvMode: 'RUN', mvActual: 'RUN', standJump: false, brakeOn: false, rlaDir: 'STOP', clampOn: false, ibopClosed: false, ltDir: 'NEUTRAL', ltFloat: false
+        });
+        if (name === 'uv1_max') state.uv1 = 2500;
+        else if (name === 'rv1_stuck') { state.fRV1Stuck = true; state.leakLevel = 5; }
+        else if (name === 'pcc_zero') { state.pcc = 0; state.cb = 0; }
+        else if (name === 'cb_one_cyl') { state.fCBRightDead = true; state.standJump = true; }
+        else if (name === 'b5_clog') { state.prv5 = 1000; state.clogB5 = true; state.b5 = 1000; state.shotPinPos = 1; }
+        else if (name === 'cnec_clog') { state.fCNEC = true; state.clampOn = true; }
+        else if (name === 'sa_dead') { state.fSANoN2 = true; state.saN2 = 0; state.leakLevel = 6; }
+        else if (name === 'cv12_leak') { state.fCV12Leak = true; state.ltFloat = true; }
+        syncControlUI();
+      }
+
+      // Interactive CAD Zoom & Pan Engine on #hydraulicSvg
+      const vb = { x: 0, y: 0, w: 1620, h: 920 };
+      const FULL_W = 1620, FULL_H = 920;
+
+      function applyViewBox() {
+        vb.w = Math.max(360, Math.min(FULL_W, vb.w));
+        vb.h = vb.w * (FULL_H / FULL_W);
+        vb.x = Math.max(-80, Math.min(FULL_W - vb.w + 80, vb.x));
+        vb.y = Math.max(-60, Math.min(FULL_H - vb.h + 60, vb.y));
+        el('hydraulicSvg').setAttribute('viewBox', vb.x.toFixed(1) + ' ' + vb.y.toFixed(1) + ' ' + vb.w.toFixed(1) + ' ' + vb.h.toFixed(1));
+        el('lblZoomPct').textContent = Math.round((FULL_W / vb.w) * 100) + '%';
+      }
+
+      function zoomAt(factor, clientX, clientY) {
+        const svgEl = el('hydraulicSvg');
+        const rect = svgEl.getBoundingClientRect();
+        const rx = clientX !== undefined ? (clientX - rect.left) / rect.width : 0.5;
+        const ry = clientY !== undefined ? (clientY - rect.top) / rect.height : 0.5;
+        const newW = Math.max(360, Math.min(FULL_W, vb.w * factor));
+        const newH = newW * (FULL_H / FULL_W);
+        vb.x += (vb.w - newW) * rx;
+        vb.y += (vb.h - newH) * ry;
+        vb.w = newW; vb.h = newH;
+        applyViewBox();
+      }
+
+      document.querySelectorAll('.zoom-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const parts = (VIEWBOXES[btn.getAttribute('data-view')] || VIEWBOXES.all).split(' ').map(Number);
+          vb.x = parts[0]; vb.y = parts[1]; vb.w = parts[2]; vb.h = parts[3];
+          applyViewBox();
+          document.querySelectorAll('.zoom-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      el('btnZoomIn').addEventListener('click', () => zoomAt(0.76));
+      el('btnZoomOut').addEventListener('click', () => zoomAt(1.32));
+
+      const stage = el('svgStage');
+      stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        zoomAt(e.deltaY < 0 ? 0.85 : 1.18, e.clientX, e.clientY);
+      }, { passive: false });
+
+      let dragging = false, dragSX = 0, dragSY = 0, vbSX = 0, vbSY = 0;
+      stage.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        dragging = true; dragSX = e.clientX; dragSY = e.clientY; vbSX = vb.x; vbSY = vb.y;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        const rect = el('hydraulicSvg').getBoundingClientRect();
+        vb.x = vbSX - (e.clientX - dragSX) * (vb.w / rect.width);
+        vb.y = vbSY - (e.clientY - dragSY) * (vb.h / rect.height);
+        applyViewBox();
+      });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      // Touch drag-to-pan for Android phones & tablets
+      let tDrag = false, tSX = 0, tSY = 0, tvbX = 0, tvbY = 0;
+      stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          tDrag = true;
+          tSX = e.touches[0].clientX;
+          tSY = e.touches[0].clientY;
+          tvbX = vb.x; tvbY = vb.y;
+        }
+      }, { passive: true });
+      stage.addEventListener('touchmove', (e) => {
+        if (!tDrag || e.touches.length !== 1) return;
+        const rect = el('hydraulicSvg').getBoundingClientRect();
+        vb.x = tvbX - (e.touches[0].clientX - tSX) * (vb.w / rect.width);
+        vb.y = tvbY - (e.touches[0].clientY - tSY) * (vb.h / rect.height);
+        applyViewBox();
+      }, { passive: true });
+      stage.addEventListener('touchend', () => { tDrag = false; });
+
+
+      document.querySelectorAll('.inspectable').forEach(node => {
+        node.addEventListener('click', () => {
+          const info = INSPECTOR[node.getAttribute('data-info')];
+          if (info) {
+            el('inspTitle').textContent = info.title;
+            el('inspCode').textContent = info.code;
+            el('inspDesc').textContent = info.desc;
+          }
+        });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.classList.add('text-slate-300'); });
+          btn.classList.add('active'); btn.classList.remove('text-slate-300');
+          ['actuators', 'valves', 'faults'].forEach(t => el('tab-' + t).classList.toggle('hidden', t !== target));
+        });
+      });
+
+      el('btnMotorToggle').addEventListener('click', () => { state.motorOn = !state.motorOn; syncControlUI(); });
+      el('btnOverride').addEventListener('click', () => { state.manualOverride = !state.manualOverride; syncControlUI(); });
+      el('presetSelect').addEventListener('change', (e) => applyPreset(e.target.value));
+      el('btnReset').addEventListener('click', () => { el('presetSelect').value = 'normal'; applyPreset('normal'); state.sa = 2000; state.pv = 0; state.unloaded = true; });
+      document.querySelectorAll('.mv-btn').forEach(b => b.addEventListener('click', () => { state.mvMode = b.getAttribute('data-mv'); if (state.mvMode !== 'RUN') state.standJump = false; syncControlUI(); }));
+      el('btnStandJump').addEventListener('click', () => { if (state.mvMode !== 'RUN') state.mvMode = 'RUN'; state.standJump = !state.standJump; syncControlUI(); });
+      el('btnBrake').addEventListener('click', () => { state.brakeOn = !state.brakeOn; syncControlUI(); });
+      el('btnIBOP').addEventListener('click', () => { state.ibopClosed = !state.ibopClosed; syncControlUI(); });
+      el('btnClamp').addEventListener('click', () => { state.clampOn = !state.clampOn; syncControlUI(); });
+      document.querySelectorAll('.rla-btn').forEach(b => b.addEventListener('click', () => { state.rlaDir = b.getAttribute('data-rla'); syncControlUI(); }));
+      document.querySelectorAll('.lt-btn').forEach(b => b.addEventListener('click', () => { state.ltDir = b.getAttribute('data-lt'); if (state.ltDir !== 'NEUTRAL') state.ltFloat = false; syncControlUI(); }));
+      el('btnFloat').addEventListener('click', () => { state.ltFloat = !state.ltFloat; if (state.ltFloat) state.ltDir = 'NEUTRAL'; syncControlUI(); });
+
+      [['slRV1','rv1'],['slUV1','uv1'],['slPCC','pcc'],['slPC1','pc1'],['slPRV5','prv5'],['slRV2','rv2'],['slSAN2','saN2'],['slLeak','leakLevel']].forEach(([id, key]) => {
+        el(id).addEventListener('input', (e) => { state[key] = Number(e.target.value); syncControlUI(); });
+      });
+      [['fRV1Stuck','fRV1Stuck'],['fP4Back','fP4Back'],['fCompOff','fCompOff'],['fSANoN2','fSANoN2'],
+       ['chkClog055','clog055'],['fMVPin','fMVPin'],['fPreFillStuck','fPreFillStuck'],['fCBRightDead','fCBRightDead'],
+       ['chkClogB5','clogB5'],['fCNEC','fCNEC'],['fCV12Leak','fCV12Leak'],['fCoilOpen','fCoilOpen']].forEach(([id, key]) => {
+        el(id).addEventListener('change', (e) => { state[key] = e.target.checked; syncControlUI(); });
+      });
+
+      let lastTime = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        stepSimulation(dt);
+        renderUI();
+        renderCutaway();
+        drawScope();
+        requestAnimationFrame(loop);
+      }
+
+
+      // ==================== UNIFIED CUTAWAY RENDERER & CONTROLS ====================
+      function renderCutaway() {
+        const pv = Math.round(state.pv), sa = Math.round(state.sa), cb = Math.round(state.cb),
+              b1 = Math.round(state.b1), b5 = Math.round(state.b5), b8 = Math.round(state.b8);
+        const sv5Eff = state.clampOn && (!state.fCoilOpen || state.manualOverride);
+        const sv9Eff = state.standJump && (!state.fCoilOpen || state.manualOverride);
+
+        el('xrayLayer').style.opacity = state.xray ? '1' : '0.08';
+        el('lblManifoldMode').textContent = 'PV: ' + pv + ' psi · SA/P: ' + sa + ' psi · ' + (!state.motorOn ? 'СТОП' : (state.unloaded ? 'UNLOAD' : 'LOAD'));
+        el('mRV1Txt').textContent = state.rv1;
+        el('mUV1Txt').textContent = state.uv1;
+        el('mMVTxt').textContent = state.fMVPin ? 'ШТИФТ!' : state.mvActual;
+        const mvAng = state.mvMode === 'RIG-UP' ? -35 : (state.mvMode === 'SHUTDOWN' ? 35 : 0);
+        el('mvLeverArm').setAttribute('transform', 'translate(1192,125) rotate(' + mvAng + ')');
+
+        el('tpPV').textContent = 'PV: ' + pv;
+        el('tpSA').textContent = '*SA: ' + sa;
+        el('tpB1').textContent = 'B1: ' + b1;
+        el('tpCB').textContent = 'CB: ' + cb;
+        el('tpB5').textContent = 'B5: ' + b5;
+        el('tpB8').textContent = 'B8: ' + b8;
+
+        el('mSV1Coil').setAttribute('stroke', state.brakeOn ? '#EF4444' : '#64748B');
+        el('mSV9Coil').setAttribute('stroke', sv9Eff ? '#EF4444' : '#64748B');
+        el('mSV2Coil').setAttribute('stroke', state.rlaDir !== 'STOP' ? '#EF4444' : '#64748B');
+        el('mSV5Coil').setAttribute('stroke', sv5Eff ? '#EF4444' : '#64748B');
+        el('mSV8Coil').setAttribute('stroke', state.ibopClosed ? '#EF4444' : '#64748B');
+        el('mSV6Coil').setAttribute('stroke', (state.ltDir !== 'NEUTRAL' || state.ltFloat) ? '#EF4444' : '#64748B');
+
+        const pvPress = state.motorOn && !state.unloaded && pv > 80;
+        el('mGalPV').setAttribute('class', pvPress ? 'oil-red' : (state.motorOn ? 'oil-blue' : 'oil-idle'));
+        el('mGalPVFlow').setAttribute('class', 'flow-dots ' + (pvPress ? 'red' : (state.motorOn ? 'blue' : '')));
+        el('mGalP').setAttribute('class', sa > 150 ? 'oil-red' : 'oil-idle');
+        el('mGalPFlow').setAttribute('class', 'flow-dots ' + (sa > 150 && (!state.unloaded || state.rlaDir !== 'STOP' || state.mvActual === 'SHUTDOWN') ? 'red' : ''));
+        el('mGalTFlow').setAttribute('class', 'flow-dots ' + (state.motorOn || (state.mvActual === 'SHUTDOWN' && cb > 10) ? 'blue' : ''));
+        el('mGalDFlow').setAttribute('class', 'flow-dots ' + (state.motorOn && state.unloaded && !state.fP4Back ? 'amber' : ''));
+
+        // Card 1: UV1/RV1 + SA Accumulator
+        el('c1Badge').textContent = !state.motorOn ? 'СТОП' : (state.unloaded ? 'UNLOAD' : 'LOAD');
+        el('c1Badge').className = state.unloaded ? 'mono text-[11px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300' : 'mono text-[11px] px-2 py-0.5 rounded bg-red-500/20 text-red-300';
+        const saFillPx = Math.max(12, Math.round((sa / 2200) * 102));
+        const bladderY = 182 - saFillPx;
+        el('c1N2Rect').setAttribute('height', String(Math.max(16, bladderY - 26)));
+        el('c1Bladder').setAttribute('y1', String(bladderY)); el('c1Bladder').setAttribute('y2', String(bladderY));
+        el('c1OilRect').setAttribute('y', String(bladderY + 2)); el('c1OilRect').setAttribute('height', String(saFillPx));
+        el('c1SAText').textContent = sa + ' psi'; el('c1PVText').textContent = 'PV: ' + pv;
+        el('c1CheckBall').setAttribute('cx', pvPress ? '152' : '142');
+        el('c1UVSpool').setAttribute('x', state.unloaded ? '184' : '170');
+        el('c1UVTxt').textContent = state.unloaded ? 'P3→P4 ОТКРЫТ' : 'P3 ЗАКРЫТ (LOAD)';
+        el('c1RVPoppet').setAttribute('y', (state.motorOn && (state.unloaded || pv >= state.rv1 - 15)) ? '168' : '158');
+        el('c1PipePV').setAttribute('class', pvPress ? 'oil-red' : 'oil-blue');
+        el('c1PipePVF').setAttribute('class', 'flow-dots ' + (pvPress ? 'red' : (state.motorOn ? 'blue' : '')));
+        el('c1PipeSA').setAttribute('class', sa > 150 ? 'oil-red' : 'oil-idle');
+        el('c1PipeSAF').setAttribute('class', 'flow-dots ' + (pvPress ? 'red' : ''));
+        el('c1Vent').setAttribute('class', state.unloaded ? 'oil-drain-blue' : 'oil-drain');
+        el('c1VentF').setAttribute('class', 'flow-dots ' + (state.motorOn && state.unloaded ? 'amber' : ''));
+        el('c1TankOutF').setAttribute('class', 'flow-dots ' + (state.motorOn && (state.unloaded || pv >= state.rv1 - 15) ? 'blue' : ''));
+
+        // Card 2: Shot Pin + Gear + Clamp
+        el('c2Badge').textContent = 'B5: ' + b5 + ' psi';
+        const pinShift = Math.round(state.shotPinPos * 46);
+        el('c2PinGroup').setAttribute('transform', 'translate(' + pinShift + ',0)');
+        el('c2B5Fill').setAttribute('width', String(18 + pinShift));
+        el('c2B5Fill').setAttribute('fill', b5 > 120 ? '#EF4444' : '#3B82F6');
+        el('c2A5Fill').setAttribute('x', String(64 + pinShift));
+        el('c2A5Fill').setAttribute('width', String(Math.max(10, 122 - pinShift)));
+        el('c2A5Fill').setAttribute('fill', !sv5Eff && sa > 200 ? '#EF4444' : '#3B82F6');
+        const cShift = Math.round(state.clampPos * 26);
+        el('c2ClampGroup').setAttribute('transform', 'translate(' + cShift + ',0)');
+        el('c2ClampOil').setAttribute('width', String(34 + cShift));
+        el('c2ClampOil').setAttribute('fill', state.clampPos > 0.2 ? '#EF4444' : '#3B82F6');
+        el('c2PinTxt').textContent = state.shotPinPos > 0.7 ? 'Палец: В шестерне' : 'Палец: Втянут';
+        el('c2ClampTxt').textContent = state.fCNEC && sv5Eff ? 'CNEC ЗАСОР!' : (state.clampPos > 0.7 ? 'Clamp: ЗАЖАТ' : 'Clamp: 500 psi');
+        el('c2SealRing').setAttribute('fill', state.prv5 > 500 ? '#EF4444' : '#F59E0B');
+        el('c2SealTxt').textContent = state.prv5 > 500 ? 'ПЕРЕГРУЗ САЛЬНИКА!' : 'Сальник: Норма';
+        el('c2SealTxt').setAttribute('fill', state.prv5 > 500 ? '#EF4444' : '#34D399');
+        el('c2OrifTxt').textContent = state.clogB5 ? 'ЗАСОР!' : 'Чистый';
+        el('c2OrifTxt').setAttribute('fill', state.clogB5 ? '#EF4444' : '#38BDF8');
+
+        // Card 3: Counterbalance (reflects independent Left & Right cylinders!)
+        el('c3Badge').textContent = 'CB: ' + cb + ' psi';
+        const liftL = Math.round(state.cbExtL * 36);
+        const liftR = Math.round(state.cbExtR * 36);
+        const avgLift = Math.round((liftL + liftR) / 2);
+        const tiltDeg = ((liftR - liftL) / 36) * 8;
+        el('c3BailGroup').setAttribute('transform', 'translate(0,' + (-avgLift) + ') rotate(' + (-tiltDeg).toFixed(1) + ' 170 166)');
+        const pistYL = 114 - liftL, pistYR = 114 - liftR;
+        el('c3PistL').setAttribute('y', String(pistYL)); el('c3RodL').setAttribute('height', String(Math.max(8, pistYL - 38)));
+        el('c3PistR').setAttribute('y', String(pistYR)); el('c3RodR').setAttribute('height', String(Math.max(8, pistYR - 38)));
+        el('c3OilL').setAttribute('y', String(pistYL + 12)); el('c3OilL').setAttribute('height', String(Math.max(6, 140 - (pistYL + 12))));
+        el('c3OilR').setAttribute('y', String(pistYR + 12)); el('c3OilR').setAttribute('height', String(Math.max(6, 140 - (pistYR + 12))));
+        el('c3OilL').setAttribute('fill', cb > 150 && !state.fPreFillStuck ? '#EF4444' : '#3B82F6');
+        el('c3OilR').setAttribute('fill', cb > 150 && !state.fPreFillStuck && !state.fCBRightDead ? '#EF4444' : '#3B82F6');
+        const cbAccH = Math.max(10, Math.round((cb / 2000) * 90));
+        el('c3AccLine').setAttribute('y1', String(176 - cbAccH)); el('c3AccLine').setAttribute('y2', String(176 - cbAccH));
+        el('c3AccOil').setAttribute('y', String(178 - cbAccH)); el('c3AccOil').setAttribute('height', String(cbAccH));
+        el('c3LiftTxt').textContent = state.fCBRightDead ? 'ПЕРЕКОС! Правый цилиндр не работает!'
+          : state.mvActual === 'SHUTDOWN' ? 'Давление стравлено — серьга на крюке'
+          : state.mvActual === 'RIG-UP' ? 'Режим RIG-UP — цилиндры выдвинуты'
+          : sv9Eff ? 'STAND JUMP — серьга приподнята (+200 psi)' : 'Режим RUN — вес СВП сбалансирован';
+
+        // Card 4: Disc Brakes
+        el('c4Badge').textContent = 'B1: ' + b1 + ' psi';
+        const bShift = Math.round(state.brakePos * 38);
+        el('c4PistL').setAttribute('transform', 'translate(' + bShift + ',0)');
+        el('c4PistR').setAttribute('transform', 'translate(' + (-bShift) + ',0)');
+        el('c4OilL').setAttribute('width', String(38 + bShift)); el('c4OilL').setAttribute('fill', b1 > 200 ? '#EF4444' : '#3B82F6');
+        el('c4OilR').setAttribute('x', String(312 - bShift)); el('c4OilR').setAttribute('width', String(38 + bShift)); el('c4OilR').setAttribute('fill', b1 > 200 ? '#EF4444' : '#3B82F6');
+        el('c4Pipe').setAttribute('class', b1 > 200 ? 'oil-red' : 'oil-blue');
+        el('c4DiscStripe').setAttribute('y1', String(Math.round(state.discY))); el('c4DiscStripe').setAttribute('y2', String(Math.round(state.discY)));
+        el('c4Txt').textContent = state.brakePos > 0.6 ? 'ЗАТОРМОЖЕН (' + b1 + ' psi)' : 'Расторможен (диск вращается)';
+
+        // Card 5: Upper IBOP
+        el('c5Badge').textContent = state.ibopClosed ? 'ЗАКРЫТ' : (b8 > 100 ? 'СБРОС...' : 'ОТКРЫТ');
+        el('c5Badge').className = state.ibopClosed ? 'mono text-[11px] px-2 py-0.5 rounded bg-red-500/20 text-red-300' : 'mono text-[11px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300';
+        el('c5BallRot').setAttribute('transform', 'translate(190,95) rotate(' + state.ibopAngle.toFixed(1) + ')');
+        el('c5MudFlow').setAttribute('fill-opacity', state.ibopAngle > 45 ? '0.06' : '0.32');
+        const ibShift = Math.round((state.ibopAngle / 90) * 30);
+        el('c5Oil').setAttribute('width', String(24 + ibShift)); el('c5Oil').setAttribute('fill', b8 > 150 ? '#EF4444' : '#3B82F6');
+        el('c5Pist').setAttribute('x', String(56 + ibShift)); el('c5Link').setAttribute('x1', String(72 + ibShift));
+        const ibAccH = Math.max(8, Math.round((b8 / 1800) * 58));
+        el('c5AccOil').setAttribute('y', String(150 - ibAccH)); el('c5AccOil').setAttribute('height', String(ibAccH));
+        el('c5B8Txt').textContent = 'B8: ' + b8 + ' psi · 30 in³';
+
+        // Card 6: Link Tilt
+        el('c6Badge').textContent = state.ltFloat ? 'FLOAT' : (state.ltDir === 'NEUTRAL' ? 'ЦЕНТР' : state.ltDir);
+        el('c6LinksGroup').setAttribute('transform', 'translate(210,38) rotate(' + state.ltAngle.toFixed(1) + ')');
+        const ltPix = Math.round((state.ltAngle / 28) * 28);
+        el('c6Piston').setAttribute('x', String(84 + ltPix));
+        el('c6OilLeft').setAttribute('width', String(Math.max(8, 46 + ltPix)));
+        el('c6OilRight').setAttribute('x', String(96 + ltPix));
+        el('c6OilRight').setAttribute('width', String(Math.max(8, 44 - ltPix)));
+        el('c6OilLeft').setAttribute('fill', state.ltDir === 'MOUSEHOLE' && !state.ltFloat ? '#EF4444' : '#3B82F6');
+        el('c6OilRight').setAttribute('fill', state.ltDir === 'DRILL' && !state.ltFloat ? '#EF4444' : '#3B82F6');
+        el('c6Rod').setAttribute('x1', String(96 + ltPix));
+        el('c6Rod').setAttribute('x2', String(200 + Math.round(ltPix * 0.9)));
+      }
+
+      // Sync cutaway card controls with unified state
+      const origSync = syncControlUI;
+      syncControlUI = function () {
+        origSync();
+        el('btnXray').textContent = state.xray ? 'Рентген плиты: ВКЛ' : 'Рентген плиты: ВЫКЛ';
+        el('sUV1').value = state.uv1; el('vUV1').textContent = state.uv1;
+        el('sRV1').value = state.rv1; el('vRV1').textContent = state.rv1;
+        el('sPRV5').value = state.prv5; el('vPRV5').textContent = state.prv5;
+        el('bToggleClamp').textContent = state.clampOn ? 'SV5 ВКЛ (Отпустить Clamp / Shot Pin)' : 'SV5: Включить Shot Pin → Clamp';
+        el('bToggleClamp').className = state.clampOn ? 'flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-red-600 text-white border border-red-400 cursor-pointer' : 'flex-1 py-1.5 px-2.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 cursor-pointer';
+        document.querySelectorAll('.cmv-btn').forEach(b => {
+          const on = b.getAttribute('data-mv') === state.mvMode;
+          b.className = on ? 'cmv-btn px-2 py-1.5 rounded text-[11px] font-semibold bg-blue-600 text-white border border-blue-500 cursor-pointer' : 'cmv-btn px-2 py-1.5 rounded text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer';
+        });
+        el('bToggleSJ').textContent = state.standJump ? 'SV9 Stand Jump: ВКЛ' : 'SV9 Stand Jump';
+        el('bToggleSJ').className = state.standJump ? 'flex-1 py-1.5 px-2 rounded text-[11px] font-semibold bg-red-600 text-white border border-red-400 cursor-pointer' : 'flex-1 py-1.5 px-2 rounded text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 cursor-pointer';
+        el('bToggleBrake').textContent = state.brakeOn ? 'SV1: Растормозить (сброс B1)' : 'SV1: Включить дисковый тормоз (1500 psi)';
+        el('bToggleBrake').className = state.brakeOn ? 'w-full py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white border border-red-400 cursor-pointer' : 'w-full py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 cursor-pointer';
+        el('bToggleIBOP').textContent = state.ibopClosed ? 'SV8: Открыть верхний IBOP' : 'SV8: Закрыть верхний IBOP';
+        el('bToggleIBOP').className = state.ibopClosed ? 'w-full py-1.5 rounded-lg text-xs font-semibold bg-red-600 text-white border border-red-400 cursor-pointer' : 'w-full py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-500 cursor-pointer';
+        document.querySelectorAll('.clt-btn').forEach(b => {
+          const on = b.getAttribute('data-lt') === state.ltDir && !state.ltFloat;
+          b.className = on ? 'clt-btn py-1.5 rounded text-[11px] font-semibold bg-blue-600 text-white border border-blue-500 cursor-pointer' : 'clt-btn py-1.5 rounded text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer';
+        });
+        el('bToggleFloat').className = state.ltFloat ? 'py-1.5 rounded text-[11px] font-semibold bg-amber-600 text-white border border-amber-400 cursor-pointer' : 'py-1.5 rounded text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer';
+      };
+
+      // Mode tab switcher
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const m = btn.getAttribute('data-mode');
+          document.querySelectorAll('.mode-tab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          el('view-iso').classList.toggle('hidden', m !== 'iso');
+          el('view-cutaway').classList.toggle('hidden', m !== 'cutaway');
+          el('view-catalog').classList.toggle('hidden', m !== 'catalog');
+          el('btnXray').classList.toggle('hidden', m !== 'cutaway');
+        });
+      });
+
+      el('btnXray').addEventListener('click', () => { state.xray = !state.xray; syncControlUI(); });
+      el('sUV1').addEventListener('input', (e) => { state.uv1 = Number(e.target.value); syncControlUI(); });
+      el('sRV1').addEventListener('input', (e) => { state.rv1 = Number(e.target.value); syncControlUI(); });
+      el('sPRV5').addEventListener('input', (e) => { state.prv5 = Number(e.target.value); syncControlUI(); });
+      el('bToggleClamp').addEventListener('click', () => { state.clampOn = !state.clampOn; syncControlUI(); });
+      document.querySelectorAll('.cmv-btn').forEach(b => b.addEventListener('click', () => { state.mvMode = b.getAttribute('data-mv'); if (state.mvMode !== 'RUN') state.standJump = false; syncControlUI(); }));
+      el('bToggleSJ').addEventListener('click', () => { if (state.mvMode !== 'RUN') state.mvMode = 'RUN'; state.standJump = !state.standJump; syncControlUI(); });
+      el('bToggleBrake').addEventListener('click', () => { state.brakeOn = !state.brakeOn; syncControlUI(); });
+      el('bToggleIBOP').addEventListener('click', () => { state.ibopClosed = !state.ibopClosed; syncControlUI(); });
+      document.querySelectorAll('.clt-btn').forEach(b => b.addEventListener('click', () => { state.ltFloat = false; state.ltDir = b.getAttribute('data-lt'); syncControlUI(); }));
+      el('bToggleFloat').addEventListener('click', () => { state.ltFloat = !state.ltFloat; if (state.ltFloat) state.ltDir = 'NEUTRAL'; syncControlUI(); });
+
+      document.querySelectorAll('.clickable-unit').forEach(g => {
+        g.addEventListener('click', () => {
+          const t = g.getAttribute('data-toggle');
+          if (t === 'brake') state.brakeOn = !state.brakeOn;
+          else if (t === 'sj') { if (state.mvMode !== 'RUN') state.mvMode = 'RUN'; state.standJump = !state.standJump; }
+          else if (t === 'rla') state.rlaDir = state.rlaDir === 'STOP' ? 'RIGHT' : 'STOP';
+          else if (t === 'clamp') state.clampOn = !state.clampOn;
+          else if (t === 'ibop') state.ibopClosed = !state.ibopClosed;
+          else if (t === 'lt') { state.ltFloat = false; state.ltDir = state.ltDir === 'NEUTRAL' ? 'MOUSEHOLE' : (state.ltDir === 'MOUSEHOLE' ? 'DRILL' : 'NEUTRAL'); }
+          else if (t === 'mv') { state.mvMode = state.mvMode === 'RUN' ? 'SHUTDOWN' : (state.mvMode === 'SHUTDOWN' ? 'RIG-UP' : 'RUN'); if (state.mvMode !== 'RUN') state.standJump = false; }
+          syncControlUI();
+        });
+      });
+
+
+      // ==================== FULL SM00856 CATALOG DATA (40+ ITEMS) ====================
+      const CATALOG = [
+        { code: '10 HP AC', grp: 'HPU', type: 'Электродвигатель + сдвоенный насос', val: '800 psi (пик тока)', desc: 'Вращает аксиально-поршневой насос переменной производительности (PV) с компенсатором давления (пик тока на 800 psi при подъёме RV1 0→1500 psi) и насос постоянной производительности (PF).' },
+        { code: 'RV1', grp: 'HPU', type: 'Предохранительный с пилотом (Vented)', val: '2 200 psi', desc: 'Главный защитный клапан линии PV. При сбросе пилотной линии P3 клапаном UV1 открывается без сопротивления и разгружает насос в бак (PV ≈ 0 psi). Настраивается при полностью закрученном UV1.' },
+        { code: 'UV1', grp: 'HPU', type: 'Sun QCDB-LAN (107028-1ANB · T-21A)', val: '2 000 / 1 600 psi', desc: 'Дифференциальный разгрузочный картридж (перепад 20%) со встроенным обратным клапаном (P1→P2). Считывает давление SA (порт 2), при 2000 psi соединяет P3→P4 (разгружает RV1), при 1600 psi перезагружает насос. Требует отдельный дренаж P4 без подпора.' },
+        { code: 'Z1', grp: 'HPU', type: 'Тест-порт проверки UV1', val: '2 000 psi', desc: 'Контрольный порт в линии UV1 для подтверждения уставки разгрузки 2000 psi.' },
+        { code: 'CDR', grp: 'HPU', type: 'Обратный / дренажный клапан манифольда', val: 'Дренаж', desc: 'Обеспечивает правильное направление дренажных потоков в общую дренажную линию DR к гидробаку.' },
+        { code: 'RV2', grp: 'HPU', type: 'Предохранительный картридж (T-10A)', val: '400 psi (порт PF)', desc: 'Ограничивает давление контура смазки редуктора от насоса постоянной производительности. Питает гидромотор смазки 3.0 in³/rev через теплообменник.' },
+        { code: 'SA Acc', grp: 'HPU', type: 'Системный гидроаккумулятор', val: '125 in³ · N₂ 800 psi', desc: 'Поддерживает 2000 psi в галерее SA/P при разгруженном насосе. Низкий предзаряд азота вызывает частые циклы UV1 (< 10 с).' },
+        { code: 'PV / *SA / *P / PF', grp: 'HPU', type: 'Тест-порты главного манифольда', val: 'Манометр 3000 psi', desc: 'PV — выход главного насоса (~0 в разгрузке); *SA и *P (сбоку/снизу плиты) — системная галерея 2000 psi; PF — смазка 400 psi; T1/TR/DR — слив и дренаж.' },
+
+        { code: 'PC1', grp: 'BRAKE', type: 'Редукционный картридж (T-11A)', val: '1 500 psi (порт P1)', desc: 'Снижает системные 2000 psi до 1500 psi для питания дисковых тормозов AC-двигателей. Имеет внутренний пилот с выхода P1 и отдельный дренаж.' },
+        { code: 'SV1', grp: 'BRAKE', type: 'Соленоидный распределитель (D03)', val: '24V / 120V', desc: 'Подаёт 1500 psi на тормозные суппорты (порт B1) и соединяет B1 со сливом при растормаживании.' },
+        { code: '.071ø', grp: 'BRAKE', type: 'Нерегулируемый жиклёр', val: '0.071" (1.80 мм)', desc: 'Стоит между SV1 и тормозными суппортами — обеспечивает плавное срабатывание и растормаживание без ударов по валам.' },
+
+        { code: 'PCC', grp: 'CB', type: 'Редукционный картридж противовеса', val: '1 600–1 800 psi (CB)', desc: 'Задаёт базовое давление балансировки веса СВП на крюке (настраивают до начала отрыва серьги от крюка, затем убавляют на 25 psi). Если выкручен на 0 — клапан MV не реагирует в RUN/RIG-UP.' },
+        { code: 'SV9 / SJR', grp: 'CB', type: 'Соленоид Stand Jump + клапан SJR', val: '+190..300 psi (B9)', desc: 'При включении Stand Jump подаёт дополнительный пилот, поднимая давление на CB на 190–300 psi сверх базы, чтобы снять вес СВП и свечи с резьбы при развинчивании.' },
+        { code: 'MV (D03)', grp: 'CB', type: '3-поз. ручной клапан с фиксацией', val: 'Rig-Up / Run / Shut', desc: 'RUN — балансировка; RIG-UP — подаёт системное давление на XC и Pre-Fill для выдвижения цилиндров; SHUTDOWN — стравливает аккумуляторы CB и SA в бак.' },
+        { code: 'CV3', grp: 'CB', type: 'Обратный клапан противовеса', val: '75 psi', desc: 'Предотвращает обратный переток из ветки противовеса в напорную магистраль.' },
+        { code: '.055ø', grp: 'CB', type: 'Жиклёр слива противовеса', val: '0.055" (1.40 мм)', desc: 'Ограничивает скорость стравливания 728-куб. аккумулятора CB в режиме SHUTDOWN. При засоре давление CB не сбрасывается.' },
+        { code: 'Pre-Fill', grp: 'CB', type: 'Блок M854000258-2 + Seq 30107236-1DN', val: 'Линия XC 90 psi', desc: 'Содержит клапан последовательности 30107236-1DN и нормально-открытый логический картридж LODC (NO Logic) с пилотным жиклёром .010ø. Управляет наполнением/сбросом цилиндров CB.' },
+        { code: 'OR1 / OR2 / ZC', grp: 'CB', type: 'Жиклёры .075ø + предохранительный T-3A', val: '.075ø · 75 psi · ZC 2500', desc: 'Демпферные жиклёры .075ø и аварийный предохранительный клапан ZC (2500 psi, T-3A) защищают цилиндры от пиковых нагрузок.' },
+        { code: 'CB Acc', grp: 'CB', type: 'Аккумулятор противовеса', val: '728 in³ · N₂ 900 psi', desc: 'Крупный баллон компенсации хода цилиндров противовеса. Проверять предзаряд только при 0 psi на CB.' },
+
+        { code: 'SV2', grp: 'RLA', type: '3-поз. соленоидный клапан (D03)', val: 'Fwd / Stop / Rev', desc: 'Управляет направлением вращения гидромотора поворотного адаптера штропов (RLA) по портам A2 и B2.' },
+        { code: '2× PRV (RLA)', grp: 'RLA', type: 'Перекрёстные предохранительные клапаны', val: '1 600 psi (A2 / B2)', desc: 'Ограничивают максимальный крутящий момент вращения поворотной головки в обе стороны; избыток сбрасывают в бак.' },
+        { code: 'RLA Orifice', grp: 'RLA', type: 'Нерегулируемый дроссель расхода', val: 'Ограничение скорости', desc: 'Задаёт безопасную скорость вращения поворотной головки с элеватором.' },
+
+        { code: 'SV5', grp: 'SP', type: 'Соленоидный клапан (D03)', val: 'Clamp / Shot Pin', desc: 'В покое держит Shot Pin втянутым (A5 = 2000 psi) и Clamp открытым (500 psi). При включении запускает последовательность Shot Pin → Clamp.' },
+        { code: 'PRV (T-10A)', grp: 'SP', type: 'Предохранительный/редукционный Shot Pin', val: '400 psi (порт B5)', desc: 'Ограничивает усилие прижима пальца Shot Pin к поворотной шестерне. Превышение (напр. 1000 psi) разбивает шестерню и выдавливает сальник пальца.' },
+        { code: '2× .094ø', grp: 'SP', type: 'Жиклёры линий B5 и A5', val: '0.094" (2.39 мм)', desc: 'Смягчают ход пальца Shot Pin и задают перепад. При засоре жиклёра на B5 давление запирается, и палец не втягивается обратно.' },
+        { code: 'C5 / CV5', grp: 'SP', type: 'Управляемый обратный клапан (PO-Check)', val: 'Пилот от Shot Pin', desc: 'Как только палец Shot Pin полностью входит в отверстие шестерни, открывается порт C5, подающий пилот на открытие CV5 и подачу 2000 psi на зажим Clamp.' },
+        { code: 'PC5 / LC5', grp: 'SP', type: 'Редуктор 500 psi + логический картридж', val: '500 psi (открытие)', desc: 'Удерживает цилиндр зажима Clamp в открытом положении давлением 500 psi в состоянии покоя.' },
+        { code: 'CNEC / CR / CP', grp: 'SP', type: 'Клапан регенерации/управления Clamp', val: 'CR = 2.7×CP → <100 psi', desc: 'При движении цилиндра зажима CR = 2.7×CP из-за встроенного жиклёра; при касании плашками трубы CR обязано упасть ниже 100 psi. При засоре CNEC зажим останавливается.' },
+
+        { code: 'SV8', grp: 'IBOP', type: 'Соленоидный клапан Upper IBOP (D03)', val: 'Порт B8 / C4', desc: 'Дистанционно открывает и закрывает верхний шаровой кран IBOP. После сброса давление на B8 должно падать ниже 100 psi.' },
+        { code: '2× .031ø', grp: 'IBOP', type: 'Демпферные жиклёры IBOP', val: '0.031" (0.79 мм)', desc: 'Ограничивают скорость переключения и совместно с аккумулятором создают временную задержку спада давления на C4.' },
+        { code: 'IBOP Acc', grp: 'IBOP', type: 'Аккумулятор задержки (Time-Delay)', val: '30 in³ · N₂ 800 psi', desc: 'Обеспечивает гарантированное переключение шарового крана и задержку сброса давления в порту C4.' },
+
+        { code: 'SV6 / SV4', grp: 'LT', type: 'Соленоиды Link Tilt (SV6) и Float (SV4)', val: 'Drill / Mousehole / Float', desc: 'SV6 наклоняет штропы в сторону скважины или шурфа; SV4 переводит цилиндры в режим свободного плавания (Float) к центру скважины.' },
+        { code: 'LA6 / LB6', grp: 'LT', type: 'Логические картриджи Link Tilt', val: 'Пилот SV6 / SV4', desc: 'Закрываются/открываются по пилотному сигналу SV6/SV4 для коммутации полостей цилиндров Link Tilt.' },
+        { code: 'CA6 / CB6', grp: 'LT', type: 'Балансировочные картриджи (4× T-11A)', val: '1 500 psi (E6 / G6)', desc: 'Все 4 клапана настраиваются строго на 1500 psi для симметричного удержания штропов под весом элеватора.' },
+        { code: 'CV1 / CV2 / CV4', grp: 'LT', type: 'Обратные клапаны контура Link Tilt', val: 'Запирание цилиндров', desc: 'Предотвращают самопроизвольный дрейф штропов. При утечке CV1/CV2 в режиме Float появляется остаточное давление и штропы «уплывают».' }
+      ];
+
+      function renderCatalog() {
+        const q = (el('catSearch').value || '').trim().toLowerCase();
+        const grp = el('catFilter').value;
+        const rows = CATALOG.filter(item => {
+          if (grp !== 'ALL' && item.grp !== grp) return false;
+          if (!q) return true;
+          return (item.code + ' ' + item.type + ' ' + item.val + ' ' + item.desc).toLowerCase().includes(q);
+        });
+        el('catTableBody').innerHTML = rows.map(r =>
+          '<tr class="hover:bg-slate-800/40">' +
+          '<td class="py-2 px-3 mono font-bold text-sky-300 whitespace-nowrap">' + r.code + '</td>' +
+          '<td class="py-2 px-3 text-slate-400 whitespace-nowrap">' + r.grp + '</td>' +
+          '<td class="py-2 px-3 text-slate-200">' + r.type + '</td>' +
+          '<td class="py-2 px-3 mono text-amber-300 whitespace-nowrap">' + r.val + '</td>' +
+          '<td class="py-2 px-3 text-slate-300 leading-relaxed">' + r.desc + '</td>' +
+          '</tr>'
+        ).join('') || '<tr><td colspan="5" class="py-6 text-center text-slate-500">Ничего не найдено</td></tr>';
+      }
+
+      el('catSearch').addEventListener('input', renderCatalog);
+      el('catFilter').addEventListener('change', renderCatalog);
+      renderCatalog();
+
+      syncControlUI();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+
+<!-- 7-ДНЕВНЫЙ ТРИАЛ И ЛИЦЕНЗИОННЫЙ КЛЮЧ HYDK1 (TDS-11SA ГИДРАВЛИКА) -->
+<div id="hydLicGateModal" class="hidden fixed inset-0 z-[9999] bg-slate-950/95 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+  <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl max-w-md w-full p-5 space-y-3.5 shadow-2xl text-slate-100">
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <div class="text-[10px] font-extrabold text-amber-400 uppercase tracking-wider">TDS-11SA Гидравлика • Лицензия</div>
+        <h3 class="text-lg font-black text-white mt-0.5">Активация программы</h3>
+      </div>
+      <button id="btnCloseHydLic" type="button" onclick="document.getElementById('hydLicGateModal').classList.add('hidden')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold px-2.5 py-1 rounded-lg">✕</button>
+    </div>
+    <div id="hydLicStatusBox" class="text-xs rounded-xl p-3 bg-emerald-950/60 border border-emerald-500/40 text-emerald-200"></div>
+    <div class="bg-slate-950 border border-slate-700 rounded-xl p-3 space-y-1">
+      <div class="text-[10px] uppercase font-bold text-slate-400">ID вашего устройства (HWID):</div>
+      <div class="flex items-center justify-between gap-2">
+        <code id="lblHydHwid" class="text-xs sm:text-sm font-mono font-bold text-amber-300 select-all">HYD-...</code>
+        <button type="button" onclick="navigator.clipboard?.writeText(document.getElementById('lblHydHwid').textContent); this.textContent='Скопировано!'; setTimeout(()=>this.textContent='Копировать',1500)" class="bg-slate-800 hover:bg-slate-700 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">Копировать</button>
+      </div>
+    </div>
+    <div class="space-y-1.5">
+      <label class="block text-[11px] font-bold text-slate-300 uppercase">Введите ключ активации (HYDK1-...):</label>
+      <div class="flex gap-2">
+        <input id="hydLicKeyInput" type="text" placeholder="HYDK1-YYYYMMDD-XXXX-XXXX-XXXX" class="flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono font-bold text-amber-300 uppercase focus:outline-none focus:border-amber-400">
+        <button id="btnHydActivateKey" type="button" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs px-3.5 py-2 rounded-xl shrink-0">Активировать</button>
+      </div>
+      <div id="hydLicMsg" class="hidden text-xs font-bold"></div>
+    </div>
+    <div class="text-[11px] text-slate-400 leading-snug pt-1 border-t border-slate-800">
+      Тарифы: 30 дней — 4 900 ₽ • 1 год — 29 900 ₽ • Бессрочно — 44 900 ₽.<br>
+      Оформление и автовыдача ключа: <b class="text-amber-300">https://drillsim.ru</b> • <b>support@drillsim.ru</b>
+    </div>
+  </div>
+</div>
+<button id="btnHydTrialBadge" type="button" onclick="window.openHydLicModal && window.openHydLicModal(false)" style="position:fixed;bottom:12px;right:12px;z-index:9000;" class="bg-slate-900/95 hover:bg-slate-800 border border-amber-500/70 text-amber-300 font-bold text-[11px] px-3 py-1.5 rounded-xl shadow-lg cursor-pointer">⏳ Триал: 7 дн.</button>
+<script>
+(function initHydLicenseSystem() {
+  const TRIAL_DAYS = 7;
+  const TRIAL_MS = TRIAL_DAYS * 24 * 60 * 60 * 1000;
+  const SECRET_SALT = "DRILLSIM-HYD-TDS11SA-V1-74B9E3D2A5";
+  const STORE_KEY = "drillsim_hyd_lic_v1";
+
+  function sha256Pure(ascii) {
+    function rightRotate(v, a) { return (v >>> a) | (v << (32 - a)); }
+    const maxWord = Math.pow(2, 32);
+    let result = '';
+    const words = [];
+    const asciiBitLength = ascii.length * 8;
+    const hash = [], k = [];
+    let primeCounter = 0;
+    const isComposite = {};
+    for (let candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+        k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += '\x80';
+    while (ascii.length % 64 - 56) ascii += '\x00';
+    for (let i = 0; i < ascii.length; i++) {
+      words[i >> 2] |= ascii.charCodeAt(i) << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = ((asciiBitLength / maxWord) | 0);
+    words[words.length] = asciiBitLength;
+    for (let j = 0; j < words.length;) {
+      const w = words.slice(j, j += 16);
+      const oldHash = hash.slice(0);
+      for (let i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2];
+        const a = hash[0], e = hash[4];
+        const temp1 = hash[7]
+          + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+          + ((e & hash[5]) ^ ((~e) & hash[6]))
+          + k[i]
+          + (w[i] = (i < 16) ? w[i] : (
+            w[i - 16]
+            + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7]
+            + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+          ) | 0);
+        const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+          + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash.unshift((temp1 + temp2) | 0);
+        hash[4] = (hash[4] + temp1) | 0;
+        hash.pop();
+      }
+      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (let i = 0; i < 8; i++) {
+      for (let j = 3; j + 1; j--) {
+        const b = (hash[i] >> (j * 8)) & 255;
+        result += ((b < 16) ? 0 : '') + b.toString(16);
+      }
+    }
+    return result.toUpperCase();
+  }
+
+  function getHwid() {
+    let h = '';
+    try { h = localStorage.getItem('drillsim_hyd_hwid_v1') || ''; } catch (e) {}
+    if (!/^HYD-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/.test(h)) {
+      const seed = [navigator.userAgent, screen.width, screen.height, Intl.DateTimeFormat().resolvedOptions().timeZone, Math.random(), Date.now()].join('|');
+      const hx = sha256Pure(seed).slice(0, 12);
+      h = 'HYD-' + hx.slice(0, 4) + '-' + hx.slice(4, 8) + '-' + hx.slice(8, 12);
+      try { localStorage.setItem('drillsim_hyd_hwid_v1', h); } catch (e) {}
+    }
+    return h;
+  }
+
+  function verifyKey(rawKey, hwid) {
+    const clean = String(rawKey || '').trim().toUpperCase().replace(/\s+/g, '');
+    const parts = clean.split('-');
+    if (parts.length !== 5 || parts[0] !== 'HYDK1') return { ok: false, reason: 'Неверный формат ключа (ожидается HYDK1-...)' };
+    const expTag = parts[1];
+    const sigGiven = parts[2] + parts[3] + parts[4];
+    const expectedSig = sha256Pure(hwid + '|' + expTag + '|' + SECRET_SALT).slice(0, 12);
+    if (sigGiven !== expectedSig) return { ok: false, reason: 'Ключ не подходит для этого устройства.' };
+    if (expTag === 'LIFETIME') return { ok: true, expTag: 'LIFETIME', expMs: Infinity };
+    if (!/^\d{8}$/.test(expTag)) return { ok: false, reason: 'Некорректная дата срока действия.' };
+    const y = Number(expTag.slice(0, 4)), m = Number(expTag.slice(4, 6)) - 1, d = Number(expTag.slice(6, 8));
+    const expMs = new Date(y, m, d, 23, 59, 59).getTime();
+    if (Date.now() > expMs) return { ok: false, reason: 'Срок действия ключа истёк.' };
+    return { ok: true, expTag, expMs };
+  }
+
+  const hwid = getHwid();
+  function loadState() {
+    const now = Date.now();
+    let st = null;
+    try { st = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) {}
+    if (!st || !st.firstRun) {
+      st = { firstRun: now, lastSeen: now, key: '', tampered: false };
+    } else {
+      if (now + 3600000 < (st.lastSeen || 0)) st.tampered = true;
+      if (now > (st.lastSeen || 0)) st.lastSeen = now;
+    }
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+    return st;
+  }
+
+  let licState = loadState();
+  function updateUI() {
+    const badge = document.getElementById('btnHydTrialBadge');
+    const hwidEl = document.getElementById('lblHydHwid');
+    const statusBox = document.getElementById('hydLicStatusBox');
+    const closeBtn = document.getElementById('btnCloseHydLic');
+    const modal = document.getElementById('hydLicGateModal');
+    if (hwidEl) hwidEl.textContent = hwid;
+
+    const v = licState.key ? verifyKey(licState.key, hwid) : { ok: false };
+    if (v.ok) {
+      const label = v.expTag === 'LIFETIME' ? 'Бессрочно' : ('до ' + v.expTag.slice(6,8) + '.' + v.expTag.slice(4,6) + '.' + v.expTag.slice(0,4));
+      if (badge) badge.textContent = '✅ Лицензия: ' + label;
+      if (statusBox) statusBox.textContent = 'Лицензия активна (' + label + '). Все функции стенда открыты.';
+      if (closeBtn) closeBtn.classList.remove('hidden');
+      return;
+    }
+    const leftMs = (licState.firstRun + TRIAL_MS) - Date.now();
+    const expired = licState.tampered || leftMs <= 0;
+    const daysLeft = Math.max(0, Math.ceil(leftMs / 86400000));
+    if (badge) badge.textContent = expired ? '🔒 Триал завершён' : ('⏳ Триал: ' + daysLeft + ' дн.');
+    if (statusBox) {
+      statusBox.textContent = licState.tampered
+        ? 'Обнаружен перевод системных часов назад. Для продолжения введите лицензионный ключ.'
+        : (expired ? '7-дневный пробный период завершён. Введите ключ для продолжения работы.' : ('Бесплатный пробный период: осталось ' + daysLeft + ' дн.'));
+    }
+    if (closeBtn) closeBtn.classList.toggle('hidden', expired);
+    if (expired && modal) modal.classList.remove('hidden');
+  }
+
+  window.openHydLicModal = function(locked) {
+    updateUI();
+    const modal = document.getElementById('hydLicGateModal');
+    if (modal) modal.classList.remove('hidden');
+  };
+
+  document.getElementById('btnHydActivateKey')?.addEventListener('click', () => {
+    const inp = document.getElementById('hydLicKeyInput');
+    const msg = document.getElementById('hydLicMsg');
+    const v = verifyKey(inp?.value || '', hwid);
+    if (!v.ok) {
+      if (msg) { msg.className = 'text-xs font-bold text-rose-400'; msg.textContent = v.reason; }
+      return;
+    }
+    licState.key = (inp?.value || '').trim().toUpperCase();
+    licState.tampered = false;
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(licState)); } catch (e) {}
+    if (msg) { msg.className = 'text-xs font-bold text-emerald-400'; msg.textContent = 'Ключ активирован! Доступ открыт.'; }
+    updateUI();
+    setTimeout(() => document.getElementById('hydLicGateModal')?.classList.add('hidden'), 1000);
+  });
+
+  updateUI();
+  setInterval(() => { licState = loadState(); updateUI(); }, 30000);
+})();
+</script>
+
+</body>
+</html>
