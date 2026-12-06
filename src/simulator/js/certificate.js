@@ -159,11 +159,14 @@
         }
 
         document.getElementById('btnDownloadCertPng')?.addEventListener('click', () => {
+            // Progressive profiling: сертификат — только с профилем (ФИО в документе)
+            if (typeof window.drillSimRequireRegistration === 'function' && window.drillSimRequireRegistration('cert')) return;
             downloadCertificateAsPng();
             if (typeof audio !== 'undefined' && audio.playClick) audio.playClick(840, 0.08);
         });
 
         document.getElementById('btnPrintCert')?.addEventListener('click', () => {
+            if (typeof window.drillSimRequireRegistration === 'function' && window.drillSimRequireRegistration('cert')) return;
             if (typeof audio !== 'undefined' && audio.playClick) audio.playClick(800, 0.08);
             const certHtml = document.getElementById('certificateCard')?.outerHTML || '';
             const printWin = window.open('', '_blank', 'width=1050,height=780');
