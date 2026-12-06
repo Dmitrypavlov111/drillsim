@@ -1,0 +1,677 @@
+/* DrillSim PRO — промышленная стилизация пульта NOV TDS-11SA.
+   Реконструировано из инлайн-блока <style> монолитного index.html. */
+
+/* Базовые шрифты и промышленная стилизация пульта NOV */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #0f1419;
+    color: #e2e8f0;
+    overflow-x: hidden;
+}
+.mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+/* Текстура шлифованной нержавеющей стали пульта бурильщика NOV (ATEX Zone 2) */
+.nov-panel {
+    user-select: none;
+    background: linear-gradient(135deg, #c7cfd6 0%, #aeb8c2 35%, #d5dce2 50%, #9ba6b2 85%, #b8c2cc 100%);
+    color: #111827;
+    border: 3px solid #475569;
+    box-shadow: inset 0 2px 4px rgba(255,255,255,0.7), inset 0 -3px 6px rgba(0,0,0,0.35), 0 12px 28px rgba(0,0,0,0.65);
+}
+.nov-subpanel {
+    border: 1.5px solid #334155;
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.5);
+}
+/* Промышленные кнопки с подсветкой */
+.ind-btn {
+    transition: all 0.1s ease;
+    border: 2px solid #1e293b;
+    box-shadow: 0 3px 0 #1e293b, inset 0 1px 2px rgba(255,255,255,0.4);
+    position: relative;
+}
+.ind-btn:active, .ind-btn.pressed {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #1e293b, inset 0 2px 4px rgba(0,0,0,0.4);
+}
+/* Индикаторные лампы тревог и статусов */
+.alarm-lamp {
+    transition: all 0.15s ease;
+    border: 2px solid #334155;
+    background: #475569;
+    color: #cbd5e1;
+    text-shadow: none;
+}
+.alarm-lamp.active-red {
+    background: #ef4444;
+    color: #ffffff;
+    border-color: #991b1b;
+    box-shadow: 0 0 14px #ef4444, inset 0 0 6px #fca5a5;
+    font-weight: 700;
+}
+.alarm-lamp.blink-red {
+    animation: blinkRed 0.6s infinite alternate;
+}
+@keyframes blinkRed {
+    0% { background: #7f1d1d; color: #fecaca; box-shadow: none; }
+    100% { background: #ff1e1e; color: #ffffff; box-shadow: 0 0 18px #ff1e1e, inset 0 0 8px #ffffff; }
+}
+.lamp-green-on {
+    background: linear-gradient(180deg, #22c55e, #15803d) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.95), inset 0 1px 3px rgba(255,255,255,0.6), 0 2px 0 #14532d !important;
+    border-color: #bbf7d0 !important;
+}
+.lamp-yellow-on {
+    background: linear-gradient(180deg, #facc15, #eab308) !important;
+    color: #111827 !important;
+    box-shadow: 0 0 16px rgba(250, 204, 21, 0.95), inset 0 1px 3px rgba(255,255,255,0.7), 0 2px 0 #713f12 !important;
+    border-color: #fef08a !important;
+}
+.lamp-red-on {
+    background: linear-gradient(180deg, #ef4444, #b91c1c) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.95), inset 0 1px 3px rgba(255,255,255,0.5), 0 2px 0 #7f1d1d !important;
+    border-color: #fecaca !important;
+}
+/* Красная вспышка экрана при неправильном действии бурильщика */
+#errorFlashOverlay {
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+    background: radial-gradient(circle at center, rgba(220, 38, 38, 0.12) 35%, rgba(220, 38, 38, 0.58) 100%);
+    box-shadow: inset 0 0 90px rgba(239, 68, 68, 0.95);
+}
+#errorFlashOverlay.flash-active {
+    opacity: 1;
+    background: radial-gradient(circle at center, rgba(220, 38, 38, 0.12) 35%, rgba(220, 38, 38, 0.58) 100%);
+    box-shadow: inset 0 0 90px rgba(239, 68, 68, 0.95);
+    animation: screenErrorPulse 0.45s ease-in-out 2;
+}
+#errorFlashOverlay.flash-yellow-active {
+    opacity: 1;
+    background: radial-gradient(circle at center, rgba(234, 179, 8, 0.18) 30%, rgba(234, 179, 8, 0.72) 100%);
+    box-shadow: inset 0 0 100px rgba(250, 204, 21, 0.98);
+    animation: screenErrorPulse 0.5s ease-in-out 2;
+}
+@keyframes screenErrorPulse {
+    0%, 100% { opacity: 0.95; }
+    50% { opacity: 0.45; }
+}
+/* Пульсирующая ЗЕЛЕНАЯ подсветка правильной кнопки при ошибке бурильщика */
+.correct-hint-glow {
+    outline: 3px solid #22c55e !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.45), 0 0 28px 8px rgba(16, 185, 129, 0.95) !important;
+    animation: correctBtnPulse 0.75s infinite alternate !important;
+    z-index: 25 !important;
+}
+@keyframes correctBtnPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.4), 0 0 16px 4px rgba(16, 185, 129, 0.85);
+    }
+    100% {
+        transform: scale(1.06);
+        box-shadow: 0 0 0 7px rgba(74, 222, 128, 0.75), 0 0 32px 10px rgba(34, 197, 94, 1);
+    }
+}
+/* Грибок аварийного останова E-STOP */
+.estop-btn {
+    background: radial-gradient(circle at 35% 35%, #ff4d4d, #dc2626 60%, #7f1d1d 100%);
+    border: 4px solid #facc15;
+    box-shadow: 0 6px 10px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.5);
+    transition: all 0.15s ease;
+}
+.estop-btn.tripped {
+    transform: scale(0.91) translateY(3px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.7), inset 0 4px 10px rgba(0,0,0,0.6), 0 0 20px #ef4444;
+}
+/* Винты крепления панели */
+.panel-screw {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e2e8f0, #64748b);
+    border: 1px solid #334155;
+    position: relative;
+}
+.panel-screw::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 1px;
+    right: 1px;
+    height: 1.5px;
+    background: #334155;
+    transform: rotate(35deg);
+}
+/* Полоса прокрутки журнала */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #1e293b; border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+/* Стили вкладок сайта */
+.site-tab-btn {
+    transition: all 0.18s ease;
+    border-bottom: 3px solid transparent;
+}
+.site-tab-btn.tab-active {
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border-bottom-color: #f59e0b;
+}
+.doc-blur-locked {
+    filter: none !important;
+    opacity: 1 !important;
+}
+/* Чистая печать Сертификата на листе А4 и Бухгалтерского счета B2B без шапки и кнопок сайта */
+@media print {
+    nav, footer, #floatingBugBtn, #errorFlashOverlay, #errorToastBanner, .no-print-on-cert {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+    }
+    #tabView-profile {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    #certificateCard {
+        border: 4px double #d97706 !important;
+        background: #0f172a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        max-width: 100% !important;
+    }
+    #modalB2BInvoice.flex {
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+    }
+    #modalB2BInvoice button {
+        display: none !important;
+    }
+}
+
+/* Fallback-правила на случай блокировки внешних CDN и улучшенная реалистичность пульта NOV */
+.hidden { display: none !important; }
+.nov-panel {
+    background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 3px),
+        linear-gradient(135deg, #cfd6dc 0%, #b4bec8 32%, #dce2e7 50%, #9aa6b2 82%, #c2cbd4 100%);
+    color: #0f172a;
+    border: 3px solid #334155;
+    box-shadow:
+        inset 0 2px 5px rgba(255,255,255,0.85),
+        inset 0 -4px 8px rgba(15,23,42,0.45),
+        0 16px 36px rgba(0,0,0,0.75);
+}
+.nov-subpanel {
+    border: 1.5px solid #334155;
+    background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(15,23,42,0.08) 100%);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.65), 0 1px 2px rgba(0,0,0,0.18);
+}
+.phenolic-tag {
+    background: linear-gradient(180deg, #1e293b 0%, #090d16 100%);
+    color: #f8fafc;
+    border: 1px solid #64748b;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.2), 0 1px 2px rgba(0,0,0,0.4);
+    letter-spacing: 0.06em;
+}
+/* Промышленный поворотный энкодер (ручка потенциометра Allen-Bradley / NOV) */
+.rotary-knob-wrap {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: conic-gradient(#334155, #0f172a, #475569, #0f172a, #334155);
+    border: 2px solid #64748b;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.55), inset 0 1px 2px rgba(255,255,255,0.35);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 2px auto;
+}
+.rotary-knob-cap {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #475569, #0f172a 75%);
+    border: 1px solid #94a3b8;
+    position: relative;
+    transition: transform 0.08s ease-out;
+}
+.rotary-knob-cap::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 9px;
+    border-radius: 2px;
+    background: #facc15;
+    box-shadow: 0 0 4px rgba(250, 204, 21, 0.9);
+}
+.gauge-bezel {
+    border-radius: 50%;
+    padding: 3px;
+    background: linear-gradient(145deg, #475569, #0f172a);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.55), inset 0 1px 2px rgba(255,255,255,0.3);
+}
+
+/* Четкое непрозрачное главное меню без какого-либо размытия (100% solid background) */
+#mainNavHeader {
+    background-color: #090d16 !important;
+    border-bottom: 2px solid #1e293b !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+#mainMenuBackdrop {
+    background-color: rgba(2, 6, 23, 0.82) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+#mainDropdownMenu {
+    background-color: #0f172a !important;
+    border: 2px solid #f59e0b !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.96) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    filter: none !important;
+}
+.menu-nav-card {
+    background-color: #162033 !important;
+    border: 1.5px solid #334155 !important;
+    color: #f8fafc !important;
+    transition: all 0.15s ease !important;
+}
+.menu-nav-card:hover {
+    background-color: #1e293b !important;
+    border-color: #fbbf24 !important;
+    transform: translateY(-1px);
+}
+.menu-nav-card.tab-active {
+    background-color: #1e293b !important;
+    border: 2px solid #f59e0b !important;
+    box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35) !important;
+}
+
+/* =====================================================================
+   СВЕТЛЫЙ ИНЖЕНЕРНЫЙ ДИЗАЙН (DAYLIGHT CLEAN) — КОМФОРТНЫЙ ДЛЯ ЗРЕНИЯ
+   ===================================================================== */
+body.theme-daylight {
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Мягкие светлые скроллбары */
+body.theme-daylight ::-webkit-scrollbar-track { background: #e2e8f0; }
+body.theme-daylight ::-webkit-scrollbar-thumb { background: #94a3b8; }
+body.theme-daylight ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+/* Шапка сайта и выпадающее меню: чистый белый фон, 0% размытия */
+body.theme-daylight #mainNavHeader {
+    background-color: #ffffff !important;
+    border-bottom: 1.5px solid #cbd5e1 !important;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.07) !important;
+}
+body.theme-daylight #mainMenuBackdrop {
+    background-color: rgba(15, 23, 42, 0.45) !important;
+}
+body.theme-daylight #mainDropdownMenu {
+    background-color: #ffffff !important;
+    border: 2px solid #d97706 !important;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18) !important;
+    color: #0f172a !important;
+}
+body.theme-daylight .menu-nav-card {
+    background-color: #f8fafc !important;
+    border: 1.5px solid #cbd5e1 !important;
+    color: #0f172a !important;
+}
+body.theme-daylight .menu-nav-card:hover {
+    background-color: #fffbeb !important;
+    border-color: #d97706 !important;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.12) !important;
+}
+body.theme-daylight .menu-nav-card.tab-active {
+    background-color: #fef3c7 !important;
+    border: 2px solid #d97706 !important;
+    box-shadow: none !important;
+}
+
+/* Карточки, панели и подложки (белые и светло-серые с мягкой тенью) */
+body.theme-daylight .bg-slate-900,
+body.theme-daylight .bg-slate-900\/95,
+body.theme-daylight .bg-slate-900\/90,
+body.theme-daylight .bg-slate-900\/80,
+body.theme-daylight .bg-slate-900\/70 {
+    background-color: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+body.theme-daylight .bg-slate-950,
+body.theme-daylight .bg-slate-950\/95,
+body.theme-daylight .bg-slate-950\/90,
+body.theme-daylight .bg-slate-950\/85,
+body.theme-daylight .bg-slate-950\/80,
+body.theme-daylight .bg-slate-950\/70 {
+    background-color: #f8fafc !important;
+}
+body.theme-daylight .bg-slate-800,
+body.theme-daylight .bg-slate-800\/80,
+body.theme-daylight .bg-slate-800\/60 {
+    background-color: #e2e8f0 !important;
+    color: #0f172a !important;
+}
+body.theme-daylight .hover\:bg-slate-800:hover,
+body.theme-daylight .hover\:bg-slate-700:hover,
+body.theme-daylight .hover\:bg-slate-800\/60:hover {
+    background-color: #dbeafe !important;
+}
+body.theme-daylight .bg-gradient-to-br.from-slate-900,
+body.theme-daylight .bg-gradient-to-r.from-amber-500\/15,
+body.theme-daylight .bg-gradient-to-r.from-emerald-500\/15,
+body.theme-daylight .bg-gradient-to-r.from-cyan-500\/15 {
+    background-image: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%) !important;
+}
+
+/* Полупрозрачные цветные плашки в светлой теме */
+body.theme-daylight .bg-amber-950\/30,
+body.theme-daylight .bg-amber-500\/15,
+body.theme-daylight .bg-amber-500\/20,
+body.theme-daylight .bg-amber-500\/10 {
+    background-color: #fef3c7 !important;
+}
+body.theme-daylight .bg-emerald-950,
+body.theme-daylight .bg-emerald-950\/90,
+body.theme-daylight .bg-emerald-950\/80,
+body.theme-daylight .bg-emerald-950\/70,
+body.theme-daylight .bg-emerald-500\/15,
+body.theme-daylight .bg-emerald-500\/20 {
+    background-color: #d1fae5 !important;
+}
+body.theme-daylight .bg-rose-950\/30,
+body.theme-daylight .bg-rose-950\/50,
+body.theme-daylight .bg-rose-950\/70 {
+    background-color: #ffe4e6 !important;
+}
+body.theme-daylight .bg-cyan-950\/30,
+body.theme-daylight .bg-cyan-500\/20,
+body.theme-daylight .bg-cyan-500\/10 {
+    background-color: #e0f2fe !important;
+}
+
+/* Рамки и разделители */
+body.theme-daylight .border-slate-800,
+body.theme-daylight .border-slate-800\/90,
+body.theme-daylight .border-slate-700,
+body.theme-daylight .border-slate-600 {
+    border-color: #cbd5e1 !important;
+}
+body.theme-daylight .divide-slate-800 > * + *,
+body.theme-daylight .divide-slate-900 > * + * {
+    border-color: #e2e8f0 !important;
+}
+
+/* Четкая контрастная типографика (темно-синий текст на светлом фоне) */
+body.theme-daylight .text-white { color: #0f172a !important; }
+body.theme-daylight .text-slate-100,
+body.theme-daylight .text-slate-200 { color: #1e293b !important; }
+body.theme-daylight .text-slate-300 { color: #334155 !important; }
+body.theme-daylight .text-slate-400 { color: #475569 !important; }
+body.theme-daylight .text-amber-400,
+body.theme-daylight .text-amber-300,
+body.theme-daylight .text-amber-200,
+body.theme-daylight .text-amber-200\/90,
+body.theme-daylight .text-amber-200\/85 { color: #b45309 !important; }
+body.theme-daylight .text-emerald-400,
+body.theme-daylight .text-emerald-300,
+body.theme-daylight .text-emerald-200 { color: #047857 !important; }
+body.theme-daylight .text-cyan-400,
+body.theme-daylight .text-cyan-300,
+body.theme-daylight .text-cyan-200 { color: #0369a1 !important; }
+body.theme-daylight .text-rose-400,
+body.theme-daylight .text-rose-300,
+body.theme-daylight .text-rose-200 { color: #be123c !important; }
+body.theme-daylight .text-purple-400,
+body.theme-daylight .text-purple-300 { color: #6d28d9 !important; }
+
+/* Исключения: кнопки с насыщенным цветным фоном всегда держат контрастный белый/темный текст */
+body.theme-daylight .bg-emerald-600,
+body.theme-daylight .bg-emerald-700,
+body.theme-daylight .bg-red-600,
+body.theme-daylight .bg-rose-600,
+body.theme-daylight .bg-indigo-600,
+body.theme-daylight .bg-blue-600,
+body.theme-daylight .bg-emerald-600 *,
+body.theme-daylight .bg-emerald-700 *,
+body.theme-daylight .bg-red-600 *,
+body.theme-daylight .bg-rose-600 * {
+    color: #ffffff !important;
+}
+body.theme-daylight .bg-amber-500,
+body.theme-daylight .bg-amber-400,
+body.theme-daylight .bg-cyan-600,
+body.theme-daylight .bg-amber-500 *,
+body.theme-daylight .bg-amber-400 * {
+    color: #0f172a !important;
+}
+/* Бейдж DRILLSIM PRO внутри желтой кнопки меню */
+body.theme-daylight #btnToggleMainMenu .bg-slate-950 {
+    background-color: #0f172a !important;
+    color: #fbbf24 !important;
+}
+
+/* Поля ввода и выпадающие списки */
+body.theme-daylight input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+body.theme-daylight select,
+body.theme-daylight textarea {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    border: 1.5px solid #94a3b8 !important;
+}
+body.theme-daylight input:focus,
+body.theme-daylight select:focus,
+body.theme-daylight textarea:focus {
+    border-color: #d97706 !important;
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.15) !important;
+}
+
+/* Модальные окна (темная вуаль позади, чистое белое окно впереди) */
+body.theme-daylight #modalRegister,
+body.theme-daylight #modalFeedbackBug,
+body.theme-daylight #modalProPlus,
+body.theme-daylight #modalLegalDocs,
+body.theme-daylight #modalManual,
+body.theme-daylight #modalCorpAccessKey {
+    background-color: rgba(15, 23, 42, 0.65) !important;
+}
+
+/* Подвал сайта */
+body.theme-daylight footer {
+    background-color: #ffffff !important;
+    border-top: 1.5px solid #cbd5e1 !important;
+    color: #475569 !important;
+}
+
+/* Сертификат в светлой официальной палитре (белый с золотой рамкой) */
+body.theme-daylight #certificateCard {
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%) !important;
+    border-color: #d97706 !important;
+    color: #0f172a !important;
+}
+
+/* СОХРАНЯЕМ РЕАЛИСТИЧНЫЙ ВИД ПУЛЬТА СВП GEN-2 (.nov-panel) И ЭКРАНА ВЫШКИ (#rigCanvas) */
+body.theme-daylight .nov-panel .phenolic-tag {
+    background: linear-gradient(180deg, #1e293b 0%, #090d16 100%) !important;
+    color: #f8fafc !important;
+}
+body.theme-daylight .nov-panel .lamp-green-on,
+body.theme-daylight .nov-panel .lamp-red-on,
+body.theme-daylight .nov-panel .alarm-lamp.active-red {
+    color: #ffffff !important;
+}
+body.theme-daylight .nov-panel .lamp-yellow-on {
+    color: #111827 !important;
+}
+body.theme-daylight #rigCanvas {
+    background-color: #0b1120 !important;
+}
+/* Оверлейные карточки поверх темного канваса вышки */
+body.theme-daylight #rigCanvas ~ div.bg-slate-950\/85,
+body.theme-daylight #rigCanvas ~ div .bg-slate-900\/90 {
+    background-color: rgba(15, 23, 42, 0.88) !important;
+    color: #f8fafc !important;
+}
+body.theme-daylight #rigCanvas ~ div.bg-slate-950\/85 * {
+    color: #e2e8f0 !important;
+}
+body.theme-daylight #rigCanvas ~ div .bg-slate-900\/90 * {
+    color: #f8fafc !important;
+}
+
+/* Комфортный размер шрифта: убираем слишком мелкие 9-10px подписи в контенте */
+body.theme-daylight .text-\[10px\] { font-size: 11.5px !important; }
+body.theme-daylight .text-\[11px\] { font-size: 12.5px !important; }
+
+/* Жесткий запрет горизонтального переполнения на смартфонах (390px) */
+html, body {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+}
+/* Видимый фокус клавиатуры (Доступность A11y) */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2.5px solid #d97706 !important;
+    outline-offset: 2px !important;
+}
+/* Уважение системной настройки уменьшения анимаций */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+/* Поднимаем слишком мелкие 8-9px подписи на пульте до читаемых 11px */
+.nov-panel .text-\[8px\],
+.nov-panel .text-\[9px\] {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+}
+/* Нижняя мобильная навигация под большой палец */
+#mobileBottomNav {
+    background-color: #ffffff !important;
+    border-top: 1.5px solid #cbd5e1 !important;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08) !important;
+}
+@media (max-width: 767px) {
+    body { padding-bottom: 68px !important; }
+}
+
+/* =====================================================================
+   ПОЛНАЯ ИЗОЛЯЦИЯ СТАЛЬНОГО ПУЛЬТА (.nov-panel) В СВЕТЛОЙ ТЕМЕ (v35)
+   Гарантирует 100% читаемость всех кнопок, ламп и подписей на пульте!
+   ===================================================================== */
+body.theme-daylight .nov-panel .bg-emerald-950 {
+    background-color: #064e3b !important;
+    color: #ecfdf5 !important;
+}
+body.theme-daylight .nov-panel .bg-emerald-950 * {
+    color: #ecfdf5 !important;
+}
+body.theme-daylight .nov-panel .bg-amber-950 {
+    background-color: #451a03 !important;
+    color: #fef3c7 !important;
+}
+body.theme-daylight .nov-panel .bg-amber-950 * {
+    color: #fef3c7 !important;
+}
+body.theme-daylight .nov-panel .bg-red-950,
+body.theme-daylight .nov-panel .bg-red-900 {
+    background-color: #7f1d1d !important;
+    color: #ffffff !important;
+}
+body.theme-daylight .nov-panel .bg-red-700 {
+    background-color: #b91c1c !important;
+    color: #ffffff !important;
+}
+body.theme-daylight .nov-panel .bg-slate-900,
+body.theme-daylight .nov-panel .bg-slate-900\/85 {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+}
+body.theme-daylight .nov-panel .bg-slate-900 .text-amber-300,
+body.theme-daylight .nov-panel .bg-slate-900 .text-amber-400 {
+    color: #fbbf24 !important;
+}
+body.theme-daylight .nov-panel .bg-slate-900\/85.text-emerald-300,
+body.theme-daylight .nov-panel #lblTorqueSource {
+    background-color: #0f172a !important;
+    color: #34d399 !important;
+}
+body.theme-daylight .nov-panel .bg-slate-800 {
+    background-color: #1e293b !important;
+    color: #f8fafc !important;
+}
+body.theme-daylight .nov-panel .bg-slate-800.text-amber-300 {
+    color: #fcd34d !important;
+}
+body.theme-daylight .nov-panel .bg-slate-800.text-emerald-300 {
+    color: #6ee7b7 !important;
+}
+body.theme-daylight .nov-panel .bg-slate-800.text-slate-200,
+body.theme-daylight .nov-panel .bg-slate-800.text-white {
+    color: #f8fafc !important;
+}
+body.theme-daylight .nov-panel .bg-slate-700 {
+    background-color: #334155 !important;
+    color: #ffffff !important;
+}
+body.theme-daylight .nov-panel .estop-btn {
+    color: #ffffff !important;
+}
+body.theme-daylight .nov-panel .alarm-lamp {
+    background-color: #334155 !important;
+    color: #e2e8f0 !important;
+    border-color: #1e293b !important;
+}
+body.theme-daylight .nov-panel .alarm-lamp.active-red {
+    background-color: #ef4444 !important;
+    color: #ffffff !important;
+}
+body.theme-daylight .nov-panel .lamp-green-on,
+body.theme-daylight .nov-panel .lamp-green-on *,
+body.theme-daylight .nov-panel .lamp-red-on,
+body.theme-daylight .nov-panel .lamp-red-on * {
+    color: #ffffff !important;
+}
+body.theme-daylight .nov-panel .lamp-yellow-on,
+body.theme-daylight .nov-panel .lamp-yellow-on * {
+    color: #111827 !important;
+}
+body.theme-daylight .nov-panel .bg-amber-600 {
+    background-color: #d97706 !important;
+    color: #0f172a !important;
+}
+/* Аккуратный шрифт 10px внутри компактных кнопок пульта, чтобы слова не обрезались */
+.nov-panel .ind-btn .text-\[8px\],
+.nov-panel .ind-btn .text-\[9px\] {
+    font-size: 9.5px !important;
+}
+    
+@media (max-width: 767px) {
+    #btnTrialBadge { display: none !important; }
+    #mainNavHeader .lang-switch-btn { padding-left: 6px; padding-right: 6px; }
+}
