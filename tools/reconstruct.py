@@ -129,6 +129,68 @@ for name, a, b, desc in TAIL_MODULES:
     open(os.path.join(JS_DIR, name), "w", encoding="utf-8").write(header + code)
     print(f"js/{name}: {len(code.splitlines())} строк")
 
+# ---------------------------------------------------------------------------
+# 5. Хвостовые инлайн-скрипты (PWA / v42 / v43 / cookie / форма ключей)
+#    тоже выносим из каркаса в отдельные файлы.
+# ---------------------------------------------------------------------------
+def replace_inline_block(shell_text, marker_regex, filename):
+    """Находит <script>…</script>, чьё содержимое совпадает с marker_regex,
+    и заменяет блок на внешний тег js/<filename>."""
+    for m in re.finditer(r"[ \t]*<script>\n([\s\S]*?)\n[ \t]*</script>", shell_text):
+        if marker_regex.search(m.group(1)):
+            return shell_text.replace(
+                m.group(0), f'    <script src="js/{filename}"></script>'
+            ), m.group(1)
+    return shell_text, None
+
+
+STYLE_RE = re.compile(r"[ \t]*<style>\n[\s\S]*?\n[ \t]*</style>")
+MAIN_SCRIPT_OPEN = "<script>"          # строка 3996 монолита
+
+shell = html
+style_m = STYLE_RE.search(shell)
+assert style_m, "Блок <style> не найден"
+shell = shell.replace(style_m.group(0),
+                      '    <link rel="stylesheet" href="css/main.css">')
+
+# Заменяем главный инлайн-скрипт на цепочку внешних модулей
+slines = shell.split("\n")
+open_idx = next(i for i, l in enumerate(slines)
+                if l.strip() == MAIN_SCRIPT_OPEN and i > 3000)
+close_idx = next(i for i in range(open_idx, len(slines))
+                 if slines[i].strip() == "</script>")
+module_tags = "\n".join(
+    f'    <script src="js/{n}"></script>'
+    for n, *_ in MODULES
+)
+tail_tags = "\n".join(
+    f'    <script src="js/{n}"></script>'
+    for n, *_ in TAIL_MODULES
+)
+replacement = module_tags + "\n" + tail_tags
+slines[open_idx:close_idx + 1] = [replacement]
+shell = "\n".join(slines)
+
+# Оставшиеся инлайн-блоки выносим в файлы (сохраняем код как есть, без дедента —
+# они были записаны в js/ с dedent, поэтому для точности перечитываем из js/)
+for fname, marker in [
+    ("pwa-install.js", r"// v37: PWA"),
+    ("license-system.js", r"// v42: ОБЯЗАТЕЛЬНАЯ РЕГИСТРАЦИЯ"),
+    ("i18n-final-patch.js", r"// v43: Финальное пополнение словарей"),
+    ("cookie-consent.js", r"согласие.*cookie|cookie.*согласие|drillsim_cookie"),
+    ("key-order-form.js", r"formsubmit|order-key|orderKeyForm"),
+]:
+    path_js = os.path.join(JS_DIR, fname)
+    if not os.path.exists(path_js):
+        continue
+    shell, _ = replace_inline_block(
+        shell, re.compile(marker, re.I | re.S), fname
+    )
+
+open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf-8").write(shell)
+print("index.html (каркас):", len(shell.splitlines()), "строк,",
+      len(shell.encode()) // 1024, "КБ (без инлайн JS/CSS)")
+
 # Контрольная сборка: конкатенация всех модулей main-скрипта должна быть валидна
 concat = "\n".join(
     open(os.path.join(JS_DIR, n), encoding="utf-8").read()
