@@ -1,0 +1,9 @@
+.menu-nav-card { background-color: #f8fafc; border: 1.5px solid #cbd5e1; color: #0f172a; transition: all 0.15s ease; }
+.menu-nav-card:hover { background-color: #fffbeb; border-color: #d97706; transform: translateY(-1px); }
+.menu-nav-card.tab-active { background-color: #fef3c7; border: 2px solid #d97706; }
+html.dark .menu-nav-card { background-color: #1e293b; border-color: #334155; color: #f8fafc; }
+html.dark .menu-nav-card:hover { background-color: #334155; border-color: #fbbf24; }
+html.dark .menu-nav-card.tab-active { background-color: #334155; border: 2px solid #f59e0b; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2.5px solid #d97706; outline-offset: 2px; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }

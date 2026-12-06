@@ -3,50 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <link rel="manifest" href="./manifest.json">
     <meta name="theme-color" content="#0f172a">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="DrillSim PRO">
-    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-    <meta name="description" content="Интерактивный тренажер верхнего привода СВП NOV Varco TDS-11SA: пульт бурильщика Gen-2, курсы и тесты для бурильщика, механика СВП и электрика ЧРП ABB ACS880, карты ТО, запчасти, моменты затяжки болтов DS00008 и поиск отказов.">
-    <meta name="keywords" content="тренажер СВП TDS-11SA, верхний привод NOV Varco TDS-11SA, пульт бурильщика СВП, обучение механика СВП, ЧРП ABB ACS880 коды ошибок, гидроманифольд TDS-11SA, КШЦ IBOP, Stand Jump, запчасти TDS-11SA, калькулятор затяжки болтов DS00008, DrillSim PRO">
-    <meta name="robots" content="index, follow">
-    <meta property="og:title" content="DrillSim PRO — Тренажер верхнего привода СВП NOV TDS-11SA, курсы и справочник">
-    <meta property="og:description" content="Онлайн-тренажер СВП TDS-11SA: пульт бурильщика, гидравлический стенд, диагностика ЧРП ABB ACS880, каталог запчастей и аттестация бригад.">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="ru_RU">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 14h28v8H36v28h-8V22H18z' fill='%23f59e0b'/%3E%3C/svg%3E">
-    <link rel="canonical" href="https://drillsim.ru/">
-    <meta property="og:url" content="https://drillsim.ru/">
-    <title>Тренажер СВП NOV TDS-11SA — DrillSim PRO | Обучение бурильщика, механика и электрика ЧРП</title>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "DrillSim PRO — Тренажер СВП NOV Varco TDS-11SA",
-      "url": "https://drillsim.ru/",
-      "applicationCategory": "EducationalApplication",
-      "operatingSystem": "Web",
-      "inLanguage": ["ru", "en", "az"],
-      "description": "Интерактивный тренажер и инженерный справочник верхнего привода СВП NOV Varco TDS-11SA: пульт бурильщика Gen-2, обучение и тестирование бурильщиков, механиков СВП и электриков ЧРП ABB ACS880, карты ТО, запчасти и калькулятор моментов затяжки."
-    }
-    </script>
+    <meta name="description" content="Интерактивный тренажер верхнего привода СВП NOV Varco TDS-11SA">
+    <title>Тренажер СВП NOV TDS-11SA — DrillSim PRO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/main.css">
-    <!-- Yandex.Metrika counter -->
-    <script type="text/javascript">
-        (function(m,e,t,r,i,k,a){
-            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-            m[i].l=1*new Date();
-            for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-            k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-        })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114419214', 'ym');
-
-        ym(114419214, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true, trackHash:true});
+    <script>
+        tailwind.config = { darkMode: 'class' };
     </script>
-    <!-- /Yandex.Metrika counter -->
+    <!-- Синхронизация класса html.dark с текущей темой сайта (localStorage drillsim_theme) -->
+    <script>
+        (function () {
+            var apply = function () {
+                document.documentElement.classList.toggle('dark', !document.body.classList.contains('theme-daylight'));
+            };
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', apply);
+            } else { apply(); }
+            new MutationObserver(apply).observe(document.documentElement, { subtree: true });
+            new MutationObserver(apply).observe(document, { childList: true, subtree: true });
+        })();
+    </script>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/design-system.css">
 </head>
 <body class="theme-daylight min-h-screen flex flex-col overflow-x-hidden">
     <noscript><div><img src="https://mc.yandex.ru/watch/114419214" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -142,184 +123,61 @@
     <!-- ТЕМНАЯ ПОДЛОЖКА ПРИ ОТКРЫТОМ МЕНЮ (ЧТОБЫ НИЧЕГО НЕ СЛИВАЛОСЬ С ТЕКСТОМ СТРАНИЦЫ) -->
     <div id="mainMenuBackdrop" class="hidden fixed inset-0 z-30"></div>
 
-    <nav id="mainNavHeader" class="sticky top-0 z-40 shadow-2xl">
+    <nav id="mainNavHeader" class="sticky top-0 z-40 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 shadow-sm">
         <div class="max-w-[1650px] mx-auto px-3 sm:px-5 relative">
             <div class="flex items-center justify-between gap-2 py-2.5">
-                <!-- Кнопка DRILLSIM PRO с SVG-знаком (открывает четкое главное меню) -->
-                <div class="flex items-center gap-2 min-w-0 shrink-0">
-                    <button id="btnToggleMainMenu" type="button" aria-expanded="false" aria-label="Открыть главное меню" class="flex items-center gap-1.5 sm:gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl px-2.5 sm:px-3 py-2 transition shadow-sm shrink-0 whitespace-nowrap">
-                        <svg class="w-5 h-5 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                            <rect width="32" height="32" rx="7" fill="#0f172a"/>
-                            <path d="M8 7h16v4h-6v14h-4V11H8V7z" fill="#f59e0b"/>
-                            <circle cx="16" cy="24" r="2.2" fill="#38bdf8"/>
-                        </svg>
-                        <span class="hidden sm:inline font-black text-xs sm:text-sm tracking-tight text-slate-950">DRILLSIM</span>
-                        <span class="text-xs font-black text-slate-950 flex items-center gap-1 sm:border-l sm:border-slate-950/25 sm:pl-2">
-                            <span>☰ Меню</span>
-                            <span id="mainMenuChevron" class="text-[10px] transition-transform duration-200">▼</span>
-                        </span>
+                <div class="flex items-center gap-2">
+                    <button id="btnToggleMainMenu" type="button" aria-expanded="false" class="flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl px-3 py-2">
+                        <span class="text-xs sm:text-sm">DRILLSIM</span>
+                        <span class="text-xs flex items-center gap-1"><span>☰ Меню</span><span id="mainMenuChevron" class="text-[10px]">▼</span></span>
                     </button>
-                    <span id="lblCurrentSectionBreadcrumb" class="hidden lg:inline-flex items-center gap-1.5 text-xs font-extrabold text-white bg-slate-900 border border-slate-700 px-3 py-2 rounded-xl truncate">
-                        🏠 Главная страница
-                    </span>
+                    <span id="lblCurrentSectionBreadcrumb" class="hidden lg:inline-flex text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl">🏠 Главная</span>
                 </div>
-
-                <!-- Правая часть: Профиль (на мобильном только логотип + меню + профиль; Язык и Поделиться на ПК и внутри меню) -->
-                <div class="flex items-center gap-2 shrink-0">
-                    <button id="btnTrialBadge" type="button" onclick="if(typeof openLicenseGateModal==='function')openLicenseGateModal(false)" class="hidden md:inline-flex items-center bg-emerald-600/25 hover:bg-emerald-600/40 border border-emerald-400/60 text-emerald-200 font-black text-[11px] px-2.5 py-1.5 rounded-xl transition shrink-0 cursor-pointer whitespace-nowrap" title="Пробный период и активация ключа">⏳ Бесплатно: 7 дн.</button>
-                    <button id="btnThemeToggle" type="button" aria-label="Переключить светлую и тёмную тему" title="Переключить тему (День / Ночь)" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-extrabold px-2.5 py-2 rounded-xl transition flex items-center gap-1 shrink-0">
+                <div class="flex items-center gap-2">
+                    <button id="btnThemeToggle" type="button" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm px-2.5 py-2 rounded-xl">
                         <span id="lblThemeIcon">🌙</span>
                     </button>
-                    <button id="btnTopAuthStatus" type="button" class="bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/70 text-amber-300 text-xs font-extrabold px-2.5 sm:px-3 py-2 rounded-xl transition flex items-center gap-1.5 max-w-[150px] truncate">
-                        👤 <span id="lblTopAuthStatus" class="hidden sm:inline truncate">Профиль</span>
+                    <button id="btnTopAuthStatus" type="button" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black px-3 py-2 rounded-xl">
+                        👤 <span id="lblTopAuthStatus" class="hidden sm:inline">Профиль</span>
                     </button>
-                    <button type="button" data-route="#/home" class="hidden md:inline-flex bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-extrabold px-3 py-2 rounded-xl transition items-center gap-1.5">
-                        🏠 <span>На главную</span>
-                    </button>
-                    <button type="button" onclick="if(typeof shareSiteLink==='function')shareSiteLink()" class="hidden md:inline-flex bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold px-3 py-2 rounded-xl transition items-center gap-1.5 shadow" title="Скопировать ссылку https://drillsim.ru">
-                        🔗 <span>Поделиться</span>
-                    </button>
-                    <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl p-0.5 text-[11px] sm:text-xs font-extrabold shrink-0" role="group" aria-label="Language switcher">
-                        <button type="button" data-lang-switch="ru" class="lang-switch-btn px-1.5 sm:px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 transition">RU</button>
-                        <button type="button" data-lang-switch="en" class="lang-switch-btn px-1.5 sm:px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">EN</button>
-                        <button type="button" data-lang-switch="az" class="lang-switch-btn px-1.5 sm:px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">AZ</button>
-                    </div>
                 </div>
             </div>
-
-            <!-- ВЫПАДАЮЩЕЕ ГЛАВНОЕ МЕНЮ (100% НЕПРОЗРАЧНЫЙ ТЕМНО-СИНИЙ ФОН, КРУПНЫЕ КАРТОЧКИ) -->
-            <div id="mainDropdownMenu" class="hidden absolute left-3 right-3 sm:left-5 sm:right-auto sm:w-[740px] top-full mt-2 rounded-2xl p-5 sm:p-6 z-50 space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-700 pb-3">
-                    <div>
-                        <div class="text-xs font-extrabold text-amber-400 uppercase tracking-wider">Главное меню • СВП NOV Varco TDS-11SA</div>
-                        <div class="text-base sm:text-lg font-black text-white mt-0.5">Куда вы хотите перейти?</div>
-                    </div>
-                    <button id="btnCloseMainMenu" type="button" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl transition">
-                        ✕ Закрыть меню
-                    </button>
+            <div id="mainDropdownMenu" class="hidden absolute left-3 right-3 sm:left-5 sm:right-auto sm:w-[780px] top-full mt-2 rounded-2xl p-5 sm:p-6 z-50 bg-white dark:bg-slate-900 border-2 border-amber-500 shadow-2xl space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
+                    <div class="text-base font-black text-slate-900 dark:text-white">Куда вы хотите перейти?</div>
+                    <button id="btnCloseMainMenu" type="button" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-900 dark:text-white text-xs font-extrabold px-3.5 py-2 rounded-xl">✕ Закрыть</button>
                 </div>
-
-                <!-- Сетка разделов с понятным описанием -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <button data-switch-tab="home" class="site-tab-btn menu-nav-card tab-active w-full text-left p-3.5 rounded-xl flex items-start gap-3">
-                        <span class="text-2xl leading-none mt-0.5">🏠</span>
-                        <span class="flex-1">
-                            <span class="block text-sm font-black text-white">1. Главная страница</span>
-                            <span class="block text-xs text-slate-300 mt-0.5">Обзор платформы и быстрый выбор раздела</span>
-                        </span>
-                    </button>
-
-                    <button data-switch-tab="sim" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3">
-                        <span class="text-2xl leading-none mt-0.5">🎛</span>
-                        <span class="flex-1">
-                            <span class="flex items-center justify-between gap-1">
-                                <span class="text-sm font-black text-white">2. Пульт СВП (Тренажёр)</span>
-                                <span id="badgeSimTab" class="text-[10px] px-2 py-0.5 rounded bg-emerald-700 text-white font-bold mono">Gen-2</span>
-                            </span>
-                            <span class="block text-xs text-slate-300 mt-0.5">Практика бурения, КШЦ, тормозов и PH-75</span>
-                        </span>
-                    </button>
-
-                    <button data-switch-tab="courses" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3">
-                        <span class="text-2xl leading-none mt-0.5">🎓</span>
-                        <span class="flex-1">
-                            <span class="flex items-center justify-between gap-1">
-                                <span class="text-sm font-black text-amber-300">3. Обучение и Экзамены</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black">3 профессии</span>
-                            </span>
-                            <span class="block text-xs text-slate-300 mt-0.5">Теория (6 глав) → Стенд → Тест (20 вопросов)</span>
-                        </span>
-                    </button>
-
-                    <button data-switch-tab="tools" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3">
-                        <span class="text-2xl leading-none mt-0.5">🛠</span>
-                        <span class="flex-1">
-                            <span class="text-sm font-black text-white block">4. Справочник и Инструменты</span>
-                            <span class="block text-xs text-slate-300 mt-0.5">Карты ТО, Washpipe, Моменты, ГСМ и коды ЧРП</span>
-                        </span>
-                    </button>
-
-                    <button data-switch-tab="docs" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3">
-                        <span class="text-2xl leading-none mt-0.5">📚</span>
-                        <span class="flex-1">
-                            <span class="flex items-center justify-between gap-1">
-                                <span class="text-sm font-black text-cyan-300">5. Документация (7 томов)</span>
-                                <span id="badgeDocsTab" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-cyan-300 font-bold mono">Мануал</span>
-                            </span>
-                            <span class="block text-xs text-slate-300 mt-0.5">Паспорт СВП, уставки гидравлики, ЧРП и WAGO</span>
-                        </span>
-                    </button>
-
-                    <button data-switch-tab="profile" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3">
-                        <span class="text-2xl leading-none mt-0.5">👤</span>
-                        <span class="flex-1">
-                            <span class="flex items-center justify-between gap-1">
-                                <span class="text-sm font-black text-emerald-300">6. Личный кабинет и Сертификат</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-700 text-white font-bold">Профиль / А4</span>
-                            </span>
-                            <span class="block text-xs text-slate-300 mt-0.5">Ваше ФИО, специальность и скачивание сертификата</span>
-                        </span>
-                    </button>
-
-                    <button data-switch-tab="instructor" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3">
-                        <span class="text-2xl leading-none mt-0.5">👨‍🏫</span>
-                        <span class="flex-1">
-                            <span class="flex items-center justify-between gap-1">
-                                <span class="text-sm font-black text-rose-300">7. Кабинет инструктора (Ведомость и проверка тестов)</span>
-                                <span id="badgeInstructorTab" class="text-[10px] px-2 py-0.5 rounded bg-rose-900 text-rose-200 font-bold mono">УКК</span>
-                            </span>
-                            <span class="block text-xs text-slate-300 mt-0.5">Журнал сдачи экзаменов бригадой, разбор ошибок и загрузка кодов DS-RES-...</span>
-                        </span>
-                    </button>
-                                        <button data-switch-tab="s7studio" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3">
-                        <span class="text-2xl leading-none mt-0.5">💻</span>
-                        <span class="flex-1">
-                            <span class="flex items-center justify-between gap-1">
-                                <span class="text-sm font-black text-sky-300">8. S7 TD Studio (ПЛК S7-300/400)</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded bg-sky-700 text-white font-bold">Телефон / ПК</span>
-                            </span>
-                            <span class="block text-xs text-slate-300 mt-0.5">Анализ проектов .s7p/.zip без STEP 7, диагностика и бэкап ПЛК</span>
-                        </span>
-                    </button>
-                    <button data-switch-tab="hydraulic" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3">
-                        <span class="text-2xl leading-none mt-0.5">🔧</span>
-                        <span class="flex-1">
-                            <span class="flex items-center justify-between gap-1">
-                                <span class="text-sm font-black text-amber-300">9. Гидростенд TDS-11SA</span>
-                                <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500 text-slate-950 font-black">Телефон / ПК</span>
-                            </span>
-                            <span class="block text-xs text-slate-300 mt-0.5">ISO-схема 11415740-SCH, 6 разрезов цилиндров, настройка клапанов и 12 отказов</span>
-                        </span>
-                    </button>
-                    <button data-switch-tab="troubleshoot" class="site-tab-btn hidden"><span>Поиск отказов</span></button>
+                    <button data-switch-tab="home" class="site-tab-btn menu-nav-card tab-active w-full text-left p-3.5 rounded-xl flex items-start gap-3"><span class="text-2xl">🏠</span><span class="flex-1"><span class="block text-sm font-black">Главная</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Обзор платформы</span></span></button>
+                    <button data-switch-tab="sim" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3"><span class="text-2xl">🎛</span><span class="flex-1"><span class="flex items-center justify-between gap-1"><span class="text-sm font-black">Пульт СВП</span><span id="badgeSimTab" class="text-[10px] px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">Gen-2</span></span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Практика бурения</span></span></button>
+                    <button data-switch-tab="courses" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3"><span class="text-2xl">🎓</span><span class="flex-1"><span class="text-sm font-black block">Обучение и экзамены</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">3 профессии, 14 модулей</span></span></button>
+                    <button data-switch-tab="tools" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3"><span class="text-2xl">🛠</span><span class="flex-1"><span class="text-sm font-black block">Справочник</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Карты ТО, моменты, коды ЧРП</span></span></button>
+                    <button data-switch-tab="docs" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3"><span class="text-2xl">📚</span><span class="flex-1"><span class="text-sm font-black block">Документация</span><span id="badgeDocsTab" class="text-[10px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-300 font-bold hidden">Мануал</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">7 томов мануала</span></span></button>
+                    <button data-switch-tab="profile" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3"><span class="text-2xl">👤</span><span class="flex-1"><span class="text-sm font-black block">Личный кабинет</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Сертификат А4</span></span></button>
+                    <button data-switch-tab="instructor" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3"><span class="text-2xl">👨‍🏫</span><span class="flex-1"><span class="text-sm font-black block">Инструктор</span><span id="badgeInstructorTab" class="text-[10px] px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-300 font-bold hidden">УКК</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ведомость УКК</span></span></button>
+                    <button data-switch-tab="s7studio" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3"><span class="text-2xl">💻</span><span class="flex-1"><span class="text-sm font-black block">S7 TD Studio</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">ПЛК Siemens</span></span></button>
+                    <button data-switch-tab="hydraulic" class="site-tab-btn menu-nav-card w-full text-left p-3.5 rounded-xl flex items-start gap-3"><span class="text-2xl">🔧</span><span class="flex-1"><span class="text-sm font-black block">Гидростенд</span><span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">ISO-схема, 12 отказов</span></span></button>
                 </div>
-
-                <!-- Нижняя панель быстрых действий в меню -->
-                <div class="pt-3 border-t border-slate-700 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button id="btnOpenProPlusModal" type="button" class="hidden bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs px-3.5 py-2.5 rounded-xl transition items-center gap-1.5 shadow">
-                            ⭐ <span id="lblTopProPlusBtn">Подписка + (PRO+)</span>
-                        </button>
-                        <button id="btnShareSiteTop" type="button" onclick="if(typeof shareSiteLink==='function')shareSiteLink()" class="bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-extrabold px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5">
-                            🔗 <span id="lblTopShareBtn">Скопировать ссылку на сайт</span>
-                        </button>
-                        <button id="btnInstallPwaMenu" type="button" onclick="if(typeof triggerPwaInstall==='function')triggerPwaInstall()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-3 py-2 rounded-xl flex items-center gap-1.5 transition cursor-pointer">
-                            📲 <span id="lblInstallPwaBtn">Установить приложение</span>
-                        </button>
-                        <button id="btnOpenSupportTop" type="button" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/60 text-xs font-bold px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5">
-                            🎧 <span id="lblTopSupportBtn">Техподдержка</span>
-                        </button>
+                <div class="pt-3 border-t border-slate-200 dark:border-slate-700 flex flex-wrap justify-between gap-2">
+                    <div class="flex flex-wrap gap-2">
+                        <button id="btnShareSiteTop" type="button" onclick="if(typeof shareSiteLink==='function')shareSiteLink()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl">🔗 Поделиться</button>
+                        <button id="btnInstallPwaMenu" type="button" onclick="if(typeof triggerPwaInstall==='function')triggerPwaInstall()" class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-2 rounded-xl">📲 Установить</button>
+                        <button id="btnOpenSupportTop" type="button" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-amber-600 dark:text-amber-300 border border-amber-500/40 text-xs font-bold px-3.5 py-2 rounded-xl">🎧 Поддержка</button>
                     </div>
-                    <div class="flex md:hidden items-center bg-slate-900 border border-slate-700 rounded-xl p-0.5 text-xs font-extrabold" role="group" aria-label="Mobile language switcher">
-                        <button type="button" data-lang-switch="ru" class="lang-switch-btn px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 transition">RU</button>
-                        <button type="button" data-lang-switch="en" class="lang-switch-btn px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">EN</button>
-                        <button type="button" data-lang-switch="az" class="lang-switch-btn px-2.5 py-1 rounded-lg text-slate-300 hover:text-white transition">AZ</button>
+                    <div class="flex items-center bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-0.5 text-xs font-extrabold">
+                        <button type="button" data-lang-switch="ru" class="lang-switch-btn px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950">RU</button>
+                        <button type="button" data-lang-switch="en" class="lang-switch-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-300">EN</button>
+                        <button type="button" data-lang-switch="az" class="lang-switch-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-300">AZ</button>
                     </div>
-                    <!-- Скрытые служебные элементы для совместимости -->
-                    <div id="freeTimerBox" class="hidden"><span id="timerDot"></span><span id="lblFreeTimer">60:00</span></div>
-                    <div id="planStatusBadge" class="hidden">Триал: 7 дней бесплатно</div>
-                    <button id="btnOpenProModalTop" class="hidden"><span>7 дней бесплатно</span></button>
-                    <button id="btnOpenCorpKeyModal" type="button" class="hidden"><span id="lblTopKeyBtn">Ключ компании</span></button>
+                </div>
+                <div class="hidden" aria-hidden="true">
+                    <button id="btnTrialBadge" type="button" onclick="if(typeof openLicenseGateModal==='function')openLicenseGateModal(false)"></button>
+                    <button id="btnOpenProPlusModal"></button>
+                    <button id="btnOpenProModalTop"><span id="lblTopProPlusBtn">7 дней бесплатно</span></button>
+                    <button id="btnOpenCorpKeyModal"><span id="lblTopKeyBtn">Ключ компании</span></button>
+                    <div id="freeTimerBox"><span id="timerDot"></span><span id="lblFreeTimer">60:00</span></div>
+                    <div id="planStatusBadge"></div>
+                    <button data-switch-tab="troubleshoot"></button>
                 </div>
             </div>
         </div>
