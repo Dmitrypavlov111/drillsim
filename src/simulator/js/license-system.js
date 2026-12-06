@@ -336,7 +336,10 @@
 
     window.addEventListener('load', () => {
         updateLicenseUI();
-        enforceMandatoryRegistration();
+        // TASK-2: автопоказ модалки регистрации при загрузке отключён.
+        // Модалка #modalRegister открывается только по явному действию пользователя
+        // (клик на #btnTopAuthStatus / #btnOpenRegisterFromProfile и т.п.).
+        // Вызов enforceMandatoryRegistration() сохранена как функция и не удаляется.
     });
     updateLicenseUI();
 })();
