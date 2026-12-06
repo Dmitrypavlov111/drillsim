@@ -182,7 +182,6 @@
                     #certExamScoreLine { font-size: 16px; font-weight: bold; color: #34d399; margin: 14px 0; }
                     .pt-4 { border-top: 1px solid #334155; padding-top: 16px; margin-top: 20px; display: flex; justify-content: space-between; font-size: 13px; color: #cbd5e1; }
                 </style></head><body>${certHtml}
-                <script>setTimeout(() => { window.focus(); window.print(); }, 250);<\/script>
 </body></html>`);
                 printWin.document.close();
             } else {
