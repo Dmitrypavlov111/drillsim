@@ -311,43 +311,20 @@
         }, 1200);
     };
 
-    // v43: РЕГИСТРАЦИЯ НЕ ОБЯЗАТЕЛЬНА ПРИ ПЕРВОМ ЗАПУСКЕ.
-    // Гость свободно знакомится с сайтом и демо-режимом тренажёра; модалка
-    // регистрации открывается только по явному действию пользователя или при
-    // попытке использовать функции, требующие профиля (сертификат, экзамен, покупка).
-    // Прогресс гостя ведётся в localStorage и переносится в аккаунт после регистрации.
+    // Обязательная регистрация при первом запуске (убираем пропуск, пока профиль не создан)
     function enforceMandatoryRegistration() {
-        // no-op: автопоказ модалки регистрации отключён (конверсионная политика «сначала посмотреть»)
-    }
-
-    // Программный вызов модалки регистрации из других модулей (progressive profiling)
-    window.drillSimRequireRegistration = function (reasonKey) {
         const registered = safeStorageGet('drillsim_registered_v1') === '1';
-        if (registered) return false; // уже зарегистрирован — блокировка не нужна
+        const skip1 = document.getElementById('btnSkipRegister');
+        const skip2 = document.getElementById('btnSkipLogin');
+        if (skip1) skip1.classList.toggle('hidden', !registered);
+        if (skip2) skip2.classList.toggle('hidden', !registered);
+
         const modal = document.getElementById('modalRegister');
-        if (modal) {
+        if (!registered && modal) {
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            // Неброская подсказка о причине (если в модалке есть пояснительный блок)
-            const hint = document.getElementById('regGateReason');
-            const REASONS = {
-                ru: { cert: '📜 Для получения сертификата создайте профиль — это займёт минуту.', exam: '🎓 Для сдачи экзамена и фиксации результата нужен профиль.', pay: '💳 Для оформления оплаты укажите профиль (ФИО и контакт).', save: '💾 Чтобы сохранить прогресс между устройствами, создайте профиль.' },
-                en: { cert: '📜 Create a profile to receive your certificate.', exam: '🎓 A profile is required to take the exam.', pay: '💳 Please create a profile to complete the purchase.', save: '💾 Create a profile to sync your progress.' },
-                az: { cert: '📜 Sertifikat almak üçün profil yaradın.', exam: '🎓 İmtahan üçün profil tələb olunur.', pay: '💳 Ödəniş üçün profil yaradın.', save: '💾 Proqresi saxlamaq üçün profil yaradın.' }
-            };
-            const lang = (typeof siteState !== 'undefined' && siteState.lang) ? siteState.lang : 'ru';
-            if (hint && reasonKey && REASONS[lang] && REASONS[lang][reasonKey]) {
-                hint.textContent = REASONS[lang][reasonKey];
-                hint.classList.remove('hidden');
-            }
-            try {
-                if (typeof YMCounter !== 'undefined' || typeof ym === 'function') {
-                    ym(YM_ID || 0, 'reachGoal', 'reg_prompt_' + (reasonKey || 'manual'));
-                }
-            } catch (e) {}
         }
-        return true; // вернули true = показан гейт (вызывающий код может прервать действие)
-    };
+    }
 
     // Обработка формы #regForm выполняется в основном модуле регистрации (с подтверждением email)
 

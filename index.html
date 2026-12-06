@@ -746,13 +746,13 @@
         <div class="bg-slate-900 border-2 border-amber-500 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl space-y-4 my-auto">
             <div class="flex items-start justify-between gap-2">
                 <div>
-                    <div class="text-[10px] font-extrabold text-amber-400 uppercase tracking-wider">По желанию • 7 дней бесплатно, далее по подписке</div>
+                    <div class="text-[10px] font-extrabold text-amber-400 uppercase tracking-wider">Регистрация • 7 дней бесплатно, далее по подписке</div>
                     <h3 class="text-xl font-black text-white mt-0.5">Профиль специалиста</h3>
                 </div>
                 <button id="btnSkipRegister" type="button" class="bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold px-2.5 py-1.5 rounded-lg" aria-label="Закрыть окно профиля">✕</button>
             </div>
-            <p class="text-[13px] text-slate-300 leading-relaxed">
-                Регистрация не обязательна — сначала свободно осмотрите тренажёр и разделы. Профиль нужен только для сертификата и покупки: зарегистрируйтесь один раз — откроется бесплатный пробный доступ на 7 дней ко всем разделам (пульт, курсы, 526 запчастей и калькуляторы).
+            <p class="text-xs text-slate-300 leading-relaxed">
+                Зарегистрируйтесь один раз — сразу откроется бесплатный пробный доступ на 7 дней ко всем разделам (пульт, курсы, 526 запчастей и калькуляторы). После 7 дней потребуется активация подписки по ключу устройства.
             </p>
 
             <!-- Быстрый выбор сохранённых локальных профилей на этом устройстве -->
@@ -786,7 +786,6 @@
                     <input id="regPrivacyConsent" type="checkbox" required checked class="mt-0.5 accent-amber-500 rounded">
                     <span>Я принимаю <a href="https://drillsim.ru/privacy.html" target="_blank" rel="noopener" class="text-amber-400 underline font-bold">Политику конфиденциальности</a> и согласен на локальное хранение профиля.</span>
                 </label>
-                <div id="regGateReason" class="hidden text-[13px] font-bold rounded-xl px-3 py-2 bg-slate-900/70 border border-amber-500/40 text-amber-200"></div>
                 <div id="regApiStatus" class="hidden text-xs font-bold rounded-xl px-3 py-2 border"></div>
                 <div id="regEmailVerifyBox" class="hidden bg-slate-950 border border-amber-500/60 rounded-2xl p-3.5 space-y-2.5">
                     <div id="regVerifyHint" class="text-xs text-amber-200 leading-snug">
@@ -8822,13 +8821,11 @@
         }
 
         document.getElementById('btnDownloadCertPng')?.addEventListener('click', () => {
-            if (typeof window.drillSimRequireRegistration === 'function' && window.drillSimRequireRegistration('cert')) return;
             downloadCertificateAsPng();
             if (typeof audio !== 'undefined' && audio.playClick) audio.playClick(840, 0.08);
         });
 
         document.getElementById('btnPrintCert')?.addEventListener('click', () => {
-            if (typeof window.drillSimRequireRegistration === 'function' && window.drillSimRequireRegistration('cert')) return;
             if (typeof audio !== 'undefined' && audio.playClick) audio.playClick(800, 0.08);
             const certHtml = document.getElementById('certificateCard')?.outerHTML || '';
             const printWin = window.open('', '_blank', 'width=1050,height=780');
@@ -11821,8 +11818,6 @@
 
         document.querySelectorAll('[data-launch-role-exam]').forEach(btn => {
             btn.addEventListener('click', () => {
-                // v43: экзамен доступен гостю в демо-режиме; регистрация требуется
-                // только при сохранении результата / скачивании сертификата.
                 const examId = btn.dataset.launchRoleExam;
                 const startStep = btn.dataset.startStep || 'theory';
                 launchRoleSpecificExam(examId, startStep);
@@ -15714,34 +15709,20 @@
                 }, 1200);
             };
 
-            // v43: Регистрация НЕ обязательна при первом запуске — гость сначала
-            // знакомится с сайтом. Модалка открывается по явному действию или через
-            // window.drillSimRequireRegistration(reason) (сертификат, покупка).
+            // Обязательная регистрация при первом запуске (убираем пропуск, пока профиль не создан)
             function enforceMandatoryRegistration() {
-                // no-op: автопоказ модалки регистрации отключён
-            }
-
-            window.drillSimRequireRegistration = function (reasonKey) {
                 const registered = safeStorageGet('drillsim_registered_v1') === '1';
-                if (registered) return false;
+                const skip1 = document.getElementById('btnSkipRegister');
+                const skip2 = document.getElementById('btnSkipLogin');
+                if (skip1) skip1.classList.toggle('hidden', !registered);
+                if (skip2) skip2.classList.toggle('hidden', !registered);
+
                 const modal = document.getElementById('modalRegister');
-                if (!modal) return false;
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-                const hint = document.getElementById('regGateReason');
-                const REASONS = {
-                    ru: { cert: '📜 Для получения сертификата создайте профиль — это займёт минуту.', exam: '🎓 Для фиксации результата экзамена нужен профиль.', pay: '💳 Для оформления оплаты укажите профиль (ФИО и контакт).', save: '💾 Чтобы сохранить прогресс между устройствами, создайте профиль.' },
-                    en: { cert: '📜 Create a profile to receive your certificate.', exam: '🎓 A profile is required to record the exam result.', pay: '💳 Please create a profile to complete the purchase.', save: '💾 Create a profile to sync your progress.' },
-                    az: { cert: '📜 Sertifikat almak üçün profil yaradın.', exam: '🎓 Nəticəni qeyd etmək üçün profil lazımdır.', pay: '💳 Ödəniş üçün profil yaradın.', save: '💾 Proqresi saxlamaq üçün profil yaradın.' }
-                };
-                const lang = (typeof siteState !== 'undefined' && siteState.lang) ? siteState.lang : 'ru';
-                if (hint && reasonKey && REASONS[lang] && REASONS[lang][reasonKey]) {
-                    hint.textContent = REASONS[lang][reasonKey];
-                    hint.classList.remove('hidden');
+                if (!registered && modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
                 }
-                try { if (typeof ym === 'function') ym(window.YM_ID || 0, 'reachGoal', 'reg_prompt_' + (reasonKey || 'manual')); } catch (e) {}
-                return true;
-            };
+            }
 
             // Обработка формы #regForm выполняется в основном модуле регистрации (с подтверждением email)
 
@@ -15811,11 +15792,6 @@
                 e.preventDefault();
                 const resBox = document.getElementById('ordApiResult');
                 const btn = document.getElementById('btnSubmitAutoOrder');
-                // v43: Progressive profiling — перед созданием платёжной заявки предлагаем профиль
-                if (typeof window.drillSimRequireRegistration === 'function' && window.drillSimRequireRegistration('pay')) {
-                    if (resBox) { resBox.className = 'md:col-span-2 lg:col-span-5 text-xs font-bold rounded-xl px-3.5 py-2.5 border bg-slate-900/70 border-slate-600 text-slate-200'; resBox.textContent = 'Создайте профиль (1 минута) — лицензионный ключ и счёт придут на вашу почту.'; }
-                    return;
-                }
                 const payload = {
                     product: document.getElementById('ordProduct')?.value || 'hydraulic',
                     plan: document.getElementById('ordPlan')?.value || '1y',
