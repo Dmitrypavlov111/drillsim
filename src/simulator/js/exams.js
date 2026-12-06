@@ -207,9 +207,10 @@ document.querySelectorAll('[data-quick-role]').forEach(btn => {
 
 document.querySelectorAll('[data-launch-role-exam]').forEach(btn => {
     btn.addEventListener('click', () => {
+        // Progressive profiling: экзамен доступен гостю в демо-режиме; модалка
+        // регистрации предлагается только при попытке СОХРАНИТЬ результат/сертификат.
         const examId = btn.dataset.launchRoleExam;
-        const startStep = btn.dataset.startStep || 'theory';
-        launchRoleSpecificExam(examId, startStep);
+        launchRoleSpecificExam(examId, btn.dataset.startStep || 'theory');
     });
 });
 
