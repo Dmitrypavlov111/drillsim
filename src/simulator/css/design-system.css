@@ -133,3 +133,21 @@ body.no-aos [data-aos] {
     #homeQuizModal > div,
     #audienceModal > div { max-width: 100%; }
 }
+/* TASK-13: Аккордеоны для документации */
+.doc-accordion .accordion-content {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+.doc-accordion.active .accordion-content {
+    display: block;
+}
+.doc-accordion .chevron {
+    transition: transform 0.3s ease;
+}
+.doc-accordion.active .chevron {
+    transform: rotate(180deg);
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
