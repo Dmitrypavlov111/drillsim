@@ -15,6 +15,7 @@
     </script>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/design-system.css">
+    <script src="js/api.js"></script>
 </head>
 <body class="theme-daylight min-h-screen flex flex-col overflow-x-hidden">
     <noscript><div><img src="https://mc.yandex.ru/watch/114419214" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -227,6 +228,17 @@
                     <p class="text-slate-500 dark:text-slate-400 mt-2">Выберите свою специальность, чтобы узнать подробности</p>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- TASK-9: квиз подбора траектории (2 шага) -->
+                    <div class="premium-card rounded-2xl p-5 flex flex-col justify-between border-2 border-dashed border-amber-400/60 bg-gradient-to-br from-amber-50 to-orange-50 dark:from-amber-500/10 dark:to-orange-500/10 sm:col-span-2 lg:col-span-4">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="text-2xl">🧭</span>
+                                <h3 class="text-lg font-black text-slate-900 dark:text-white">Подберём ваш маршрут за 30 секунд</h3>
+                            </div>
+                            <p class="text-sm text-slate-600 dark:text-slate-300">Ответьте на 2 вопроса — покажем персональную рекомендацию по обучению.</p>
+                        </div>
+                        <button type="button" id="btnHomeQuizStart" class="btn-premium mt-4 self-start font-black text-sm px-6 py-3 rounded-xl transition hover:-translate-y-0.5">🚀 Пройти квиз</button>
+                    </div>
                     <div class="audience-card premium-card rounded-2xl h-64" onclick="openAudienceModal('driller')">
                         <img src="./driller.jpg" alt="Бурильщик" class="w-full h-full object-cover">
                         <div class="absolute bottom-0 left-0 p-4 z-10 w-full"><div class="text-2xl mb-1">🛢</div><h3 class="text-white font-black text-lg">Бурильщик</h3></div>
@@ -3269,6 +3281,225 @@
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
+    </script>
+
+    <!-- TASK-9: модалка «Триал истёк» (проверка через api/trial.php) -->
+    <div id="trialExpiredModal" class="hidden fixed inset-0 z-[135] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-slate-900 border-2 border-rose-500/70 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-4 text-center my-auto">
+            <div class="w-16 h-16 rounded-2xl bg-rose-500/20 border border-rose-400/40 text-3xl flex items-center justify-center mx-auto">⏳</div>
+            <h3 id="trialExpiredTitle" class="text-xl sm:text-2xl font-black text-white">Пробный период завершён</h3>
+            <p id="trialExpiredText" class="text-xs sm:text-sm text-slate-300 leading-relaxed">Бесплатный 7-дневный триал DrillSim PRO истёк на этом устройстве. Приобретите ключ, чтобы продолжить работу с тренажёром.</p>
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                <button type="button" id="btnBuyLicenseKey" class="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black py-3 px-4 rounded-xl text-sm shadow-lg transition">🛒 Купить ключ</button>
+                <button type="button" onclick="closeTrialExpiredModal()" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold py-3 px-4 rounded-xl text-xs transition">У меня есть ключ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TASK-9: квиз на главной (2 шага) + результат -->
+    <div id="homeQuizModal" class="hidden fixed inset-0 z-[120] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full shadow-2xl relative border border-slate-200 dark:border-slate-700 my-auto">
+            <button type="button" onclick="closeHomeQuizModal()" class="absolute top-4 right-4 z-20 bg-slate-900/10 hover:bg-slate-900/20 dark:bg-white/10 dark:hover:bg-white/20 text-slate-700 dark:text-slate-200 w-9 h-9 rounded-full font-black transition" aria-label="Закрыть">✕</button>
+            <div class="p-6 sm:p-8 space-y-5">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🧭</span>
+                    <div>
+                        <h3 class="text-lg font-black text-slate-900 dark:text-white">Подбор маршрута обучения</h3>
+                        <div id="quizStepIndicator" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">Шаг 1 из 2</div>
+                    </div>
+                </div>
+                <div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden"><div id="quizProgressBar" class="h-full bg-gradient-to-r from-amber-500 to-orange-500 transition-all duration-300" style="width:50%"></div></div>
+                <div id="quizQuestion" class="text-base sm:text-lg font-black text-slate-900 dark:text-white"></div>
+                <div id="quizOptions" class="grid grid-cols-1 gap-2.5"></div>
+                <div id="quizResultPane" class="hidden space-y-4 text-center">
+                    <div class="text-4xl">🎯</div>
+                    <div id="quizResultTitle" class="text-xl font-black text-slate-900 dark:text-white"></div>
+                    <p id="quizResultText" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                    <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                        <button type="button" id="btnQuizGoRoute" class="btn-premium flex-1 font-black py-3 px-4 rounded-xl text-sm">Перейти к обучению →</button>
+                        <button type="button" onclick="startHomeQuiz()" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-bold py-3 px-4 rounded-xl text-xs transition">Пройти заново</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // TASK-9: интеграция с API лицензирования + квиз на главной
+        // =====================================================================
+        (function initTask9Integration() {
+            'use strict';
+
+            /* ---------- 1. Проверка триала при входе во вкладку sim ---------- */
+            let trialCheckInFlight = null;
+
+            function showTrialExpiredModal(reasonText) {
+                const m = document.getElementById('trialExpiredModal');
+                if (!m) return;
+                if (reasonText) {
+                    const t = document.getElementById('trialExpiredText');
+                    if (t) t.textContent = reasonText;
+                }
+                m.classList.remove('hidden');
+            }
+            window.closeTrialExpiredModal = function () {
+                const m = document.getElementById('trialExpiredModal');
+                if (m) m.classList.add('hidden');
+                // если у пользователя есть окно активации — открываем его
+                if (typeof window.openLicenseGateModal === 'function') window.openLicenseGateModal();
+            };
+            const btnBuy = document.getElementById('btnBuyLicenseKey');
+            if (btnBuy) {
+                btnBuy.addEventListener('click', () => {
+                    const m = document.getElementById('trialExpiredModal');
+                    if (m) m.classList.add('hidden');
+                    if (typeof switchSiteTab === 'function') switchSiteTab('profile');
+                    if (typeof openProPlusModal === 'function') openProPlusModal();
+                });
+            }
+
+            async function checkTrialOnSimEnter() {
+                try {
+                    // локальный статус лицензии (license-system.js) имеет приоритет:
+                    // если ключ активен — серверная проверка не нужна
+                    const badge = document.getElementById('btnTrialBadge');
+                    const licensedLocal = badge && /✅/.test(badge.textContent || '');
+                    if (licensedLocal) return;
+
+                    const hwid = (window.DrillSimApi && window.DrillSimApi.getDeviceHwid()) || '';
+                    if (!hwid) return;
+
+                    const res = await window.DrillSimApi.apiPost('trial.php', { action: 'check', hwid: hwid });
+                    if (res && res.offline) {
+                        showTrialExpiredModal(window.DrillSimApi.OFFLINE_ERROR);
+                        return;
+                    }
+                    if (res && res.ok && res.valid === false) {
+                        showTrialExpiredModal('Сервер подтвердил: бесплатный 7-дневный пробный период для устройства ' + hwid + ' завершён. Приобретите ключ, чтобы продолжить работу с тренажёром.');
+                    }
+                } catch (e) { /* тихая деградация: UI-гейт license-system.js работает и без API */ }
+            }
+
+            // хук переключения вкладок (tabs.js -> switchSiteTab)
+            const origSwitchSiteTab = window.switchSiteTab;
+            if (typeof origSwitchSiteTab === 'function') {
+                window.switchSiteTab = function (tabName, updateHash) {
+                    const r = origSwitchSiteTab.apply(this, arguments);
+                    if (tabName === 'sim' && siteState.activeTab === 'sim') {
+                        if (!trialCheckInFlight) {
+                            trialCheckInFlight = checkTrialOnSimEnter().finally(() => { trialCheckInFlight = null; });
+                        }
+                    }
+                    return r;
+                };
+            }
+            // навигация по hash (#/sim) идёт через navigateToRoute -> switchSiteTab(..., false),
+            // поэтому перехватываем и эту функцию тоже
+            const origNavigateToRoute = window.navigateToRoute;
+            if (typeof origNavigateToRoute === 'function') {
+                window.navigateToRoute = function (hashRoute, pushHash) {
+                    const r = origNavigateToRoute.apply(this, arguments);
+                    if (siteState.activeTab === 'sim' && !trialCheckInFlight) {
+                        trialCheckInFlight = checkTrialOnSimEnter().finally(() => { trialCheckInFlight = null; });
+                    }
+                    return r;
+                };
+            }
+
+            /* ---------- 2. Квиз на главной (2 шага) ---------- */
+            const QUIZ_STEPS = [
+                {
+                    q: 'Кто вы?',
+                    options: [
+                        { label: '🛢 Бурильщик', value: 'driller' },
+                        { label: '🔧 Механик', value: 'mechanic' },
+                        { label: '⚡ Электрик', value: 'electrician' }
+                    ]
+                },
+                {
+                    q: 'Какой у вас опыт?',
+                    options: [
+                        { label: '🌱 Новичок — только начинаю', value: 'novice' },
+                        { label: '🛠 Опытный — работаю на оборудовании', value: 'experienced' }
+                    ]
+                }
+            ];
+
+            const QUIZ_RESULTS = {
+                'driller|novice':      { title: 'Старт: тренажёр СВП TDS-11SA', text: 'Рекомендуем практические занятия Д-1…Д-3 (бесплатно): предпусковая проверка, запуск бурения и КШЦ. Начните с живого пульта на 7 дней бесплатно.', route: '#/sim' },
+                'driller|experienced': { title: 'Продвинутый уровень: ликвидация отказов', text: 'Вам подойдут PRO-практики Д-4…Д-6: ГНВП на СПО,Stand Jump и аварии давления. После них — экзамен бурильщика из 20 вопросов.', route: '#/sim' },
+                'mechanic|novice':     { title: 'Старт: гидросхема ТДС-11СА', text: 'Изучите гидростенд и справочник на 526 запчастей: назначение клапанов RV1, UV1, PCC и базовые контуры.', route: '#/hydraulic' },
+                'mechanic|experienced':{ title: 'Углублённо: карты ТО и поиск отказов', text: 'Опрессовка SA, моментные таблицы, ГСМ и разбор 12 видов отказов гидросистемы — раздел «Карты ТО» и «Поиск отказов».', route: '#/tools' },
+                'electrician|novice':  { title: 'Старт: основы ЧРП и ПЛК', text: 'Начните с курса электрика ЧРП и раздела S7 TD Studio: структура привода ABB ACS880 и логика ПЛК WAGO.', route: '#/s7studio' },
+                'electrician|experienced': { title: 'Диагностика приводов ABB ACS880', text: 'Раздел «Поиск отказов и ЧРП ABB»: коды ошибок, кабельные трассы и конфигурация S7-300/400 в S7 TD Studio.', route: '#/tools' }
+            };
+
+            let quizStep = 0;
+            let quizAnswers = {};
+
+            function renderQuizStep() {
+                const step = QUIZ_STEPS[quizStep];
+                document.getElementById('quizStepIndicator').textContent = `Шаг ${quizStep + 1} из ${QUIZ_STEPS.length}`;
+                document.getElementById('quizProgressBar').style.width = Math.round(((quizStep + 1) / QUIZ_STEPS.length) * 100) + '%';
+                document.getElementById('quizQuestion').textContent = step.q;
+                document.getElementById('quizQuestion').classList.remove('hidden');
+                document.getElementById('quizOptions').classList.remove('hidden');
+                document.getElementById('quizResultPane').classList.add('hidden');
+                const box = document.getElementById('quizOptions');
+                box.innerHTML = '';
+                step.options.forEach(opt => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'text-left bg-slate-50 hover:bg-amber-50 dark:bg-slate-800 dark:hover:bg-slate-700 border-2 border-slate-200 hover:border-amber-400 dark:border-slate-700 rounded-xl px-4 py-3 font-bold text-sm text-slate-800 dark:text-slate-100 transition';
+                    b.textContent = opt.label;
+                    b.addEventListener('click', () => answerQuiz(opt.value));
+                    box.appendChild(b);
+                });
+            }
+
+            function answerQuiz(value) {
+                quizAnswers[QUIZ_STEPS[quizStep].q] = value;
+                quizStep++;
+                if (quizStep < QUIZ_STEPS.length) {
+                    renderQuizStep();
+                } else {
+                    showQuizResult();
+                }
+            }
+
+            function showQuizResult() {
+                const key = `${quizAnswers['Кто вы?']}|${quizAnswers['Какой у вас опыт?']}`;
+                const r = QUIZ_RESULTS[key] || { title: 'Рекомендация: начните с тренажёра', text: 'Откройте живой пульт СВП TDS-11SA — 7 дней полного доступа бесплатно.', route: '#/sim' };
+                document.getElementById('quizQuestion').classList.add('hidden');
+                document.getElementById('quizOptions').classList.add('hidden');
+                document.getElementById('quizStepIndicator').textContent = 'Готово!';
+                document.getElementById('quizProgressBar').style.width = '100%';
+                document.getElementById('quizResultTitle').textContent = r.title;
+                document.getElementById('quizResultText').textContent = r.text;
+                document.getElementById('quizResultPane').classList.remove('hidden');
+                const btnRoute = document.getElementById('btnQuizGoRoute');
+                btnRoute.onclick = () => {
+                    closeHomeQuizModal();
+                    try { localStorage.setItem('drillsim_quiz_route_v1', JSON.stringify({ answers: quizAnswers, ts: Date.now() })); } catch (e) {}
+                    location.hash = r.route;
+                };
+            }
+
+            window.startHomeQuiz = function () {
+                quizStep = 0;
+                quizAnswers = {};
+                renderQuizStep();
+                const m = document.getElementById('homeQuizModal');
+                if (m) m.classList.remove('hidden');
+            };
+            window.closeHomeQuizModal = function () {
+                const m = document.getElementById('homeQuizModal');
+                if (m) m.classList.add('hidden');
+            };
+            const btnQuizStart = document.getElementById('btnHomeQuizStart');
+            if (btnQuizStart) btnQuizStart.addEventListener('click', () => window.startHomeQuiz());
+        })();
     </script>
 </body>
 </html>
