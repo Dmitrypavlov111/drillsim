@@ -22,6 +22,13 @@ function renderCoursesCatalog() {
         card.innerHTML = `
             <div class="space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
+                // TASK-13: Функция для раскрытия аккордеонов в документации
+window.toggleDocAccordion = function(button) {
+    const accordion = button.closest('.doc-accordion');
+    if (accordion) {
+        accordion.classList.toggle('active');
+    }
+};
                     <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${trackColors[item.track]}">
                         ${item.roleLabel}
                     </span>
