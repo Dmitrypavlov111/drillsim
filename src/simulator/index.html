@@ -129,286 +129,116 @@
                     </button>
                 </div>
             </div>
-                        <div id="mainDropdownMenu" class="fixed inset-y-0 left-0 w-80 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col">
-                <div class="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-800">
-                    <span class="text-lg font-black text-slate-900 dark:text-white">DrillSim PRO</span>
-                    <button id="btnCloseMainMenu" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white transition"><span class="text-xl">✕</span></button>
-                </div>
-                <div class="flex-1 overflow-y-auto py-4 px-3 space-y-6">
-                    <div class="space-y-1">
-                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">ОБУЧЕНИЕ</div>
-                        <button data-switch-tab="courses" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🎓</span> Курсы и экзамены</button>
-                        <button data-switch-tab="instructor" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">👨‍🏫</span> Инструктор</button>
-                    </div>
-                    <div class="space-y-1">
-                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">ИНСТРУМЕНТЫ</div>
-                        <button data-switch-tab="sim" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🎛</span> Пульт СВП</button>
-                        <button data-switch-tab="hydraulic" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🔧</span> Гидростенд</button>
-                        <button data-switch-tab="s7studio" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">💻</span> S7 TD Studio</button>
-                        <button data-switch-tab="tools" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🛠</span> Справочник</button>
-                    </div>
-                    <div class="space-y-1">
-                        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">ЛИЧНОЕ</div>
-                        <button data-switch-tab="profile" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">👤</span> Профиль и сертификат</button>
-                        <button data-switch-tab="docs" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">📚</span> Документация</button>
-                        <button data-switch-tab="home" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🏠</span> Главная</button>
-                    </div>
-                </div>
-                <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-around text-slate-400">
-                    <button id="btnShareSiteTop" type="button" class="hover:text-emerald-500 transition">🔗</button>
-                    <button id="btnInstallPwaMenu" type="button" class="hover:text-slate-900 dark:hover:text-white transition">📲</button>
-                    <button id="btnOpenSupportTop" type="button" class="hover:text-amber-500 transition">🎧</button>
-                </div>
-                <div class="hidden" aria-hidden="true">
-                    <button id="btnTrialBadge"></button><button id="btnOpenProPlusModal"></button><button id="btnOpenProModalTop"><span id="lblTopProPlusBtn"></span></button><button id="btnOpenCorpKeyModal"><span id="lblTopKeyBtn"></span></button><div id="freeTimerBox"><span id="timerDot"></span><span id="lblFreeTimer"></span></div><div id="planStatusBadge"></div><button data-switch-tab="troubleshoot"></button><span id="badgeSimTab"></span><span id="badgeDocsTab"></span><span id="badgeInstructorTab"></span>
-                </div>
-            </div>
+            <div id="mainDropdownMenu" class="fixed inset-y-0 left-0 w-80 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col">
+    <div class="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-800">
+        <span class="text-lg font-black text-slate-900 dark:text-white">DrillSim PRO</span>
+        <button id="btnCloseMainMenu" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white transition"><span class="text-xl">✕</span></button>
+    </div>
+    <div class="flex-1 overflow-y-auto py-4 px-3 space-y-6">
+        <div class="space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">ОБУЧЕНИЕ</div>
+            <button data-switch-tab="courses" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🎓</span> Курсы и экзамены</button>
+            <button data-switch-tab="instructor" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">👨‍🏫</span> Инструктор</button>
+        </div>
+        <div class="space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">ИНСТРУМЕНТЫ</div>
+            <button data-switch-tab="sim" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🎛</span> Пульт СВП</button>
+            <button data-switch-tab="hydraulic" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🔧</span> Гидростенд</button>
+            <button data-switch-tab="s7studio" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">💻</span> S7 TD Studio</button>
+            <button data-switch-tab="tools" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🛠</span> Справочник</button>
+        </div>
+        <div class="space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">ЛИЧНОЕ</div>
+            <button data-switch-tab="profile" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">👤</span> Профиль и сертификат</button>
+            <button data-switch-tab="docs" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">📚</span> Документация</button>
+            <button data-switch-tab="home" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🏠</span> Главная</button>
+        </div>
+    </div>
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-around text-slate-400">
+        <button id="btnShareSiteTop" type="button" class="hover:text-emerald-500 transition">🔗</button>
+        <button id="btnInstallPwaMenu" type="button" class="hover:text-slate-900 dark:hover:text-white transition">📲</button>
+        <button id="btnOpenSupportTop" type="button" class="hover:text-amber-500 transition">🎧</button>
+    </div>
+    <div class="hidden" aria-hidden="true">
+        <button id="btnTrialBadge"></button><button id="btnOpenProPlusModal"></button><button id="btnOpenProModalTop"><span id="lblTopProPlusBtn"></span></button><button id="btnOpenCorpKeyModal"><span id="lblTopKeyBtn"></span></button><div id="freeTimerBox"><span id="timerDot"></span><span id="lblFreeTimer"></span></div><div id="planStatusBadge"></div><button data-switch-tab="troubleshoot"></button><span id="badgeSimTab"></span><span id="badgeDocsTab"></span><span id="badgeInstructorTab"></span>
+    </div>
+</div>
+        </div>
     </nav>
 
     <!-- =========================================================================================
          ВКЛАДКА 0: ГЛАВНАЯ ВИТРИНА САЙТА (О ПЛАТФОРМЕ)
          ========================================================================================= -->
     <div id="tabView-home" class="site-view flex-1 bg-white dark:bg-slate-900">
-        <div class="max-w-6xl mx-auto px-4 py-6 sm:py-10 space-y-8 sm:space-y-10">
+        <div class="max-w-6xl mx-auto px-4 py-8 sm:py-12 space-y-12">
 
-            <!-- 1. HERO -->
-            <section class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <div class="lg:col-span-7 space-y-4">
-                        <h1 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-slate-100 tracking-tight leading-tight">
-                            Отработайте пульт СВП<br><span class="text-amber-500">NOV TDS-11SA</span> до смены
+            <!-- HERO -->
+            <section class="relative overflow-hidden rounded-3xl p-6 sm:p-12 premium-card">
+                <div class="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-amber-400/20 blur-3xl rounded-full pointer-events-none"></div>
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                    <div class="space-y-6">
+                        <span class="inline-flex items-center gap-2 bg-emerald-100 dark:bg-emerald-500/15 border border-emerald-300 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-black px-3 py-1.5 rounded-full shadow-sm">⏳ 7 дней бесплатно</span>
+                        <h1 class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white leading-[1.1] tracking-tight">
+                            Отработайте пульт СВП<br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-500">NOV TDS-11SA</span> до смены
                         </h1>
-                        <p class="text-base sm:text-lg text-slate-500 dark:text-slate-400 leading-relaxed">
-                            Интерактивный тренажёр, курсы и справочник для бурильщика, механика и электрика
-                        </p>
-                        <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                            <button type="button" data-route="#/sim" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base px-5 py-3 rounded-xl transition shadow-sm">🚀 Попробовать бесплатно</button>
-                            <button type="button" data-route="#/sim" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-bold text-sm px-5 py-3 rounded-xl transition">▶ Смотреть демо</button>
+                        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">Интерактивный тренажёр пульта, курсы для механиков и электриков ЧРП, база на 526 запчастей и калькулятор моментов.</p>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button type="button" data-route="#/sim" class="btn-premium font-black text-base px-8 py-4 rounded-2xl flex items-center gap-2"><span>▶</span> Запустить тренажёр</button>
+                            <button type="button" data-route="#/courses" class="bg-white dark:bg-slate-800 hover:bg-slate-50 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-base px-6 py-4 rounded-2xl shadow-sm transition-all hover:-translate-y-0.5">Выбрать курс</button>
                         </div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400 font-bold pt-1">📱 Android · 💻 Windows · 📄 PDF-мануал</div>
                     </div>
-                    <div class="lg:col-span-5">
-                        <button type="button" data-route="#/sim" class="w-full text-left group block rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 hover:border-amber-500 transition shadow-sm" aria-label="Открыть интерактивный пульт СВП TDS-11SA">
-                            <div class="nov-panel p-4 space-y-3">
-                                <div class="flex items-center justify-between border-b border-slate-500/50 pb-2">
-                                    <span class="phenolic-tag text-[10px] font-black px-2 py-0.5 rounded uppercase">NOV TDS-11SA • GEN-2 CONSOLE</span>
-                                    <span class="text-[11px] font-black text-emerald-800 bg-emerald-200 px-2 py-0.5 rounded">800 HP • 500 TON</span>
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-gradient-to-r from-amber-500 to-orange-500 rounded-2xl blur-xl opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
+                        <button type="button" data-route="#/sim" class="relative w-full text-left block rounded-2xl overflow-hidden border-2 border-slate-300 dark:border-slate-700 hover:border-amber-500 transition-all shadow-2xl hover:scale-[1.02]">
+                            <div class="nov-panel p-5 space-y-4">
+                                <div class="flex justify-between items-center border-b border-slate-500/50 pb-2">
+                                    <span class="phenolic-tag text-[10px] font-black px-2 py-1 rounded">NOV TDS-11SA</span>
+                                    <span class="text-[11px] font-black text-emerald-800 bg-emerald-200 px-2 py-0.5 rounded">800 HP</span>
                                 </div>
-                                <div class="grid grid-cols-3 gap-2 text-center">
-                                    <div class="bg-slate-900 rounded-xl p-2.5 border border-slate-600">
-                                        <div class="text-[10px] text-slate-300 font-bold uppercase">TORQUE</div>
-                                        <div class="text-lg font-black mono text-amber-400">37.5</div>
-                                        <div class="text-[10px] text-slate-400">kft·lb</div>
-                                    </div>
-                                    <div class="bg-slate-900 rounded-xl p-2.5 border border-slate-600">
-                                        <div class="text-[10px] text-slate-300 font-bold uppercase">SPEED</div>
-                                        <div class="text-lg font-black mono text-emerald-400">114</div>
-                                        <div class="text-[10px] text-slate-400">RPM</div>
-                                    </div>
-                                    <div class="bg-slate-900 rounded-xl p-2.5 border border-slate-600">
-                                        <div class="text-[10px] text-slate-300 font-bold uppercase">HYD SA</div>
-                                        <div class="text-lg font-black mono text-cyan-400">2000</div>
-                                        <div class="text-[10px] text-slate-400">PSI</div>
-                                    </div>
+                                <div class="grid grid-cols-3 gap-3 text-center">
+                                    <div class="bg-slate-900 rounded-xl p-3 border border-slate-600"><div class="text-[10px] text-slate-400 font-bold">TORQUE</div><div class="text-xl font-black mono text-amber-400">37.5</div></div>
+                                    <div class="bg-slate-900 rounded-xl p-3 border border-slate-600"><div class="text-[10px] text-slate-400 font-bold">SPEED</div><div class="text-xl font-black mono text-emerald-400">114</div></div>
+                                    <div class="bg-slate-900 rounded-xl p-3 border border-slate-600"><div class="text-[10px] text-slate-400 font-bold">HYD</div><div class="text-xl font-black mono text-cyan-400">2000</div></div>
                                 </div>
-                                <div class="grid grid-cols-4 gap-1.5 text-[10px] font-black text-center">
-                                    <div class="lamp-green-on rounded-lg py-1.5">TDS ON</div>
-                                    <div class="lamp-green-on rounded-lg py-1.5">IBOP OPEN</div>
-                                    <div class="lamp-yellow-on rounded-lg py-1.5">FLOAT 0°</div>
-                                    <div class="bg-slate-800 text-white rounded-lg py-1.5 border border-slate-600">PH-75</div>
-                                </div>
-                                <div class="text-center text-xs font-black text-slate-900 bg-amber-400 group-hover:bg-amber-300 rounded-xl py-2 transition">
-                                    Нажмите, чтобы открыть живой пульт →
-                                </div>
+                                <div class="text-center text-sm font-black text-slate-900 bg-amber-400 group-hover:bg-amber-300 rounded-xl py-2.5 transition">Открыть живой пульт →</div>
                             </div>
                         </button>
                     </div>
                 </div>
             </section>
 
-            <!-- 2. ДЛЯ КОГО -->
-            <section class="space-y-4">
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100">Для кого создан тренажёр</h2>
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                    <button type="button" data-route="#/courses" class="text-left bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-amber-500 rounded-2xl p-5 transition shadow-sm flex flex-col gap-2 group">
-                        <span class="text-3xl">🛢</span>
-                        <span class="text-base font-black text-slate-900 dark:text-slate-100">Бурильщик</span>
-                        <span class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed flex-1">9 сценариев на пульте Gen-2, экзамен на 20 вопросов</span>
-                        <span class="text-xs font-black text-amber-500 group-hover:translate-x-0.5 transition-transform">Перейти →</span>
-                    </button>
-                    <button type="button" data-route="#/tools" class="text-left bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-amber-500 rounded-2xl p-5 transition shadow-sm flex flex-col gap-2 group">
-                        <span class="text-3xl">🔧</span>
-                        <span class="text-base font-black text-slate-900 dark:text-slate-100">Механик</span>
-                        <span class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed flex-1">Гидростенд, 526 запчастей, карты ТО</span>
-                        <span class="text-xs font-black text-amber-500 group-hover:translate-x-0.5 transition-transform">Перейти →</span>
-                    </button>
-                    <button type="button" data-route="#/s7studio" class="text-left bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-amber-500 rounded-2xl p-5 transition shadow-sm flex flex-col gap-2 group">
-                        <span class="text-3xl">⚡</span>
-                        <span class="text-base font-black text-slate-900 dark:text-slate-100">Электрик</span>
-                        <span class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed flex-1">ABB ACS880, S7 Studio, карта WAGO</span>
-                        <span class="text-xs font-black text-amber-500 group-hover:translate-x-0.5 transition-transform">Перейти →</span>
-                    </button>
-                    <button type="button" data-route="#/instructor" class="text-left bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-amber-500 rounded-2xl p-5 transition shadow-sm flex flex-col gap-2 group">
-                        <span class="text-3xl">👨‍🏫</span>
-                        <span class="text-base font-black text-slate-900 dark:text-slate-100">Инструктор</span>
-                        <span class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed flex-1">Ведомость УКК, отчёты, до 20 мест</span>
-                        <span class="text-xs font-black text-amber-500 group-hover:translate-x-0.5 transition-transform">Перейти →</span>
-                    </button>
+            <!-- ДЛЯ КОГО (С ФОТО) -->
+            <section class="space-y-6">
+                <div class="text-center">
+                    <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Для кого этот тренажёр?</h2>
+                    <p class="text-slate-500 dark:text-slate-400 mt-2">Выберите свою специальность, чтобы узнать подробности</p>
                 </div>
-            </section>
-
-            <!-- 3. ЧТО ВНУТРИ -->
-            <section class="space-y-4">
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100">Что внутри платформы</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <button type="button" data-route="#/sim" class="text-left bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-amber-500 rounded-2xl p-5 transition shadow-sm flex items-start gap-3 group">
-                        <span class="text-3xl leading-none">🎛</span>
-                        <span class="flex-1">
-                            <span class="block text-base font-black text-slate-900 dark:text-slate-100">Пульт СВП Gen-2</span>
-                            <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">9 сценариев, КШЦ, тормоза, Stand Jump</span>
-                            <span class="block text-xs font-black text-amber-500 mt-2">Открыть пульт →</span>
-                        </span>
-                    </button>
-                    <button type="button" data-route="#/hydraulic" class="text-left bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-amber-500 rounded-2xl p-5 transition shadow-sm flex items-start gap-3 group">
-                        <span class="text-3xl leading-none">🔧</span>
-                        <span class="flex-1">
-                            <span class="block text-base font-black text-slate-900 dark:text-slate-100">Гидростенд</span>
-                            <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">ISO-схема 11415740-SCH, 6 разрезов, 12 отказов</span>
-                            <span class="block text-xs font-black text-amber-500 mt-2">Открыть стенд →</span>
-                        </span>
-                    </button>
-                    <button type="button" data-route="#/docs" class="text-left bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-amber-500 rounded-2xl p-5 transition shadow-sm flex items-start gap-3 group">
-                        <span class="text-3xl leading-none">📚</span>
-                        <span class="flex-1">
-                            <span class="block text-base font-black text-slate-900 dark:text-slate-100">Документация</span>
-                            <span class="block text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">7 томов мануала 11395000-MAN, поиск по уставкам</span>
-                            <span class="block text-xs font-black text-amber-500 mt-2">Открыть тома →</span>
-                        </span>
-                    </button>
-                </div>
-            </section>
-
-            <!-- 4. КАК ЭТО РАБОТАЕТ -->
-            <section class="space-y-4">
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100">Как это работает</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                    <div class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-1.5">
-                        <div class="text-4xl font-black text-amber-500">1</div>
-                        <div class="text-base font-black text-slate-900 dark:text-slate-100">Зарегистрируйтесь</div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400">1 минута, без карты</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="audience-card premium-card rounded-2xl h-64" onclick="openAudienceModal('driller')">
+                        <img src="./driller.jpg" alt="Бурильщик" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 p-4 z-10 w-full"><div class="text-2xl mb-1">🛢</div><h3 class="text-white font-black text-lg">Бурильщик</h3></div>
                     </div>
-                    <div class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-1.5">
-                        <div class="text-4xl font-black text-amber-500">2</div>
-                        <div class="text-base font-black text-slate-900 dark:text-slate-100">Отработайте на тренажёре</div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400">7 дней бесплатно, полный доступ</div>
+                    <div class="audience-card premium-card rounded-2xl h-64" onclick="openAudienceModal('mechanic')">
+                        <img src="./mechanic.jpg" alt="Механик" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 p-4 z-10 w-full"><div class="text-2xl mb-1">🔧</div><h3 class="text-white font-black text-lg">Механик</h3></div>
                     </div>
-                    <div class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-1.5">
-                        <div class="text-4xl font-black text-amber-500">3</div>
-                        <div class="text-base font-black text-slate-900 dark:text-slate-100">Получите сертификат</div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400">PDF с QR-проверкой</div>
+                    <div class="audience-card premium-card rounded-2xl h-64 bg-slate-900" onclick="openAudienceModal('electrician')">
+                        <img src="./electrician.jpg" alt="Электрик" class="w-full h-full object-cover object-center">
+                        <div class="absolute bottom-0 left-0 p-4 z-10 w-full"><div class="text-2xl mb-1">⚡</div><h3 class="text-white font-black text-lg">Электрик</h3></div>
+                    </div>
+                    <div class="audience-card premium-card rounded-2xl h-64" onclick="openAudienceModal('instructor')">
+                        <img src="./instructor.jpg" alt="Инструктор" class="w-full h-full object-cover">
+                        <div class="absolute bottom-0 left-0 p-4 z-10 w-full"><div class="text-2xl mb-1">👨‍🏫</div><h3 class="text-white font-black text-lg">Инструктор</h3></div>
                     </div>
                 </div>
             </section>
 
-            <!-- 5. ТАРИФЫ (цены из license.php, product='drillsim': 30d=1990 ₽, 1y=12990 ₽, lifetime=49900 ₽) -->
-            <section class="space-y-4">
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100">Тарифы</h2>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-stretch">
-                    <div class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col gap-3">
-                        <div class="text-base font-black text-slate-900 dark:text-slate-100">Бесплатно</div>
-                        <div class="text-2xl font-black text-slate-900 dark:text-slate-100">0 ₽</div>
-                        <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-1.5 flex-1">
-                            <li>✅ Демо-пульт</li>
-                            <li>✅ Справочники</li>
-                            <li>✅ 1 том мануала</li>
-                        </ul>
-                        <button type="button" data-route="#/profile" class="w-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-extrabold text-xs px-4 py-2.5 rounded-xl transition">Начать бесплатно</button>
-                    </div>
-                    <div class="bg-slate-50 dark:bg-slate-800 border-2 border-amber-500 rounded-2xl p-5 shadow-sm flex flex-col gap-3 relative">
-                        <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-slate-950 text-[10px] font-black px-3 py-1 rounded-full whitespace-nowrap">⭐ Выгодно • Рекомендуем</span>
-                        <div class="text-base font-black text-slate-900 dark:text-slate-100">PRO · 1 год</div>
-                        <div class="text-2xl font-black text-slate-900 dark:text-slate-100">12 990 ₽ <span class="text-xs font-bold text-slate-500 dark:text-slate-400">/ год</span></div>
-                        <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-1.5 flex-1">
-                            <li>✅ Полный пульт</li>
-                            <li>✅ Все 7 томов</li>
-                            <li>✅ Гидростенд</li>
-                            <li>✅ S7 Studio</li>
-                            <li>✅ Сертификат А4</li>
-                            <li>✅ 3 устройства</li>
-                            <li>✅ Офлайн</li>
-                        </ul>
-                        <button type="button" data-route="#/profile" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition">⭐ Попробовать 7 дней</button>
-                    </div>
-                    <div class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col gap-3">
-                        <div class="text-base font-black text-slate-900 dark:text-slate-100">PRO · Бессрочно</div>
-                        <div class="text-2xl font-black text-slate-900 dark:text-slate-100">49 900 ₽ <span class="text-xs font-bold text-slate-500 dark:text-slate-400">единоразово</span></div>
-                        <ul class="text-xs text-slate-500 dark:text-slate-400 space-y-1.5 flex-1">
-                            <li>✅ Всё из PRO</li>
-                            <li>✅ Навсегда, без подписки</li>
-                        </ul>
-                        <button type="button" data-route="#/profile" class="w-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 font-extrabold text-xs px-4 py-2.5 rounded-xl transition">Купить навсегда</button>
-                    </div>
-                </div>
-                <div class="text-xs text-slate-500 dark:text-slate-400">Также доступен тариф 30 дней — 1 990 ₽. Оплата и активация — в личном кабинете.</div>
-            </section>
-
-            <!-- 6. ДОВЕРИЕ -->
-            <section class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
-                    <div class="grid grid-cols-3 gap-3 text-center">
-                        <div>
-                            <div class="text-2xl sm:text-3xl font-black text-amber-500">107</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400 font-bold mt-1">уникальных вопросов</div>
-                        </div>
-                        <div>
-                            <div class="text-2xl sm:text-3xl font-black text-amber-500">526</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400 font-bold mt-1">запчастей</div>
-                        </div>
-                        <div>
-                            <div class="text-2xl sm:text-3xl font-black text-amber-500">7</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400 font-bold mt-1">томов мануала</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-500/40 rounded-2xl p-5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed flex items-center">
-                    Учебный проект. Неофициальный образовательный симулятор, не связанный с NOV. Все уставки — учебные.
-                </div>
-            </section>
-
-            <!-- 7. FAQ -->
-            <section class="space-y-4">
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100">Частые вопросы</h2>
-                <div class="space-y-2.5">
-                    <details class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm group">
-                        <summary class="text-sm font-black text-slate-900 dark:text-slate-100 cursor-pointer list-none flex items-center justify-between gap-2">Нужна ли карта для регистрации? <span class="text-amber-500 group-open:rotate-90 transition-transform">▸</span></summary>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">Нет. Регистрация бесплатная, карта нужна только для PRO.</p>
-                    </details>
-                    <details class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm group">
-                        <summary class="text-sm font-black text-slate-900 dark:text-slate-100 cursor-pointer list-none flex items-center justify-between gap-2">Что входит в PRO? <span class="text-amber-500 group-open:rotate-90 transition-transform">▸</span></summary>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">Полный пульт, все 7 томов, гидростенд, S7 Studio, сертификат А4, 3 устройства, офлайн-режим.</p>
-                    </details>
-                    <details class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm group">
-                        <summary class="text-sm font-black text-slate-900 dark:text-slate-100 cursor-pointer list-none flex items-center justify-between gap-2">Есть ли офлайн-версия? <span class="text-amber-500 group-open:rotate-90 transition-transform">▸</span></summary>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">Да. Android APK и Windows EXE. Триал 7 дней, после покупки — работает без интернета.</p>
-                    </details>
-                    <details class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm group">
-                        <summary class="text-sm font-black text-slate-900 dark:text-slate-100 cursor-pointer list-none flex items-center justify-between gap-2">Как проверяется сертификат? <span class="text-amber-500 group-open:rotate-90 transition-transform">▸</span></summary>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">По QR-коду на сайте drillsim.ru/verify.</p>
-                    </details>
-                    <details class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm group">
-                        <summary class="text-sm font-black text-slate-900 dark:text-slate-100 cursor-pointer list-none flex items-center justify-between gap-2">Что если не понравится? <span class="text-amber-500 group-open:rotate-90 transition-transform">▸</span></summary>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 leading-relaxed">7 дней триала достаточно, чтобы оценить. Если что-то не работает — напишите на support@drillsim.ru.</p>
-                    </details>
-                </div>
-            </section>
-
-            <!-- 8. ФИНАЛЬНЫЙ CTA -->
-            <section class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-10 shadow-sm text-center space-y-4">
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-slate-100">Начните бесплатно прямо сейчас</h2>
-                <div>
-                    <button type="button" data-route="#/sim" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-base sm:text-lg px-8 py-3.5 rounded-xl transition shadow-sm">🚀 Попробовать 7 дней</button>
-                </div>
-                <div class="text-xs text-slate-500 dark:text-slate-400 font-bold">📱 Android · 💻 Windows · 📄 PDF-мануал</div>
+            <!-- КАК ЭТО РАБОТАЕТ -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="p-6"><div class="text-4xl font-black text-amber-500 mb-2">1</div><h3 class="text-lg font-bold text-slate-900 dark:text-white">Регистрация</h3><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">1 минута, без карты</p></div>
+                <div class="p-6"><div class="text-4xl font-black text-amber-500 mb-2">2</div><h3 class="text-lg font-bold text-slate-900 dark:text-white">Тренажёр</h3><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">7 дней полного доступа</p></div>
+                <div class="p-6"><div class="text-4xl font-black text-amber-500 mb-2">3</div><h3 class="text-lg font-bold text-slate-900 dark:text-white">Сертификат</h3><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">PDF с QR-проверкой</p></div>
             </section>
         </div>
     </div>
@@ -3385,6 +3215,46 @@
                 }
             });
         })();
+    </script>
+
+    <!-- Модалка для фото -->
+    <div id="audienceModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm transition-opacity">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative border border-slate-200 dark:border-slate-700">
+            <button onclick="closeAudienceModal()" class="absolute top-4 right-4 z-20 bg-slate-900/50 hover:bg-slate-900 text-white w-10 h-10 rounded-full flex items-center justify-center backdrop-blur transition">✕</button>
+            <img id="modalImage" src="" class="w-full h-64 sm:h-80 object-cover">
+            <div class="p-6 sm:p-8">
+                <h3 id="modalTitle" class="text-2xl font-black text-slate-900 dark:text-white mb-2"></h3>
+                <p id="modalDesc" class="text-slate-600 dark:text-slate-300 mb-6"></p>
+                <button id="modalBtn" class="btn-premium w-full py-3 rounded-xl font-bold">Перейти в раздел</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const audienceData = {
+            driller: { title: 'Бурильщик', desc: 'Отработайте пульт Gen-2, блокировки PH-75, КШЦ и Stand Jump на интерактивном симуляторе. Сдайте экзамен из 20 вопросов.', img: './driller.jpg', route: '#/sim' },
+            mechanic: { title: 'Механик СВП', desc: 'Изучите гидроманифольд 11415740-SCH, настройте клапаны (RV1, UV1, PCC) и разберите 12 видов отказов на гидростенде.', img: './mechanic.jpg', route: '#/hydraulic' },
+            electrician: { title: 'Электрик ЧРП', desc: 'Диагностика приводов, работа с ЧРП ABB ACS880, проверка кабельных трасс и настройка ПЛК WAGO. Всё для быстрой локализации отказов.', img: './electrician.jpg', route: '#/s7studio' },
+            instructor: { title: 'Инструктор', desc: 'Ведите ведомость УКК, проверяйте протоколы экзаменов и загружайте результаты стажёров через защищённые шифр-коды.', img: './instructor.jpg', route: '#/instructor' }
+        };
+
+        function openAudienceModal(id) {
+            const data = audienceData[id];
+            if(!data) return;
+            document.getElementById('modalImage').src = data.img;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalDesc').textContent = data.desc;
+            document.getElementById('modalBtn').onclick = () => { closeAudienceModal(); window.location.hash = data.route; };
+            const modal = document.getElementById('audienceModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAudienceModal() {
+            const modal = document.getElementById('audienceModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
     </script>
 </body>
 </html>
