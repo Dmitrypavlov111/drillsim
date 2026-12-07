@@ -154,10 +154,17 @@
             <button data-switch-tab="home" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🏠</span> Главная</button>
         </div>
     </div>
-    <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-around text-slate-400">
-        <button id="btnShareSiteTop" type="button" class="hover:text-emerald-500 transition">🔗</button>
-        <button id="btnInstallPwaMenu" type="button" class="hover:text-slate-900 dark:hover:text-white transition">📲</button>
-        <button id="btnOpenSupportTop" type="button" class="hover:text-amber-500 transition">🎧</button>
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-3">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3">Скачать приложение</div>
+        <div class="flex flex-col gap-1.5 px-2">
+            <a href="https://drillsim.ru/DrillSim_PRO.apk" download class="flex items-center gap-2 px-2 py-1.5 text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-emerald-500 transition"><span class="text-lg">📱</span> Android (APK)</a>
+            <a href="https://drillsim.ru/DrillSim_PRO.exe" download class="flex items-center gap-2 px-2 py-1.5 text-sm font-bold text-slate-700 dark:text-slate-300 hover:text-sky-500 transition"><span class="text-lg">💻</span> Windows (EXE)</a>
+        </div>
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex items-center justify-around text-slate-400">
+            <button id="btnShareSiteTop" type="button" onclick="if(typeof shareSiteLink==='function')shareSiteLink()" class="hover:text-emerald-500 transition p-2" title="Поделиться">🔗</button>
+            <button id="btnInstallPwaMenu" type="button" onclick="if(typeof triggerPwaInstall==='function')triggerPwaInstall()" class="hover:text-slate-900 dark:hover:text-white transition p-2" title="Установить приложение">📲</button>
+            <a href="mailto:support@drillsim.ru" class="hover:text-amber-500 transition p-2" title="Поддержка">🎧</a>
+        </div>
     </div>
     <div class="hidden" aria-hidden="true">
         <button id="btnTrialBadge"></button><button id="btnOpenProPlusModal"></button><button id="btnOpenProModalTop"><span id="lblTopProPlusBtn"></span></button><button id="btnOpenCorpKeyModal"><span id="lblTopKeyBtn"></span></button><div id="freeTimerBox"><span id="timerDot"></span><span id="lblFreeTimer"></span></div><div id="planStatusBadge"></div><button data-switch-tab="troubleshoot"></button><span id="badgeSimTab"></span><span id="badgeDocsTab"></span><span id="badgeInstructorTab"></span>
@@ -186,6 +193,11 @@
                         <div class="flex flex-wrap gap-3 pt-2">
                             <button type="button" data-route="#/sim" class="btn-premium font-black text-base px-8 py-4 rounded-2xl flex items-center gap-2"><span>▶</span> Запустить тренажёр</button>
                             <button type="button" data-route="#/courses" class="bg-white dark:bg-slate-800 hover:bg-slate-50 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-base px-6 py-4 rounded-2xl shadow-sm transition-all hover:-translate-y-0.5">Выбрать курс</button>
+                        </div>
+                        <!-- TASK-6: Прямое скачивание приложения (Android / Windows) -->
+                        <div class="flex flex-wrap items-center gap-3 pt-3">
+                            <a href="https://drillsim.ru/DrillSim_PRO.apk" download class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-bold px-4 py-2 rounded-xl transition">📱 Скачать на Android</a>
+                            <a href="https://drillsim.ru/DrillSim_PRO.exe" download class="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-xs font-bold px-4 py-2 rounded-xl transition">💻 Скачать на Windows</a>
                         </div>
                     </div>
                     <div class="relative group">
