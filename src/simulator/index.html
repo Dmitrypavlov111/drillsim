@@ -1425,30 +1425,35 @@
                     <div class="text-2xl">🛠</div>
                     <div class="text-base font-black text-white">Карты ТО и Washpipe</div>
                     <p class="text-xs text-slate-400">График ППР, шприцевание 10 ч и интерактивный узел грязевой трубы 7500 PSI.</p>
+                    <div class="mt-4 w-full h-24 opacity-80" data-svg="calculator"></div>
                 </button>
 
                 <button type="button" data-route="#/tools/torque" class="text-left bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-400 rounded-2xl p-5 transition space-y-2 shadow-lg">
                     <div class="text-2xl">🔩</div>
                     <div class="text-base font-black text-white">Калькулятор моментов</div>
                     <p class="text-xs text-slate-400">Моменты затяжки резьбовых узлов, смазка и схема контровки проволокой.</p>
+                    <div class="mt-4 w-full h-24 opacity-80" data-svg="calculator"></div>
                 </button>
 
                 <button type="button" data-route="#/tools/lube" class="text-left bg-slate-900 hover:bg-slate-800 border border-emerald-500/40 hover:border-emerald-400 rounded-2xl p-5 transition space-y-2 shadow-lg">
                     <div class="text-2xl">🌡</div>
                     <div class="text-base font-black text-white">Подбор ГСМ по температуре</div>
                     <p class="text-xs text-slate-400">Расчет марок масла редуктора, ГСУ и пластичных смазок от -60 °C до +50 °C.</p>
+                    <div class="mt-4 w-full h-24 opacity-80" data-svg="gsm"></div>
                 </button>
 
                 <button type="button" data-route="#/tools/faults" class="text-left bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 hover:border-cyan-400 rounded-2xl p-5 transition space-y-2 shadow-lg">
                     <div class="text-2xl">🔍</div>
                     <div class="text-base font-black text-white">Поиск отказов и ЧРП ABB</div>
                     <p class="text-xs text-slate-400">Симптомы гидравлики/пульта и декодер кодов неисправностей ABB ACS880.</p>
+                    <div class="mt-4 w-full h-24 opacity-80" data-svg="chrp"></div>
                 </button>
 
                 <button type="button" data-route="#/tools/manual" class="text-left bg-slate-900 hover:bg-slate-800 border border-indigo-500/40 hover:border-indigo-400 rounded-2xl p-5 transition space-y-2 shadow-lg">
                     <div class="text-2xl">📚</div>
                     <div class="text-base font-black text-white">Учебный мануал (7 томов)</div>
                     <p class="text-xs text-slate-400">Устройство СВП, уставки гидроманифольда, карты ПЛК WAGO и регламенты.</p>
+                    <div class="mt-4 w-full h-24 opacity-80" data-svg="manual"></div>
                 </button>
 
                 <button type="button" data-proplus-route="#/tools/wear" class="proplus-tool-card text-left bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-500 rounded-2xl p-5 transition space-y-2 shadow-sm relative">
@@ -1456,6 +1461,7 @@
                     <div class="text-2xl">📏</div>
                     <div class="text-base font-black text-white">Допуски износа и штропы</div>
                     <p class="text-xs text-slate-400">Калькулятор износа (дюймы/мм): серьга, шестерни, вал, шот-пин, штропы 250–750 т.</p>
+                    <div class="mt-4 w-full h-24 opacity-80" data-svg="wear"></div>
                 </button>
 
                 <button type="button" data-proplus-route="#/tools/manifold" class="proplus-tool-card text-left bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-500 rounded-2xl p-5 transition space-y-2 shadow-sm relative">
@@ -1463,6 +1469,7 @@
                     <div class="text-2xl">🎛</div>
                     <div class="text-base font-black text-white">Карта портов манифольда</div>
                     <p class="text-xs text-slate-400">Все контрольные порты (SA, CB, PV, PF, B1–B9, CP/CR) и уставки клапанов (Гл. 9).</p>
+                    <div class="mt-4 w-full h-24 opacity-80" data-svg="manifold"></div>
                 </button>
 
                 <button type="button" data-proplus-route="#/tools/parts" class="proplus-tool-card text-left bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-500 rounded-2xl p-5 transition space-y-2 shadow-sm relative">
@@ -3536,5 +3543,15 @@
             }
         })();
     </script>
+<script src="js/svg-icons.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('[data-svg]').forEach(el => {
+            if (window.SvgIcons && window.SvgIcons.get) {
+                el.innerHTML = window.SvgIcons.get(el.dataset.svg);
+            }
+        });
+    });
+</script>
 </body>
 </html>
