@@ -102,29 +102,53 @@
         </div>
     </footer>
 
+    <script src="js/api.js"></script>
     <script>
         (function () {
             var form = document.getElementById('restoreKeyForm');
             var result = document.getElementById('restoreResult');
-            form.addEventListener('submit', function (ev) {
+            function showError(text) {
+                result.className = 'rounded-xl px-3.5 py-2.5 text-sm font-bold border bg-red-50 text-red-700 border-red-300 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/30';
+                result.textContent = text;
+            }
+            form.addEventListener('submit', async function (ev) {
                 ev.preventDefault();
                 var email = document.getElementById('rfEmail').value.trim();
                 var oldHwid = document.getElementById('rfOldHwid').value.trim();
                 var newHwid = document.getElementById('rfNewHwid').value.trim();
                 result.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-300', 'bg-red-50', 'text-red-700', 'border-red-300', 'dark:bg-emerald-500/10', 'dark:text-emerald-300', 'dark:border-emerald-500/30', 'dark:bg-red-500/10', 'dark:text-red-300', 'dark:border-red-500/30');
                 if (!email || !oldHwid || !newHwid) {
-                    result.className = 'rounded-xl px-3.5 py-2.5 text-sm font-bold border bg-red-50 text-red-700 border-red-300 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/30';
-                    result.textContent = '⛔ Заполните все поля: Email, Старый HWID и Новый HWID.';
+                    showError('⛔ Заполните все поля: Email, Старый HWID и Новый HWID.');
                     return;
                 }
                 if (oldHwid === newHwid) {
-                    result.className = 'rounded-xl px-3.5 py-2.5 text-sm font-bold border bg-red-50 text-red-700 border-red-300 dark:bg-red-500/10 dark:text-red-300 dark:border-red-500/30';
-                    result.textContent = '⛔ Старый и новый HWID совпадают — перенос не требуется.';
+                    showError('⛔ Старый и новый HWID совпадают — перенос не требуется.');
                     return;
                 }
-                result.className = 'rounded-xl px-3.5 py-2.5 text-sm font-bold border bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30';
-                result.textContent = '✅ Заявка на восстановление ключа отправлена. Мы свяжемся с вами по адресу ' + email + ' в течение 1–2 рабочих дней.';
-                form.reset();
+
+                // TASK-9: реальный вызов API лицензирования (api/license-endpoint.php, TASK-8)
+                var btn = form.querySelector('button[type="submit"]');
+                if (btn) { btn.disabled = true; btn.textContent = 'Отправка...'; }
+                result.className = 'rounded-xl px-3.5 py-2.5 text-sm font-bold border bg-slate-100 text-slate-600 border-slate-300 dark:bg-slate-800/60 dark:text-slate-300 dark:border-slate-600';
+                result.textContent = '⏳ Отправляем заявку на сервер...';
+
+                var res = await window.DrillSimApi.apiPost('license-endpoint.php', {
+                    action: 'restore',
+                    email: email,
+                    old_hwid: oldHwid.toUpperCase(),
+                    new_hwid: newHwid.toUpperCase()
+                });
+
+                if (btn) { btn.disabled = false; btn.textContent = 'Восстановить'; }
+
+                if (res && res.ok) {
+                    result.className = 'rounded-xl px-3.5 py-2.5 text-sm font-bold border bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30';
+                    result.textContent = '✅ Ключ отправлен на email ' + email + '. Проверьте входящие (и папку «Спам»).';
+                    form.reset();
+                } else {
+                    var errText = (res && (res.detail || res.message)) || (res && typeof res.error === 'string' ? res.error : '') || 'Не удалось отправить заявку. Попробуйте позже или напишите на support@drillsim.ru.';
+                    showError('⛔ ' + errText);
+                }
             });
         })();
     </script>
