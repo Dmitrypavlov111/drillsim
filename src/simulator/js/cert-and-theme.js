@@ -231,8 +231,10 @@ renderCertificateCard();
 // ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ (ДЕНЬ / НОЧЬ), ИСТОРИЯ ПРАКТИК НА ПУЛЬТЕ И ГРАФИК ТЕЛЕМЕТРИИ (30 СЕК)
 // =========================================================================================
 function applyThemeMode(mode) {
+    document.documentElement.classList.toggle('dark', !document.body.classList.contains('theme-daylight'));
     const isLight = mode !== 'dark';
     document.body.classList.toggle('theme-daylight', isLight);
+    document.documentElement.classList.toggle('dark', !isLight);
     const iconEl = document.getElementById('lblThemeIcon');
     if (iconEl) iconEl.textContent = isLight ? '🌙' : '☀️';
     safeStorageSet('drillsim_theme', isLight ? 'daylight' : 'dark');
