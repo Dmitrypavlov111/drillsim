@@ -133,6 +133,9 @@ body.no-aos [data-aos] {
     #homeQuizModal > div,
     #audienceModal > div { max-width: 100%; }
 }
+/* TASK-13 (часть 3): Прогресс-бары в карточках курсов */
+.course-progress-track { background: #1e293b; border-radius: 999px; height: 6px; overflow: hidden; }
+.course-progress-fill { height: 100%; background: #10b981; transition: width 0.3s; }
 /* TASK-13: Аккордеоны для документации */
 .doc-accordion .accordion-content {
     display: none;
