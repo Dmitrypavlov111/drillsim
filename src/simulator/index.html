@@ -917,17 +917,22 @@
                     <input id="docSearchInput" type="text" placeholder="Например: UV1, Stand Jump, 3220, 10DI12.5, Washpipe, 251 Н·м, азот..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400">
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div class="doc-card bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-2.5">
-                        <div class="text-xs font-extrabold text-amber-400 uppercase">Раздел 1 • SM00856 (Ред. E) • Паспорт СВП</div>
-                        <h3 class="text-base font-black text-white">Технические характеристики NOV Varco TDS-11SA</h3>
-                        <ul class="list-disc pl-4 text-xs text-slate-300 space-y-1 leading-relaxed">
-                            <li><b>Грузоподъемность:</b> 500 кор. тонн (453,6 т); масса с поддоном 15 876 кг, рабочая высота 5,8 м.</li>
-                            <li><b>Электропривод:</b> 2 × 400 л.с. Reliance AC (суммарно 800 л.с., 575 В, 732 А, 39,2 Гц, 1155 об/мин), редуктор 10,5:1.</li>
-                            <li><b>Крутящий момент:</b> длительный 37 500 фут·фунт (50 843 Н·м) от 0 до 114 об/мин; постоянная мощность 800 л.с. до 228 об/мин; докрепление / раскрепление до 50 000 / 60 000 фут·фунт.</li>
-                            <li><b>Манипулятор PH-75:</b> удержание зажимом 75 000 фут·фунт (101 686 Н·м), замки NC50 (4" — 6-5/8").</li>
-                        </ul>
-                    </div>
+                <div class="doc-accordion bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden mb-4 shadow-sm">
+    <button onclick="toggleDocAccordion(this)" class="w-full flex justify-between items-center p-5 text-left focus:outline-none hover:bg-slate-800/50 transition">
+        <div>
+            <div class="text-xs font-extrabold text-amber-400 uppercase tracking-wider mb-1">Раздел 1 • SM00856 (Ред. E)</div>
+            <div class="text-base font-black text-white">Паспорт СВП: Технические характеристики</div>
+        </div>
+        <span class="chevron text-slate-400 text-xl">▼</span>
+    </button>
+    <div class="accordion-content p-5 border-t border-slate-700 bg-slate-950/30">
+        <ul class="list-disc pl-5 text-sm text-slate-300 space-y-2">
+            <li><b>Грузоподъемность:</b> 500 кор. тонн (453,6 т); масса с поддоном 15 876 кг, рабочая высота 5,8 м.</li>
+            <li><b>Электропривод:</b> 2 × 400 л.с. Reliance AC (суммарно 800 л.с., 575 В, 732 А, 39,2 Гц), редуктор 10,5:1.</li>
+            <li><b>Крутящий момент:</b> длительный 37 500 фут·фунт (50 843 Н·м) от 0 до 114 об/мин.</li>
+        </ul>
+    </div>
+</div>
 
                     <div class="doc-card bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-2.5">
                         <div class="text-xs font-extrabold text-emerald-400 uppercase">Раздел 2 • Схема 11415740-SCH • Стр. 5-76 — 5-96</div>
