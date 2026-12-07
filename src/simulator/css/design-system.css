@@ -19,3 +19,31 @@ body.theme-daylight .text-slate-900 { color: #0f172a !important; }
 body.theme-daylight .nov-panel .text-slate-300,
 body.theme-daylight .nov-panel .text-slate-400,
 body.theme-daylight .nov-panel .text-slate-500 { color: inherit !important; }
+/* === Защита симулятора в светлой теме === */
+body.theme-daylight #tabView-sim .bg-slate-900,
+body.theme-daylight #tabView-sim .bg-slate-950,
+body.theme-daylight #tabView-sim .bg-slate-800 {
+    background-color: #0f172a !important;
+    color: #f8fafc !important;
+}
+body.theme-daylight #tabView-sim .bg-slate-800 {
+    background-color: #1e293b !important;
+}
+body.theme-daylight #tabView-sim .text-white,
+body.theme-daylight #tabView-sim .text-slate-200,
+body.theme-daylight #tabView-sim .text-slate-300 {
+    color: #f8fafc !important;
+}
+body.theme-daylight #tabView-sim .text-slate-400,
+body.theme-daylight #tabView-sim .text-slate-500 {
+    color: #94a3b8 !important;
+}
+body.theme-daylight #tabView-sim .border-slate-800,
+body.theme-daylight #tabView-sim .border-slate-700,
+body.theme-daylight #tabView-sim .border-slate-600 {
+    border-color: #334155 !important;
+}
+body.theme-daylight #tabView-sim .bg-slate-900\/90,
+body.theme-daylight #tabView-sim .bg-slate-950\/90 {
+    background-color: rgba(15, 23, 42, 0.9) !important;
+}
