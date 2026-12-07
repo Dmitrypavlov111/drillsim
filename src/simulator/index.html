@@ -129,90 +129,40 @@
                     </button>
                 </div>
             </div>
-            <div id="mainDropdownMenu" class="hidden absolute left-3 right-3 sm:left-5 sm:right-auto sm:w-[520px] top-full mt-2 rounded-2xl p-5 z-50 bg-white dark:bg-slate-900 border-2 border-amber-500 shadow-2xl space-y-4">
-                <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-2.5">
-                    <div class="text-base font-black text-slate-900 dark:text-white">Меню</div>
-                    <button id="btnCloseMainMenu" type="button" class="bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-xs font-extrabold px-3 py-1.5 rounded-xl">✕ Закрыть</button>
-                </div>
-
-                <div class="space-y-1">
-                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-2">ОБУЧЕНИЕ</div>
-                    <button data-switch-tab="courses" class="site-tab-btn w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                        <span class="text-xl">🎓</span>
-                        <span class="flex-1 text-sm font-bold text-slate-900 dark:text-white">Курсы и экзамены</span>
-                        <span class="text-slate-400">→</span>
-                    </button>
-                    <button data-switch-tab="instructor" class="site-tab-btn w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                        <span class="text-xl">👨‍🏫</span>
-                        <span class="flex-1 text-sm font-bold text-slate-900 dark:text-white">Инструктор</span>
-                        <span class="text-slate-400">→</span>
-                    </button>
-                </div>
-
-                <div class="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-700">
-                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-2">ИНСТРУМЕНТЫ</div>
-                    <button data-switch-tab="sim" class="site-tab-btn w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                        <span class="text-xl">🎛</span>
-                        <span class="flex-1 text-sm font-bold text-slate-900 dark:text-white">Пульт СВП</span>
-                        <span class="text-slate-400">→</span>
-                    </button>
-                    <button data-switch-tab="hydraulic" class="site-tab-btn w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                        <span class="text-xl">🔧</span>
-                        <span class="flex-1 text-sm font-bold text-slate-900 dark:text-white">Гидростенд</span>
-                        <span class="text-slate-400">→</span>
-                    </button>
-                    <button data-switch-tab="s7studio" class="site-tab-btn w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                        <span class="text-xl">💻</span>
-                        <span class="flex-1 text-sm font-bold text-slate-900 dark:text-white">S7 TD Studio</span>
-                        <span class="text-slate-400">→</span>
-                    </button>
-                    <button data-switch-tab="tools" class="site-tab-btn w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                        <span class="text-xl">🛠</span>
-                        <span class="flex-1 text-sm font-bold text-slate-900 dark:text-white">Справочник</span>
-                        <span class="text-slate-400">→</span>
-                    </button>
-                </div>
-
-                <div class="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-700">
-                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-2">ЛИЧНОЕ</div>
-                    <button data-switch-tab="profile" class="site-tab-btn w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                        <span class="text-xl">👤</span>
-                        <span class="flex-1 text-sm font-bold text-slate-900 dark:text-white">Профиль и сертификат</span>
-                        <span class="text-slate-400">→</span>
-                    </button>
-                    <button data-switch-tab="docs" class="site-tab-btn w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                        <span class="text-xl">📚</span>
-                        <span class="flex-1 text-sm font-bold text-slate-900 dark:text-white">Документация</span>
-                        <span class="text-slate-400">→</span>
-                    </button>
-                    <button data-switch-tab="home" class="site-tab-btn w-full text-left px-3 py-2.5 rounded-xl flex items-center gap-3 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                        <span class="text-xl">🏠</span>
-                        <span class="flex-1 text-sm font-bold text-slate-900 dark:text-white">Главная</span>
-                        <span class="text-slate-400">→</span>
-                    </button>
-                </div>
-
-                <div class="pt-2 border-t border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-1.5 text-[11px] font-semibold">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button id="btnShareSiteTop" type="button" onclick="if(typeof shareSiteLink==='function')shareSiteLink()" class="text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 px-1">🔗 Поделиться</button>
-                        <button id="btnInstallPwaMenu" type="button" onclick="if(typeof triggerPwaInstall==='function')triggerPwaInstall()" class="text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-1">📲 Установить</button>
-                        <button id="btnOpenSupportTop" type="button" class="text-amber-600 dark:text-amber-300 hover:text-amber-500 px-1">🎧 Поддержка</button>
-                    </div>
-                </div>
-
-                <div class="hidden" aria-hidden="true">
-                    <button id="btnTrialBadge" type="button" onclick="if(typeof openLicenseGateModal==='function')openLicenseGateModal(false)"></button>
-                    <button id="btnOpenProPlusModal"></button>
-                    <button id="btnOpenProModalTop"><span id="lblTopProPlusBtn">7 дней бесплатно</span></button>
-                    <button id="btnOpenCorpKeyModal"><span id="lblTopKeyBtn">Ключ компании</span></button>
-                    <div id="freeTimerBox"><span id="timerDot"></span><span id="lblFreeTimer">60:00</span></div>
-                    <div id="planStatusBadge"></div>
-                    <button data-switch-tab="troubleshoot"></button>
-                    <span id="badgeSimTab"></span>
-                    <span id="badgeDocsTab"></span>
-                    <span id="badgeInstructorTab"></span>
-                </div>
-            </div>
+            <div id="mainDropdownMenu" class="fixed inset-y-0 left-0 w-80 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl transform -translate-x-full transition-transform duration-300 ease-in-out z-50 flex flex-col">
+    <div class="flex items-center justify-between p-5 border-b border-slate-200 dark:border-slate-800">
+        <span class="text-lg font-black text-slate-900 dark:text-white">DrillSim PRO</span>
+        <button id="btnCloseMainMenu" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white transition"><span class="text-xl">✕</span></button>
+    </div>
+    <div class="flex-1 overflow-y-auto py-4 px-3 space-y-6">
+        <div class="space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">ОБУЧЕНИЕ</div>
+            <button data-switch-tab="courses" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🎓</span> Курсы и экзамены</button>
+            <button data-switch-tab="instructor" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">👨‍🏫</span> Инструктор</button>
+        </div>
+        <div class="space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">ИНСТРУМЕНТЫ</div>
+            <button data-switch-tab="sim" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🎛</span> Пульт СВП</button>
+            <button data-switch-tab="hydraulic" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🔧</span> Гидростенд</button>
+            <button data-switch-tab="s7studio" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">💻</span> S7 TD Studio</button>
+            <button data-switch-tab="tools" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🛠</span> Справочник</button>
+        </div>
+        <div class="space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">ЛИЧНОЕ</div>
+            <button data-switch-tab="profile" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">👤</span> Профиль и сертификат</button>
+            <button data-switch-tab="docs" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">📚</span> Документация</button>
+            <button data-switch-tab="home" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🏠</span> Главная</button>
+        </div>
+    </div>
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-around text-slate-400">
+        <button id="btnShareSiteTop" type="button" class="hover:text-emerald-500 transition">🔗</button>
+        <button id="btnInstallPwaMenu" type="button" class="hover:text-slate-900 dark:hover:text-white transition">📲</button>
+        <button id="btnOpenSupportTop" type="button" class="hover:text-amber-500 transition">🎧</button>
+    </div>
+    <div class="hidden" aria-hidden="true">
+        <button id="btnTrialBadge"></button><button id="btnOpenProPlusModal"></button><button id="btnOpenProModalTop"><span id="lblTopProPlusBtn"></span></button><button id="btnOpenCorpKeyModal"><span id="lblTopKeyBtn"></span></button><div id="freeTimerBox"><span id="timerDot"></span><span id="lblFreeTimer"></span></div><div id="planStatusBadge"></div><button data-switch-tab="troubleshoot"></button><span id="badgeSimTab"></span><span id="badgeDocsTab"></span><span id="badgeInstructorTab"></span>
+    </div>
+</div>
         </div>
     </nav>
 
