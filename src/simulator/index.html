@@ -3595,5 +3595,14 @@
         });
     });
 </script>
+<script>
+    // TASK-13: Функция для раскрытия аккордеонов в документации
+    window.toggleDocAccordion = function(button) {
+        const accordion = button.closest('.doc-accordion');
+        if (accordion) {
+            accordion.classList.toggle('active');
+        }
+    };
+</script>
 </body>
 </html>
