@@ -1,0 +1,11 @@
+# DrillSim PRO API routing (TASK-8)
+Options -Indexes
+
+RewriteEngine On
+RewriteBase /api/
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^trial/(start|check)$ trial.php [QSA,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^license/(activate|restore)$ license-endpoint.php [QSA,L]
