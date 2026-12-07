@@ -19,3 +19,54 @@ body.theme-daylight .text-slate-900 { color: #0f172a !important; }
 body.theme-daylight .nov-panel .text-slate-300,
 body.theme-daylight .nov-panel .text-slate-400,
 body.theme-daylight .nov-panel .text-slate-500 { color: inherit !important; }
+
+/* === TASK-5: Premium UI & Audience Cards === */
+.premium-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(15, 23, 42, 0.05);
+    transition: all 0.3s ease;
+}
+html.dark .premium-card {
+    background: rgba(30, 41, 59, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+.premium-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 48px rgba(15, 23, 42, 0.08);
+}
+html.dark .premium-card:hover {
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6);
+}
+.btn-premium {
+    background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+    color: #0f172a;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transition: all 0.2s ease;
+    border: 1px solid #d97706;
+}
+.btn-premium:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.audience-card {
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+.audience-card img {
+    transition: transform 0.5s ease;
+}
+.audience-card:hover img {
+    transform: scale(1.05);
+}
+.audience-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, transparent 60%);
+    pointer-events: none;
+}
