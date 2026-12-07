@@ -43,6 +43,7 @@ window.toggleDocAccordion = function(button) {
                     <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">${item.track === 'driller' ? '🎛 Практика на пульте' : '🛠 Стенд наладки узла'}</span>
                     <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">📝 Вопросы (${item.quiz.length})</span>
                 </div>
+                <div class="mt-4"><div class="course-progress-track"><div class="course-progress-fill" style="width: 0%;"></div></div></div>
             </div>
             <button data-open-lesson="${item.id}" class="mt-4 w-full py-2.5 px-3 rounded-xl font-extrabold text-xs transition ${locked ? 'bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-500/50' : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow'}">
                 ${locked ? '🔒 Разблокировать спецкурс в PRO / B2B' : '📖 Открыть урок: Теория + Стенд + Тест →'}

@@ -934,30 +934,50 @@
     </div>
 </div>
 
-                    <div class="doc-card bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-2.5">
-                        <div class="text-xs font-extrabold text-emerald-400 uppercase">Раздел 2 • Схема 11415740-SCH • Стр. 5-76 — 5-96</div>
-                        <h3 class="text-base font-black text-white">Уставки клапанов гидроманифольда и гидроаккумуляторов</h3>
+                    <div class="doc-accordion bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden mb-4 shadow-sm">
+                        <button onclick="toggleDocAccordion(this)" class="w-full flex justify-between items-center p-5 text-left focus:outline-none hover:bg-slate-800/50 transition">
+                            <div>
+                                <div class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider mb-1">Раздел 2 • Схема 11415740-SCH • Стр. 5-76 — 5-96</div>
+                                <div class="text-base font-black text-white">Уставки клапанов гидроманифольда и гидроаккумуляторов</div>
+                            </div>
+                            <span class="chevron text-slate-400 text-xl">▼</span>
+                        </button>
+                        <div class="accordion-content p-5 border-t border-slate-700 bg-slate-950/30 space-y-2.5">
                         <ul class="list-disc pl-4 text-xs text-slate-300 space-y-1 leading-relaxed">
                             <li><b>ГСУ (10 л.с., 1800 об/мин):</b> клапан разгрузки <code>UV1 = 138 бар (2000 PSI)</code> в канале SA; предохр. клапан <code>RV1 = 152 бар (2200 PSI)</code>; компенсатор насоса <code>55,2 бар (800 PSI)</code>; клапан насоса смазки <code>RV2 (порт PF) = 27,6 бар (400 PSI)</code>.</li>
                             <li><b>Противовес и Stand Jump:</b> <code>PCC (порт CB) = 110 бар (1600 PSI)</code>; подпор Stand Jump <code>SJR (порт B9 при вкл. SV9) = 13,1–13,8 бар (190–200 PSI)</code> (подъем CB до ~1800–1900 PSI).</li>
                             <li><b>Тормоза и PH-75:</b> тормоз <code>PC1 (порт B1) = 103 бар (1500 PSI)</code>; стопорный штифт <code>порт B5 = 27,6 бар (400 PSI)</code>, редуктор <code>AR5 (порт C5) = 69 бар (1000 PSI)</code>; 4 тормозных клапана штропов <code>C1/C2 = 103 бар (1500 PSI)</code>; гидромотор <code>SV2 A/B = 117 бар (1700 PSI)</code>.</li>
                             <li><b>Азотная предзарядка (при SHUTDOWN):</b> <code>SA (2 л) = 55,2 бар (800 PSI)</code>; <code>CB (12 л) = 62 бар (900 PSI)</code>; <code>C4 КШЦ (0,5 л) = 55,2 бар (800 PSI)</code>. Чистота жидкости по <code>SM00081R</code>: ISO 4406 16/13 (NAS 7).</li>
                         </ul>
+                        </div>
                     </div>
 
-                    <div class="doc-card bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-2.5">
-                        <div class="text-xs font-extrabold text-cyan-400 uppercase">Раздел 3 • 16525241-MAN &amp; 16990758-IDX</div>
-                        <h3 class="text-base font-black text-white">ЧРП ABB ACS880-104 (2×R8i, 1170A-7) и коды отказов</h3>
+                    <div class="doc-accordion bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden mb-4 shadow-sm">
+                        <button onclick="toggleDocAccordion(this)" class="w-full flex justify-between items-center p-5 text-left focus:outline-none hover:bg-slate-800/50 transition">
+                            <div>
+                                <div class="text-xs font-extrabold text-cyan-400 uppercase tracking-wider mb-1">Раздел 3 • 16525241-MAN &amp; 16990758-IDX</div>
+                                <div class="text-base font-black text-white">ЧРП ABB ACS880-104 (2×R8i, 1170A-7) и коды отказов</div>
+                            </div>
+                            <span class="chevron text-slate-400 text-xl">▼</span>
+                        </button>
+                        <div class="accordion-content p-5 border-t border-slate-700 bg-slate-950/30 space-y-2.5">
                         <ul class="list-disc pl-4 text-xs text-slate-300 space-y-1 leading-relaxed">
                             <li><b>Предзаряд шины DC (плата PC01):</b> ограничение тока ≤15 А (предохранители F01–F04 30 А 1000 В); порог <code>700 В DC</code> включает реле <code>RL03 (PL01)</code> и через 3 с замыкает <code>DSW01 (2000 А)</code>. Сброс DSW01 при падении шины <code>&lt;350 В DC</code>.</li>
                             <li><b>Ключевые параметры BCU (AINF2 v2.21):</b> код <code>96.02 = 00170708</code>, рейтинг <code>95.12 = 7302</code>, <code>95.09 Fuse switch ctrl = OFF (0)</code>, рампы <code>23.12 / 23.13 = 6 с</code>, Profibus <code>Node 5</code> (PPO5, 1500 кбит/с), энкодер <code>FEN-31 HTL 1024 имп/об</code>.</li>
                             <li><b>Пороги защит (сеть 690 В):</b> <code>3210 Overvoltage &gt; 1210 В DC</code>; <code>3220 Undervoltage &lt; 461 В DC</code>; <code>2310</code> перегрузка по току; <code>2330</code> утечка на землю (200 мкс); <code>2340</code> КЗ ветви IGBT (доп. код <code>XXXY YYZZ</code>).</li>
                         </ul>
+                        </div>
                     </div>
 
-                    <div class="doc-card bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-2.5">
-                        <div class="text-xs font-extrabold text-purple-400 uppercase">Раздел 4 • 11356418-IDX &amp; 11356420-IDX</div>
-                        <h3 class="text-base font-black text-white">Карта каналов ПЛК WAGO (DP1 Узел #10) и Ex-оборудование</h3>
+                    <div class="doc-accordion bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden mb-4 shadow-sm">
+                        <button onclick="toggleDocAccordion(this)" class="w-full flex justify-between items-center p-5 text-left focus:outline-none hover:bg-slate-800/50 transition">
+                            <div>
+                                <div class="text-xs font-extrabold text-purple-400 uppercase tracking-wider mb-1">Раздел 4 • 11356418-IDX &amp; 11356420-IDX</div>
+                                <div class="text-base font-black text-white">Карта каналов ПЛК WAGO (DP1 Узел #10) и Ex-оборудование</div>
+                            </div>
+                            <span class="chevron text-slate-400 text-xl">▼</span>
+                        </button>
+                        <div class="accordion-content p-5 border-t border-slate-700 bg-slate-950/30 space-y-2.5">
                         <ul class="list-disc pl-4 text-xs text-slate-300 space-y-1 mono leading-relaxed">
                             <li><code>10DI12.0 / 12.1</code> — термореле буровых двигателей №1 / №2 (1=Норма, 0=Перегрев)</li>
                             <li><code>10DI12.2 / 12.3</code> — реле воздуха обдува PS-01 / PS-02 (1=Норма, 0=Blower Loss)</li>
@@ -966,11 +986,18 @@
                             <li><code>10DI14.3 / 14.7</code> — цепи аварийного останова E-Stop Кат. 2 / Кат. 0</li>
                             <li><code>10DQ16.0..17.6</code> — соленоиды ATOS 24 В: SOV-01 (тормоз), SOV-02/03 (PH CCW/CW), SOV-04/05 (КШЦ закр/откр), SOV-06 (TW Clamp), SOV-07/08/09 (Link Tilt), SOV-10 (Stand Jump).</li>
                         </ul>
+                        </div>
                     </div>
 
-                    <div class="doc-card bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-2.5 md:col-span-2">
-                        <div class="text-xs font-extrabold text-rose-400 uppercase">Раздел 5 • SM01053 • D811000719-PRO-001 • DS00008 • ASP00019 • 11457000-REP</div>
-                        <h3 class="text-base font-black text-white">Регламент смазки, быстросъемное уплотнение Washpipe, моменты затяжки и холод до -60 °C</h3>
+                    <div class="doc-accordion bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden mb-4 shadow-sm">
+                        <button onclick="toggleDocAccordion(this)" class="w-full flex justify-between items-center p-5 text-left focus:outline-none hover:bg-slate-800/50 transition">
+                            <div>
+                                <div class="text-xs font-extrabold text-rose-400 uppercase tracking-wider mb-1">Раздел 5 • SM01053 • D811000719-PRO-001 • DS00008 • ASP00019 • 11457000-REP</div>
+                                <div class="text-base font-black text-white">Регламент смазки, быстросъемное уплотнение Washpipe, моменты затяжки и холод до -60 °C</div>
+                            </div>
+                            <span class="chevron text-slate-400 text-xl">▼</span>
+                        </button>
+                        <div class="accordion-content p-5 border-t border-slate-700 bg-slate-950/30 space-y-2.5">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-300 pt-1">
                             <div>
                                 <div class="font-bold text-white mb-1">Быстросъемное уплотнение (7500 PSI):</div>
@@ -985,28 +1012,43 @@
                                 Винты фланцевых муфт одноразовые, смазка Molykote Gn, затяжка по кругу <b>251±7 Н·м (185±5 фут·фунт)</b>. Проволока нерж. 302/304 — не более 3 болтов одной нитью (6–12 витков/дюйм). При морозе <b>-60..-40 °C</b> (11457000-REP) опустить СВП ниже ветрозащиты с обогревом.
                             </div>
                         </div>
+                        </div>
                     </div>
 
-                    <div class="doc-card bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-2.5">
-                        <div class="text-xs font-extrabold text-amber-400 uppercase">Раздел 6 • Спецификация NOV 240776-EE • Кривая мощности и перегрузочная способность</div>
-                        <h3 class="text-base font-black text-white">Электродвигатели Reliance AC (2×400 л.с.), охлаждение и тормозная способность</h3>
+                    <div class="doc-accordion bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden mb-4 shadow-sm">
+                        <button onclick="toggleDocAccordion(this)" class="w-full flex justify-between items-center p-5 text-left focus:outline-none hover:bg-slate-800/50 transition">
+                            <div>
+                                <div class="text-xs font-extrabold text-amber-400 uppercase tracking-wider mb-1">Раздел 6 • Спецификация NOV 240776-EE • Кривая мощности и перегрузочная способность</div>
+                                <div class="text-base font-black text-white">Электродвигатели Reliance AC (2×400 л.с.), охлаждение и тормозная способность</div>
+                            </div>
+                            <span class="chevron text-slate-400 text-xl">▼</span>
+                        </button>
+                        <div class="accordion-content p-5 border-t border-slate-700 bg-slate-950/30 space-y-2.5">
                         <ul class="list-disc pl-4 text-xs text-slate-300 space-y-1 leading-relaxed">
                             <li><b>Частотный диапазон и момент двигателей:</b> входная частота <code>0–80 Гц</code> (575–600 В AC). Каждый двигатель развивает <b>1 800 фут·фунт</b> постоянного момента от <code>0 до 1 200 об/мин</code> вала мотора и постоянную мощность 400 л.с. от <code>1 200 до 2 400 об/мин</code>.</li>
                             <li><b>Перегрузка и удержание:</b> допускается длительное удержание под полным моментом при 0 об/мин (Stall) и <b>150% перегрузка в течение до 1 минуты</b>. Двойная вакуумная пропитка обмоток (класс изоляции H, датчики RTD).</li>
                             <li><b>Кривая момента на выходном валу (редуктор 10,5:1):</b> от 0 до 114 об/мин — полка <b>37 500 фут·фунт (50 843 Н·м)</b>; на максимальных оборотах <b>228 об/мин</b> момент при постоянной мощности 800 л.с. составляет <b>18 250 фут·фунт (24 743 Н·м)</b>.</li>
                             <li><b>Статический момент удержания тормозов:</b> <b>39 000 фут·фунт (52 877 Н·м)</b>. Расход воздуха каждого вентилятора обдува (Local Blower): <b>960–1 100 CFM (ст. куб. футов/мин)</b>.</li>
                         </ul>
+                        </div>
                     </div>
 
-                    <div class="doc-card bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-2.5">
-                        <div class="text-xs font-extrabold text-emerald-400 uppercase">Раздел 7 • Главы 5–8 SM00856 • Направляющая балка, каретка, S-Pipe и PH-75</div>
-                        <h3 class="text-base font-black text-white">Конструктивные допуски каретки, гусака S-Pipe и манипулятора PH-75</h3>
+                    <div class="doc-accordion bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden mb-4 shadow-sm">
+                        <button onclick="toggleDocAccordion(this)" class="w-full flex justify-between items-center p-5 text-left focus:outline-none hover:bg-slate-800/50 transition">
+                            <div>
+                                <div class="text-xs font-extrabold text-emerald-400 uppercase tracking-wider mb-1">Раздел 7 • Главы 5–8 SM00856 • Направляющая балка, каретка, S-Pipe и PH-75</div>
+                                <div class="text-base font-black text-white">Конструктивные допуски каретки, гусака S-Pipe и манипулятора PH-75</div>
+                            </div>
+                            <span class="chevron text-slate-400 text-xl">▼</span>
+                        </button>
+                        <div class="accordion-content p-5 border-t border-slate-700 bg-slate-950/30 space-y-2.5">
                         <ul class="list-disc pl-4 text-xs text-slate-300 space-y-1 leading-relaxed">
                             <li><b>Манипулятор PH-75 и вертлюжная головка (RLA):</b> диапазон наружных диаметров замков <b>3-1/8" – 8-5/8" (82,5 – 219,1 мм)</b>, бурильные трубы <b>3-1/2" – 6-5/8"</b>, момент зажима <b>75 000 фут·фунт (101 686 Н·м) при 2000 PSI</b>. Неограниченное вращение RLA на <b>360°</b>.</li>
                             <li><b>Шаровые краны КШЦ (Upper &amp; Lower IBOP):</b> резьба <b>6-5/8" API Reg RH Pin/Box</b>, предельное давление корпуса до <b>15 000 PSI (1 034 бар)</b> (рабочий тракт промывки с S-Pipe — 5 000 / 7 500 PSI).</li>
                             <li><b>Гусак (S-Pipe) и БРС:</b> верхнее соединение с грязевым шлангом — <b>4" API LPT (Female)</b> и быстроразъемное соединение <b>Fig 1002 Union</b> со съемным отводом 20°.</li>
                             <li><b>Температурный предел редуктора:</b> максимальная допустимая температура масла редуктора — <b>200 °F (93,3 °C)</b> (термореле TS-07 на входе WAGO <code>10DI12.7</code>). Грузоподъемность комплекта штропов (250 / 350 / 500 т API 8C) определяется по самому слабому звену.</li>
                         </ul>
+                        </div>
                     </div>
                 </div>
             </div>
