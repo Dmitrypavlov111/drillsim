@@ -74,7 +74,12 @@ html.dark .premium-card:hover {
 }
 .btn-premium:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    /* TASK-10: усиленное мягкое свечение (glow) главной кнопки «Запустить тренажёр» при наведении */
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.6), 0 0 34px rgba(251, 191, 36, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.btn-premium:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 .audience-card {
     cursor: pointer;
@@ -93,4 +98,79 @@ html.dark .premium-card:hover {
     inset: 0;
     background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, transparent 60%);
     pointer-events: none;
+}
+
+/* =====================================================================
+   TASK-10: Финальная полировка — микро-анимации, адаптивность (Mobile First)
+   ===================================================================== */
+
+/* Плавные переходы для ВСЕХ кнопок, ссылок скачивания и карточек меню.
+   !important нужен, чтобы перебить Tailwind-класс transition-all (transition-property),
+   который иначе обнулял бы duration, заданный здесь через transition shorthand. */
+button,
+a[href],
+.menu-nav-card,
+.premium-card,
+.audience-card {
+    transition-property: transform, box-shadow, background-color, border-color, color, opacity !important;
+    transition-duration: 0.25s !important;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+/* Промышленные кнопки пульта остаются «мгновенными» (отклик симулятора важнее полировки) */
+.ind-btn { transition-duration: 0.1s !important; }
+
+/* Карточки: гарантированное плавное приподнимание + более глубокая тень при наведении */
+.premium-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.16);
+}
+html.dark .premium-card:hover {
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7);
+}
+.audience-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.22);
+}
+html.dark .audience-card:hover {
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75);
+}
+
+/* AOS: защита от мерцания/полосы прокрутки до инициализации библиотеки */
+[data-aos] { will-change: opacity, transform; }
+body:not(.aos-ready) [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+}
+/* Если AOS не загрузился (нет сети/CDN заблокирован) — контент обязан остаться видимым */
+body.no-aos [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+/* Светлая тема: читаемость голубых подписей (ссылки скачивания Windows, S7 TD Studio) */
+body.theme-daylight .text-sky-300,
+body.theme-daylight .text-sky-400,
+body.theme-daylight .text-sky-200 { color: #0369a1 !important; }
+/* ...кроме тёмных панелей пульта и цветных плашек — там светлый текст остаётся светлым */
+body.theme-daylight .bg-slate-800 .text-sky-300,
+body.theme-daylight .bg-slate-900 .text-sky-300,
+body.theme-daylight .nov-panel .text-sky-300 { color: #7dd3fc !important; }
+/* Бирюзовые ссылки в шапке/меню на белом фоне */
+body.theme-daylight header .text-emerald-400:hover,
+body.theme-daylight #mainDropdownMenu .hover\\:text-emerald-500:hover { color: #047857 !important; }
+
+/* Mobile First (ширина iPhone 390px): сайдбар занимает 80% экрана, но не уже 288px */
+@media (max-width: 639px) {
+    #mainDropdownMenu {
+        width: min(80vw, 340px) !important;
+        max-width: 85vw !important;
+    }
+    /* Телеметрия и пульт симулятора не должны выходить за края экрана */
+    #tabView-sim { overflow-x: hidden; }
+    #tabView-sim .mono,
+    #tabView-sim table { overflow-wrap: anywhere; }
+    /* Модальные окна: компактные отступы, чтобы контент не резался */
+    #homeQuizModal > div,
+    #audienceModal > div { max-width: 100%; }
 }

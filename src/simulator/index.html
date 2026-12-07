@@ -15,6 +15,9 @@
     </script>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/design-system.css">
+    <!-- TASK-10: AOS (Animate On Scroll) — мягкое появление секций главной страницы -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
     <script src="js/api.js"></script>
 </head>
 <body class="theme-daylight min-h-screen flex flex-col overflow-x-hidden">
@@ -181,7 +184,7 @@
         <div class="max-w-6xl mx-auto px-4 py-8 sm:py-12 space-y-12">
 
             <!-- HERO -->
-            <section class="relative overflow-hidden rounded-3xl p-6 sm:p-12 premium-card">
+            <section data-aos="fade-up" class="relative overflow-hidden rounded-3xl p-6 sm:p-12 premium-card">
                 <div class="absolute top-0 right-0 -mr-32 -mt-32 w-96 h-96 bg-amber-400/20 blur-3xl rounded-full pointer-events-none"></div>
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
                     <div class="space-y-6">
@@ -222,7 +225,7 @@
             </section>
 
             <!-- ДЛЯ КОГО (С ФОТО) -->
-            <section class="space-y-6">
+            <section data-aos="fade-right" class="space-y-6">
                 <div class="text-center">
                     <h2 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Для кого этот тренажёр?</h2>
                     <p class="text-slate-500 dark:text-slate-400 mt-2">Выберите свою специальность, чтобы узнать подробности</p>
@@ -259,10 +262,10 @@
             </section>
 
             <!-- КАК ЭТО РАБОТАЕТ -->
-            <section class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-                <div class="p-6"><div class="text-4xl font-black text-amber-500 mb-2">1</div><h3 class="text-lg font-bold text-slate-900 dark:text-white">Регистрация</h3><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">1 минута, без карты</p></div>
-                <div class="p-6"><div class="text-4xl font-black text-amber-500 mb-2">2</div><h3 class="text-lg font-bold text-slate-900 dark:text-white">Тренажёр</h3><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">7 дней полного доступа</p></div>
-                <div class="p-6"><div class="text-4xl font-black text-amber-500 mb-2">3</div><h3 class="text-lg font-bold text-slate-900 dark:text-white">Сертификат</h3><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">PDF с QR-проверкой</p></div>
+            <section data-aos="fade-up" class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="p-6" data-aos="fade-up" data-aos-delay="0"><div class="text-4xl font-black text-amber-500 mb-2">1</div><h3 class="text-lg font-bold text-slate-900 dark:text-white">Регистрация</h3><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">1 минута, без карты</p></div>
+                <div class="p-6" data-aos="fade-up" data-aos-delay="150"><div class="text-4xl font-black text-amber-500 mb-2">2</div><h3 class="text-lg font-bold text-slate-900 dark:text-white">Тренажёр</h3><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">7 дней полного доступа</p></div>
+                <div class="p-6" data-aos="fade-up" data-aos-delay="300"><div class="text-4xl font-black text-amber-500 mb-2">3</div><h3 class="text-lg font-bold text-slate-900 dark:text-white">Сертификат</h3><p class="text-sm text-slate-500 dark:text-slate-400 mt-1">PDF с QR-проверкой</p></div>
             </section>
         </div>
     </div>
@@ -3499,6 +3502,34 @@
             };
             const btnQuizStart = document.getElementById('btnHomeQuizStart');
             if (btnQuizStart) btnQuizStart.addEventListener('click', () => window.startHomeQuiz());
+        })();
+    </script>
+
+    <script>
+        // =================================================================
+        // TASK-10: AOS (Animate On Scroll) — инициализация анимаций появления
+        // секций главной страницы (#tabView-home). Библиотека подключена через CDN.
+        // =================================================================
+        (function initAOS() {
+            function tryInit(retryLeft) {
+                if (typeof AOS !== 'undefined' && typeof AOS.init === 'function') {
+                    document.body.classList.add('aos-ready');
+                    AOS.init({ duration: 800, once: true });
+                    // Главная видна сразу: пересчитываем позиции после переключения вкладок
+                    document.querySelectorAll('[data-switch-tab], [data-route]').forEach(function (el) {
+                        el.addEventListener('click', function () { setTimeout(function () { AOS.refreshHard(); }, 60); });
+                    });
+                    return;
+                }
+                if (retryLeft > 0) { setTimeout(function () { tryInit(retryLeft - 1); }, 250); return; }
+                // CDN недоступен — анимации отключены, контент остаётся полностью видимым
+                document.body.classList.add('no-aos');
+            }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', function () { tryInit(16); });
+            } else {
+                tryInit(16);
+            }
         })();
     </script>
 </body>
