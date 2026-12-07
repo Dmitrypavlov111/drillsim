@@ -16,6 +16,12 @@
     <meta property="og:description" content="Онлайн-тренажер СВП TDS-11SA: пульт бурильщика, гидравлический стенд, диагностика ЧРП ABB ACS880, каталог запчастей и аттестация бригад.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ru_RU">
+    <meta property="og:image" content="https://drillsim.ru/icon-512.png">
+    <meta property="og:site_name" content="DrillSim PRO">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="DrillSim PRO — Тренажер СВП NOV TDS-11SA">
+    <meta name="twitter:description" content="Онлайн-тренажер пульта бурильщика, курсы для механиков и электриков ЧРП ABB ACS880, каталог запчастей и аттестация бригад.">
+    <meta name="twitter:image" content="https://drillsim.ru/icon-512.png">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 14h28v8H36v28h-8V22H18z' fill='%23f59e0b'/%3E%3C/svg%3E">
     <link rel="canonical" href="https://drillsim.ru/">
     <meta property="og:url" content="https://drillsim.ru/">
@@ -709,6 +715,46 @@
             #btnTrialBadge { display: none !important; }
             #mainNavHeader .lang-switch-btn { padding-left: 6px; padding-right: 6px; }
         }
+
+        /* === TASK-7: тосты вместо alert() === */
+        #toastHost { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1200; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; width: min(92vw, 480px); }
+        .ds-toast { pointer-events: auto; background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-left: 4px solid #f59e0b; font-size: 12.5px; font-weight: 700; padding: 10px 16px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.45); opacity: 0; transform: translateY(12px); transition: all .25s ease; max-width: 100%; }
+        .ds-toast.show { opacity: 1; transform: translateY(0); }
+        .ds-toast.ok { border-left-color: #10b981; }
+        .ds-toast.err { border-left-color: #f43f5e; }
+        body.theme-daylight .ds-toast { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+
+        /* === TASK-9: двухшаговый квиз на главной === */
+        #onbQuiz .onb-opt { cursor: pointer; text-align: left; background: #0f172a; border: 1.5px solid #334155; color: #e2e8f0; border-radius: 16px; padding: 12px 14px; font-size: 13px; font-weight: 800; transition: all .15s ease; display: flex; align-items: center; gap: 10px; width: 100%; }
+        #onbQuiz .onb-opt:hover { border-color: #f59e0b; transform: translateY(-1px); }
+        #onbQuiz .onb-opt.onb-active { border-color: #f59e0b; background: rgba(245,158,11,.12); color: #fcd34d; }
+        #onbQuiz .onb-step-title { font-size: 15px; font-weight: 900; color: #fff; letter-spacing: -.01em; }
+        #onbResult .onb-rec-card { background: #0f172a; border: 1.5px solid #334155; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; text-align: left; width: 100%; transition: all .15s ease; cursor: pointer; }
+        #onbResult .onb-rec-card:hover { border-color: #10b981; transform: translateY(-1px); }
+        body.theme-daylight #onbQuiz .onb-opt, body.theme-daylight #onbResult .onb-rec-card { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+        body.theme-daylight #onbQuiz .onb-opt.onb-active { background: #fef3c7; border-color: #d97706; color: #92400e; }
+        body.theme-daylight #onbQuiz .onb-step-title { color: #0f172a; }
+        @media (max-width: 640px) { #onbQuiz .onb-grid { grid-template-columns: 1fr 1fr !important; } }
+
+        /* === TASK-7/9: тосты вместо alert() === */
+        #toastHost { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 1200; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; width: min(92vw, 480px); }
+        .ds-toast { pointer-events: auto; background: #0f172a; color: #e2e8f0; border: 1px solid #334155; border-left: 4px solid #f59e0b; font-size: 12.5px; font-weight: 700; padding: 10px 16px; border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.45); opacity: 0; transform: translateY(12px); transition: all .25s ease; max-width: 100%; }
+        .ds-toast.show { opacity: 1; transform: translateY(0); }
+        .ds-toast.ok { border-left-color: #10b981; }
+        .ds-toast.err { border-left-color: #f43f5e; }
+        body.theme-daylight .ds-toast { background: #ffffff; color: #0f172a; border-color: #cbd5e1; }
+
+        /* === TASK-9: двухшаговый квиз на главной === */
+        #onbQuiz .onb-opt { cursor: pointer; text-align: left; background: #0f172a; border: 1.5px solid #334155; color: #e2e8f0; border-radius: 16px; padding: 12px 14px; font-size: 13px; font-weight: 800; transition: all .15s ease; display: flex; align-items: center; gap: 10px; width: 100%; }
+        #onbQuiz .onb-opt:hover { border-color: #f59e0b; transform: translateY(-1px); }
+        #onbQuiz .onb-opt.onb-active { border-color: #f59e0b; background: rgba(245,158,11,.12); color: #fcd34d; }
+        #onbQuiz .onb-step-title { font-size: 15px; font-weight: 900; color: #fff; letter-spacing: -.01em; }
+        #onbResult .onb-rec-card { background: #0f172a; border: 1.5px solid #334155; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; text-align: left; width: 100%; transition: all .15s ease; cursor: pointer; }
+        #onbResult .onb-rec-card:hover { border-color: #10b981; transform: translateY(-1px); }
+        body.theme-daylight #onbQuiz .onb-opt, body.theme-daylight #onbResult .onb-rec-card { background: #f8fafc; border-color: #cbd5e1; color: #0f172a; }
+        body.theme-daylight #onbQuiz .onb-opt.onb-active { background: #fef3c7; border-color: #d97706; color: #92400e; }
+        body.theme-daylight #onbQuiz .onb-step-title { color: #0f172a; }
+        @media (max-width: 640px) { #onbQuiz .onb-grid { grid-template-columns: 1fr 1fr !important; } }
     </style>
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
@@ -1098,6 +1144,42 @@
             </section>
 
             <!-- 4 ОСНОВНЫХ РАЗДЕЛА ПЛАТФОРМЫ (БЕЗ УСТАРЕВШИХ ЗАМКОВ PRO) -->
+
+            <!-- TASK-9: Двухшаговый онбординг-квиз (progressive disclosure) -->
+            <section id="onbQuiz" class="bg-slate-900 border border-amber-500/40 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
+                <div id="onbStep1">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="onb-step-title">🧭 С чего начнём? Куда готовитесь?</span>
+                        <span class="text-[10px] font-black text-slate-500 uppercase tracking-wider shrink-0">Шаг 1 из 2</span>
+                    </div>
+                    <div class="onb-grid grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <button type="button" class="onb-opt" data-onb-role="driller"><span class="text-xl">🎛</span><span>Бурильщик<br><span class="text-[10px] font-bold text-slate-400">пульт СВП, смены</span></span></button>
+                        <button type="button" class="onb-opt" data-onb-role="mechanic"><span class="text-xl">🔧</span><span>Механик СВП<br><span class="text-[10px] font-bold text-slate-400">ТО, запчасти, PH-75</span></span></button>
+                        <button type="button" class="onb-opt" data-onb-role="electrician"><span class="text-xl">⚡</span><span>Электрик ЧРП<br><span class="text-[10px] font-bold text-slate-400">ABB ACS880, коды</span></span></button>
+                        <button type="button" class="onb-opt" data-onb-role="instructor"><span class="text-xl">👨‍🏫</span><span>Инженер / УКК<br><span class="text-[10px] font-bold text-slate-400">аттестация бригад</span></span></button>
+                    </div>
+                </div>
+                <div id="onbStep2" class="hidden">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="onb-step-title" id="onbStep2Title">📊 Какой у вас сейчас уровень?</span>
+                        <span class="text-[10px] font-black text-slate-500 uppercase tracking-wider shrink-0">Шаг 2 из 2</span>
+                    </div>
+                    <div class="onb-grid grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button type="button" class="onb-opt" data-onb-level="new"><span class="text-xl">🌱</span><span>Новичок<br><span class="text-[10px] font-bold text-slate-400">первый раз за пультом</span></span></button>
+                        <button type="button" class="onb-opt" data-onb-level="work"><span class="text-xl">⚙️</span><span>Работаю, но<br><span class="text-[10px] font-bold text-slate-400">хочу уверенность и аттестацию</span></span></button>
+                        <button type="button" class="onb-opt" data-onb-level="exam"><span class="text-xl">🎯</span><span>Готовлюсь к экзамену<br><span class="text-[10px] font-bold text-slate-400">УКК / комиссия в ближайшие недели</span></span></button>
+                    </div>
+                    <button type="button" id="onbBack" class="mt-3 text-xs font-bold text-slate-400 hover:text-amber-400 transition">← Назад к выбору профессии</button>
+                </div>
+                <div id="onbResult" class="hidden">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="onb-step-title" id="onbResultTitle">✅ Ваш маршрут подготовки</span>
+                        <button type="button" id="onbReset" class="text-[10px] font-black text-slate-500 hover:text-amber-400 uppercase tracking-wider transition">Начать заново ↻</button>
+                    </div>
+                    <div id="onbRecList" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+                </div>
+            </section>
+
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <button type="button" data-route="#/courses" class="text-left bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500 rounded-2xl p-5 transition flex flex-col justify-between gap-3">
                     <div class="flex items-center justify-between">
@@ -14303,7 +14385,7 @@
                 fb.className = 'text-xs font-bold rounded-xl px-3 py-2 border text-emerald-300 bg-emerald-950/60 border-emerald-500';
             } catch (err) {
                 const body = encodeURIComponent(`Заявка на ${planLabel}\nИмя: ${name}\nКонтакт: ${contact}`);
-                fb.innerHTML = `⚠ Авто-отправка недоступна в офлайне. <a href="mailto:${SUPPORT_EMAIL}?subject=DrillSim%20PRO%2B&body=${body}" class="underline text-amber-300">Нажмите здесь, чтобы отправить через почту</a>.`;
+                fb.innerHTML = `⚠ Авто-отправка недоступна в офлайне. <a href="mailto:${encodeURIComponent(SUPPORT_EMAIL)}?subject=DrillSim%20PRO%2B&body=${body}" class="underline text-amber-300">Нажмите здесь, чтобы отправить через почту</a>.`;
                 fb.className = 'text-xs font-bold rounded-xl px-3 py-2 border text-amber-200 bg-amber-950/60 border-amber-500';
             }
         });
@@ -15830,6 +15912,135 @@
                     if (btn) btn.disabled = false;
                 }
             });
+        })();
+
+    </script>
+    <!-- ===== TASK-7/9: тосты, escapeHtml для mailto, двухшаговый онбординг-квиз ===== -->
+    <div id="toastHost" aria-live="polite"></div>
+    <script>
+        (function () {
+            'use strict';
+            /* --- Тосты: безопасная замена alert() --- */
+            window.dsToast = function (msg, type) {
+                var host = document.getElementById('toastHost');
+                if (!host) return;
+                var t = document.createElement('div');
+                t.className = 'ds-toast' + (type === 'ok' ? ' ok' : type === 'err' ? ' err' : '');
+                t.setAttribute('role', 'status');
+                t.textContent = msg;
+                host.appendChild(t);
+                requestAnimationFrame(function () { t.classList.add('show'); });
+                setTimeout(function () {
+                    t.classList.remove('show');
+                    setTimeout(function () { t.remove(); }, 300);
+                }, 4200);
+            };
+
+            /* --- XSS-защита: экранирование пользовательских данных в mailto-ссылках --- */
+            var _esc = (typeof window.escapeHtml === 'function') ? window.escapeHtml : function (v) {
+                return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+                });
+            };
+            window.escapeHtml = _esc;
+            ['supportNameInput', 'supportContactInput', 'bugCommentInput'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('input', function () {
+                    var link = document.getElementById('linkSupportMailto');
+                    if (link && link.href.indexOf('mailto:') === 0) {
+                        var parts = link.href.split('?');
+                        if (parts.length > 1) {
+                            link.href = parts[0] + '?' + parts[1].replace(/(<|>|")/g, encodeURIComponent);
+                        }
+                    }
+                });
+            });
+
+            /* --- Двухшаговый онбординг-квиз (progressive disclosure) --- */
+            var quiz = document.getElementById('onbQuiz');
+            if (quiz) {
+                var step1 = document.getElementById('onbStep1'),
+                    step2 = document.getElementById('onbStep2'),
+                    result = document.getElementById('onbResult'),
+                    recList = document.getElementById('onbRecList'),
+                    roleTitles = { driller: '🎛 Бурильщик', mechanic: '🔧 Механик СВП', electrician: '⚡ Электрик ЧРП', instructor: '👨‍🏫 Инженер / УКК' },
+                    chosenRole = null;
+
+                var RECS = {
+                    driller: {
+                        new:   [['▶ Живой пульт СВП TDS-11SA', '#/sim', 'Освойте органы управления и индикацию на интерактивном пульте'], ['🎓 Курс «Бурильщик»: глава 1', '#/courses', 'Пошаговая теория с нуля — от джойстиков до спуско-подъёма'], ['🔧 Гидравлический стенд', '#/hydraulic', 'Разберитесь в схеме манифольда перед выходом на смену']],
+                        work:  [['▶ Тренажёр с блокировками PH-75 / КШЦ', '#/sim', 'Отработайте нештатные ситуации без риска для оборудования'], ['🛠 Карты ТО и график обслуживания', '#/tools/pm', 'Сверяйте свои действия с регламентом NOV'], ['🎯 Пробный тест 20 вопросов', '#/courses', 'Проверьте пробелы перед аттестацией']],
+                        exam:  [['🎯 Итоговый экзамен бурильщика', '#/courses', '20 вопросов из реальной базы УКК с разбором по мануалу'], ['▶ Симулятор: режим Triples / Backreaming', '#/sim', 'Отработка сложных сценариев, как на комиссии'], ['📚 Документация SM00856', '#/tools/manual', 'Быстрый доступ к OEM-мануалам для аргументации ответов']]
+                    },
+                    mechanic: {
+                        new:   [['🎓 Курс «Механик СВП» с нуля', '#/courses', 'Узлы TDS-11SA: PH-75, IBOP, Saver Sub простым языком'], ['🛠 Каталог 526 запчастей', '#/tools/parts', 'Научитесь находить позиции и аналоги по шифру'], ['▶ Пульт: что видит механик', '#/sim', 'Поймите логику индикации, чтобы быстрее искать причину']],
+                        work:  [['🔩 Калькулятор моментов DS00008', '#/tools/torque', 'Точная затяжка по классу прочности и покрытию'], ['🛠 Карты ТО (PM) по наработке', '#/tools/pm', 'Ежедневные, еженедельные и капитальные регламенты'], ['🔍 Декодер отказов', '#/tools/faults', 'Алгоритмы поиска неисправностей по симптомам']],
+                        exam:  [['🎯 Экзамен механика СВП', '#/courses', 'Тест 20 вопросов + разбор каждого по мануалу'], ['⚙️ Допуски износа штанц/зазоров', '#/tools', 'Инженерные расчёты для протокола УКК'], ['📄 Шаблон ведомости аттестации', './vedomost_attestacii_tds11sa.csv', 'Скачайте форму для оформления сдачи'] ]
+                    },
+                    electrician: {
+                        new:   [['🎓 Курс «Электрик ЧРП ABB ACS880»', '#/courses', 'Структура привода, параметры и панель ASSISTANT с нуля'], ['🔍 Декодер кодов ошибок ACS880', '#/tools/faults', 'Что означает AL-arm 3 и как реагировать'], ['▶ Пульт СВП: электрическая часть', '#/sim', 'Связь цепей привода с индикацией пульта']],
+                        work:  [['💻 S7 TD Studio — диагностика ПЛК', '#/s7studio', 'Анализ проектов S7-300/400 без STEP 7'], ['🔍 Декодер кодов ACS880 + SOP', '#/tools/faults', 'Процедуры сброса и восстановления приводов'], ['📚 Тома документации (электрика)', '#/tools/manual', 'Schematics и manuals NOV Varco в одном месте']],
+                        exam:  [['🎯 Итоговый тест электрика ЧРП', '#/courses', '20 вопросов формата комиссии с объяснениями'], ['💻 S7 TD Studio: практика', '#/s7studio', 'Тренировка на реальных картах блоков CPU 315-2 DP'], ['📋 Кабинет инструктора: пересдача', '#/instructor', 'Как оформляются протоколы и пересдачи'] ]
+                    },
+                    instructor: {
+                        new:   [['👨‍🏫 Кабинет инструктора', '#/instructor', 'Загрузка шифр-кодов DS-RES и проверка протоколов бригады'], ['🎓 Программа обучения 14 модулей', '#/courses', 'Готовые маршруты для трёх профессий'], ['📄 Ведомость УКК (CSV)', './vedomost_attestacii_tds11sa.csv', 'Шаблон формы аттестации для печати']],
+                        work:  [['👨‍🏫 Разбор ошибок по вопросам', '#/instructor', 'Видно, где именно бригада теряет баллы'], ['🏢 Корпоративный доступ до 30 мест', '#/profile', 'Инвайты CORP-TDS11 для сотрудников'], ['📊 Аналитика сдачи экзаменов', '#/instructor', 'Динамика готовности смены к аттестации']],
+                        exam:  [['👨‍🏫 Провести аттестацию бригады', '#/instructor', 'Финальный контроль перед комиссией УКК'], ['🎯 Все три экзамена платформы', '#/courses', 'Единый стандарт проверки бурильщиков, механиков, электриков'], ['⭐ DrillSim PRO+ для отдела', '#/profile', 'Расширенные инструменты и OEM-документация']]
+                    }
+                };
+
+                function show(el) { [step1, step2, result].forEach(function (s) { s.classList.add('hidden'); }); el.classList.remove('hidden'); }
+
+                quiz.addEventListener('click', function (e) {
+                    var opt = e.target.closest('.onb-opt');
+                    if (opt && opt.hasAttribute('data-onb-role')) {
+                        chosenRole = opt.getAttribute('data-onb-role');
+                        document.getElementById('onbStep2Title').textContent = '📊 ' + roleTitles[chosenRole] + ' — какой у вас уровень?';
+                        show(step2);
+                        return;
+                    }
+                    if (opt && opt.hasAttribute('data-onb-level')) {
+                        var lvl = opt.getAttribute('data-onb-level');
+                        if (!chosenRole) return;
+                        var list = (RECS[chosenRole] && RECS[chosenRole][lvl]) || [];
+                        document.getElementById('onbResultTitle').textContent = '✅ Маршрут: ' + roleTitles[chosenRole] + ' • ' + ({ new: 'с нуля', work: 'практик', exam: 'перед экзаменом' }[lvl]);
+                        recList.innerHTML = '';
+                        list.forEach(function (r) {
+                            var b = document.createElement('button');
+                            b.type = 'button';
+                            b.className = 'onb-rec-card';
+                            var title = document.createElement('span');
+                            title.className = 'text-sm font-black text-white';
+                            title.textContent = r[0];
+                            var sub = document.createElement('span');
+                            sub.className = 'text-[11px] font-bold text-slate-400 leading-snug';
+                            sub.textContent = r[2];
+                            var go = document.createElement('span');
+                            go.className = 'text-[11px] font-black text-emerald-400 mt-1';
+                            go.textContent = 'Перейти →';
+                            b.appendChild(title); b.appendChild(sub); b.appendChild(go);
+                            b.addEventListener('click', function () {
+                                try { localStorage.setItem('drillsim_onboarding_role', r[1]); } catch (err) {}
+                                if (r[1].charAt(0) === '#') {
+                                    window.location.hash = r[1];
+                                    if (typeof window.switchSiteTab === 'function') {
+                                        var tab = r[1].replace('#/', '').split('/')[0];
+                                        window.switchSiteTab(tab === 'tools' && r[1] !== '#/tools' ? (r[1] === '#/tools/pm' ? 'maintenance' : r[1] === '#/tools/faults' ? 'troubleshoot' : r[1] === '#/tools/manual' ? 'docs' : 'tools') : tab, true);
+                                    }
+                                } else {
+                                    window.location.href = r[1];
+                                }
+                            });
+                            recList.appendChild(b);
+                        });
+                        show(result);
+                        return;
+                    }
+                });
+                document.getElementById('onbBack')?.addEventListener('click', function () { show(step1); });
+                document.getElementById('onbReset')?.addEventListener('click', function () { chosenRole = null; show(step1); });
+            }
         })();
     </script>
 </body>
