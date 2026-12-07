@@ -1982,10 +1982,6 @@ function applyLanguage(lang) {
     if (typeof renderStandardBoltTorqueCalc === 'function') renderStandardBoltTorqueCalc();
     if (typeof renderSimPracticeHistory === 'function') renderSimPracticeHistory();
     if (typeof window.refreshDrillSimLicenseUI === 'function') window.refreshDrillSimLicenseUI();
-    const __themeBtn = document.getElementById('btnThemeToggle');
-    if (__themeBtn) {
-        __themeBtn.title = { ru: 'Сменить тему: День / Ночь', en: 'Toggle Theme: Day / Night', az: 'Mövzunu dəyiş: Gündüz / Gecə' }[lang] || 'Theme';
-    }
     if (typeof applyRichHtmlTranslations === 'function') applyRichHtmlTranslations(lang);
     translateSubtreeDOM(document.body, lang);
 }

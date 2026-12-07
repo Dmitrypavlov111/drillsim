@@ -228,23 +228,9 @@ Object.assign(EXACT_UI_MAP.az, {"☰ Меню разделов": "☰ Bölmələ
 renderCertificateCard();
 
 // =========================================================================================
-// ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ (ДЕНЬ / НОЧЬ), ИСТОРИЯ ПРАКТИК НА ПУЛЬТЕ И ГРАФИК ТЕЛЕМЕТРИИ (30 СЕК)
+// ТЁМНАЯ ТЕМА (TASK-12: светлая тема полностью удалена) И ГРАФИК ТЕЛЕМЕТРИИ (30 СЕК)
 // =========================================================================================
-function applyThemeMode(mode) {
-    document.documentElement.classList.toggle('dark', !document.body.classList.contains('theme-daylight'));
-    const isLight = mode !== 'dark';
-    document.body.classList.toggle('theme-daylight', isLight);
-    document.documentElement.classList.toggle('dark', !isLight);
-    const iconEl = document.getElementById('lblThemeIcon');
-    if (iconEl) iconEl.textContent = isLight ? '🌙' : '☀️';
-    safeStorageSet('drillsim_theme', isLight ? 'daylight' : 'dark');
-}
-applyThemeMode(safeStorageGet('drillsim_theme') || 'daylight');
-document.getElementById('btnThemeToggle')?.addEventListener('click', () => {
-    const isCurrentlyLight = document.body.classList.contains('theme-daylight');
-    applyThemeMode(isCurrentlyLight ? 'dark' : 'daylight');
-    if (typeof audio !== 'undefined' && audio.playClick) audio.playClick(740, 0.05);
-});
+document.documentElement.classList.add('dark');
 
 // История прохождений сценариев пульта СВП
 function getSimPracticeHistory() {
@@ -306,11 +292,11 @@ setInterval(() => {
     const w = canvas.width;
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = document.body.classList.contains('theme-daylight') ? '#f8fafc' : '#0b1120';
+    ctx.fillStyle = '#0b1120';
     ctx.fillRect(0, 0, w, h);
 
     // Горизонтальная сетка
-    ctx.strokeStyle = document.body.classList.contains('theme-daylight') ? '#e2e8f0' : '#1e293b';
+    ctx.strokeStyle = '#1e293b';
     ctx.lineWidth = 1;
     [0.25, 0.5, 0.75].forEach(f => {
         ctx.beginPath();

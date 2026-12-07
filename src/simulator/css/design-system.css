@@ -8,38 +8,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
 
-/* TASK-3 BUG-2: читаемость текста на светлой теме */
-body.theme-daylight .text-slate-300 { color: #1e293b !important; }
-body.theme-daylight .text-slate-400 { color: #334155 !important; }
-body.theme-daylight .text-slate-500 { color: #475569 !important; }
-body.theme-daylight .text-slate-600 { color: #475569 !important; }
-body.theme-daylight .text-slate-700 { color: #334155 !important; }
-body.theme-daylight .text-slate-800 { color: #1e293b !important; }
-body.theme-daylight .text-slate-900 { color: #0f172a !important; }
-body.theme-daylight .nov-panel .text-slate-300,
-body.theme-daylight .nov-panel .text-slate-400,
-body.theme-daylight .nov-panel .text-slate-500 { color: inherit !important; }
-
 /* TASK-6 AUDIT: читаемость светлого текста на тёмных панелях (пульт #tabView-sim, paywall, модалки)
-   в светлой теме theme-daylight. Глобальная инвертация text-slate-* делала белый/серый текст
-   на bg-slate-800/900/950 нечитаемым (серое на сером). Возвращаем светлые оттенки внутри тёмных контейнеров. */
-body.theme-daylight .bg-slate-950 .text-slate-200,
-body.theme-daylight .bg-slate-950 .text-slate-300,
-body.theme-daylight .bg-slate-950 .text-slate-400,
-body.theme-daylight .bg-slate-900 .text-slate-200,
-body.theme-daylight .bg-slate-900 .text-slate-300,
-body.theme-daylight .bg-slate-900 .text-slate-400,
-body.theme-daylight .bg-slate-800 .text-slate-200,
-body.theme-daylight .bg-slate-800 .text-slate-300,
-body.theme-daylight .bg-slate-800 .text-slate-400,
-body.theme-daylight [class*="bg-slate-900/"] .text-slate-300,
-body.theme-daylight [class*="bg-slate-900/"] .text-slate-400,
-body.theme-daylight [class*="bg-black/"] .text-slate-300,
-body.theme-daylight [class*="bg-black/"] .text-slate-400 { color: inherit !important; }
-body.theme-daylight .bg-slate-950, body.theme-daylight .bg-slate-900, body.theme-daylight .bg-slate-800 { color: #e2e8f0; }
-body.theme-daylight .bg-slate-950 .text-white,
-body.theme-daylight .bg-slate-900 .text-white,
-body.theme-daylight .bg-slate-800 .text-white { color: #ffffff !important; }
 
 /* TASK-6 AUDIT: адаптивность — ссылки скачивания в сайдбаре не должны выходить за его ширину */
 #mainDropdownMenu a[download] { max-width: 100%; overflow-wrap: anywhere; }
@@ -148,17 +117,7 @@ body.no-aos [data-aos] {
     transition: none !important;
 }
 
-/* Светлая тема: читаемость голубых подписей (ссылки скачивания Windows, S7 TD Studio) */
-body.theme-daylight .text-sky-300,
-body.theme-daylight .text-sky-400,
-body.theme-daylight .text-sky-200 { color: #0369a1 !important; }
-/* ...кроме тёмных панелей пульта и цветных плашек — там светлый текст остаётся светлым */
-body.theme-daylight .bg-slate-800 .text-sky-300,
-body.theme-daylight .bg-slate-900 .text-sky-300,
-body.theme-daylight .nov-panel .text-sky-300 { color: #7dd3fc !important; }
 /* Бирюзовые ссылки в шапке/меню на белом фоне */
-body.theme-daylight header .text-emerald-400:hover,
-body.theme-daylight #mainDropdownMenu .hover\\:text-emerald-500:hover { color: #047857 !important; }
 
 /* Mobile First (ширина iPhone 390px): сайдбар занимает 80% экрана, но не уже 288px */
 @media (max-width: 639px) {
