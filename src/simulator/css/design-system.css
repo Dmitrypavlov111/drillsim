@@ -7,3 +7,15 @@ html.dark .menu-nav-card.tab-active { background-color: #334155; border: 2px sol
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2.5px solid #d97706; outline-offset: 2px; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
+
+/* TASK-3 BUG-2: читаемость текста на светлой теме */
+body.theme-daylight .text-slate-300 { color: #1e293b !important; }
+body.theme-daylight .text-slate-400 { color: #334155 !important; }
+body.theme-daylight .text-slate-500 { color: #475569 !important; }
+body.theme-daylight .text-slate-600 { color: #475569 !important; }
+body.theme-daylight .text-slate-700 { color: #334155 !important; }
+body.theme-daylight .text-slate-800 { color: #1e293b !important; }
+body.theme-daylight .text-slate-900 { color: #0f172a !important; }
+body.theme-daylight .nov-panel .text-slate-300,
+body.theme-daylight .nov-panel .text-slate-400,
+body.theme-daylight .nov-panel .text-slate-500 { color: inherit !important; }
