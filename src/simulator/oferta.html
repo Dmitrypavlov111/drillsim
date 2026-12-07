@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Публичный договор-оферта DrillSim PRO — условия пробного доступа 7 дней, подписки, возврата средств и привязки лицензионного ключа к HWID.">
+    <title>Договор-оферта — DrillSim PRO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+        tailwind.config = { darkMode: 'class' };
+        /* Светлая/тёмная тема: класс dark на <html>, значение запоминается в localStorage */
+        (function () {
+            try {
+                var t = localStorage.getItem('drillsim-theme');
+                if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+        function toggleTheme() {
+            var el = document.documentElement;
+            el.classList.toggle('dark');
+            try { localStorage.setItem('drillsim-theme', el.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+            var btn = document.getElementById('btnThemeToggle');
+            if (btn) btn.textContent = el.classList.contains('dark') ? '☀️ Светлая тема' : '🌙 Тёмная тема';
+        }
+    </script>
+    <link rel="stylesheet" href="css/design-system.css">
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        .legal-content h2 { scroll-margin-top: 80px; }
+        .legal-content p, .legal-content li { text-wrap: pretty; }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-200 min-h-screen antialiased">
+
+    <!-- Шапка -->
+    <header class="sticky top-0 z-30 bg-white/80 dark:bg-slate-900/80 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <a href="index.html" class="flex items-center gap-2 font-black text-slate-900 dark:text-white no-underline">
+                <span class="text-xl">🛢️</span> DrillSim&nbsp;<span class="text-amber-500">PRO</span>
+            </a>
+            <div class="flex items-center gap-2">
+                <button id="btnThemeToggle" type="button" onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">🌙 Тёмная тема</button>
+                <a href="index.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-amber-300 hover:bg-slate-800 dark:bg-amber-500 dark:text-slate-900 dark:hover:bg-amber-400 no-underline transition">← В тренажер</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 py-8 sm:py-10">
+
+        <!-- Карточка с текстом оферты -->
+        <article class="premium-card rounded-2xl p-6 sm:p-10 legal-content">
+            <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-1">Публичный договор-оферта</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">DrillSim PRO — образовательный тренажер СВП NOV Varco TDS-11SA • Сайт: <strong>drillsim.ru</strong> • Редакция от 07.12.2026</p>
+
+            <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300 mb-6">
+                Настоящий документ является официальным публичным предложением (публичной офертой) правообладателя программного продукта
+                <strong>DrillSim PRO</strong> (далее — «Исполнитель», «Правообладатель») заключить с любым дееспособным физическим лицом
+                (далее — «Пользователь») договор об оказании возмездных услуг по предоставлению доступа к веб-платформе и десктопному/мобильному
+                симулятору. В соответствии с п. 2 ст. 437 ГК РФ данный документ не является договором между конкретными сторонами и адресован
+                неопределённому кругу лиц.
+            </p>
+
+            <h2 id="p1" class="text-lg font-extrabold text-slate-900 dark:text-white mt-8 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2">1. Предмет договора</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                <li>Исполнитель предоставляет Пользователю временный неисключительный доступ (лицензию) к интерактивному тренажеру буровой установки СВП NOV Varco TDS-11SA, учебным материалам, системе экзаменации и ведомостям УКК.</li>
+                <li>Доступ предоставляется исключительно в образовательных целях. Продукт не является технической документацией производителя и не заменяет официальную подготовку к аттестации.</li>
+                <li>Права на использование тренажера являются персональными и передаются конкретному Пользователю, а не организации, если иное прямо не оформлен отдельным договором.</li>
+            </ul>
+
+            <h2 id="p2" class="text-lg font-extrabold text-slate-900 dark:text-white mt-8 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2">2. Пробный период — 7 дней</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                <li>Каждому новому Пользователю предоставляется <strong>бесплатный пробный доступ сроком 7 (семь) календарных дней</strong> с момента активации лицензионного ключа.</li>
+                <li>Пробный период доступен <strong>однократно</strong> на одно устройство (один HWID) и одну контактную почту. Обход ограничения путём переустановки, смены HWID или повторной регистрации запрещён.</li>
+                <li>По истечении 7 дней доступ к платным модулям блокируется до оплаты подписки. Неиспользованные дни пробного периода не переносятся и не компенсируются.</li>
+                <li>Пробный доступ не требует привязки банковской карты и автоматически не продлевается в платную подписку.</li>
+            </ul>
+
+            <h2 id="p3" class="text-lg font-extrabold text-slate-900 dark:text-white mt-8 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2">3. Лицензионный ключ и привязка к HWID</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                <li>Доступ к платным функциям осуществляется по персональному лицензионному ключу, который при первой активации <strong>привязывается к аппаратному идентификатору устройства (HWID)</strong>.</li>
+                <li>Один ключ действует одновременно только на одном устройстве. Ключ не является оборотоспособным: его передача, продажа или публичное распространение запрещены.</li>
+                <li>При замене компьютера, переустановке ОС или существенной смене аппаратной конфигурации HWID меняется, и активация на новом устройстве требует процедуры восстановления ключа.</li>
+                <li>Для переноса лицензии на новое устройство Пользователь использует страницу <a href="restore-key.html" class="text-amber-600 dark:text-amber-400 font-bold underline hover:no-underline">«Восстановление ключа»</a> или обращается в поддержку <strong>support@drillsim.ru</strong>, указав email, старый и новый HWID. После подтверждения личности Исполнитель отвязывает ключ от старого HWID и позволяет активировать его на новом устройстве.</li>
+                <li>Злонамеренная подмена HWID, использование чужих ключей или средств обхода защиты является основанием для немедленного отзыва лицензии без возврата уплаченных средств.</li>
+            </ul>
+
+            <h2 id="p4" class="text-lg font-extrabold text-slate-900 dark:text-white mt-8 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2">4. Стоимость подписки и порядок оплаты</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                <li>Стоимость и сроки подписки определяются тарифами, опубликованными на сайте drillsim.ru, и указаны в заказе (счёте). Цены указаны в рублях с учётом НДС либо без него в зависимости от применяемого налогового режима Исполнителя.</li>
+                <li>Оплата производится онлайн через платёжные сервисы или по выставленному счёту. Обязательство Пользователя по оплате считается исполненным с момента зачисления средств на расчётный счёт Исполнителя.</li>
+                <li>Факт оплаты означает полное согласие Пользователя с условиями настоящей оферты (ст. 438 ГК РФ — акцепт).</li>
+            </ul>
+
+            <h2 id="p5" class="text-lg font-extrabold text-slate-900 dark:text-white mt-8 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2">5. Возврат денежных средств</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                <li>Услуги считаются оказанными с момента выдачи (активации) лицензионного ключа. Возврат средств возможен в порядке, предусмотренном Законом РФ «О защите прав потребителей» и ст. 32 ГК РФ (возврат за вычетом фактически понесённых расходов).</li>
+                <li><strong>Возврат в течение 14 дней</strong> с момента оплаты запрашивается письмом на support@drillsim.ru с указанием email, номера заказа и причины возврата. Отзыв лицензии при возврате выполняется в тот же день.</li>
+                <li><strong>Возврат не производится</strong>, если: (а) с момента оплаты прошло более 14 дней и услуга оказана надлежащим образом; (б) доступ утерян по вине Пользователя (утрата ключа, форматирование диска без отвязки HWID); (в) лицензия отозвана за нарушение п. 3 настоящей оферты.</li>
+                <li>Технические сбои, подтверждённые Исполнителем и не устранённые в течение 5 рабочих дней, являются основанием для пропорционального возврата средств за неиспользованный период подписки.</li>
+                <li>Средства возвращаются тем же способом, которым была произведена оплата, в срок до 10 рабочих дней с даты одобрения заявки.</li>
+            </ul>
+
+            <h2 id="p6" class="text-lg font-extrabold text-slate-900 dark:text-white mt-8 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2">6. Права и обязанности сторон</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                <li>Исполнитель обязуется обеспечивать работоспособность тренажера, исправлять критические ошибки и хранить персональные данные в соответствии с Политикой конфиденциальности и 152-ФЗ.</li>
+                <li>Пользователь обязуется использовать продукт добросовестно, не извлекать исходный код, не применять средства обхода HWID-защиты, не публиковать экзаменационные материалы и ключи в открытом доступе.</li>
+                <li>Исполнитель вправе временно приостанавливать доступ для проведения технических работ, заблаговременно уведомляя Пользователей на сайте.</li>
+            </ul>
+
+            <h2 id="p7" class="text-lg font-extrabold text-slate-900 dark:text-white mt-8 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2">7. Отказ от ответственности</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                <li>DrillSim PRO предоставляется «как есть» в части, не противоречащей законодательству РФ. Исполнитель не несёт ответственности за действия Пользователя на реальной буровой установке, выполненные на основании навыков, полученных в симуляторе.</li>
+                <li>Исполнитель не гарантирует полную идентичность симуляции с конкретным объектом эксплуатации; тренажер носит обучающий характер.</li>
+            </ul>
+
+            <h2 id="p8" class="text-lg font-extrabold text-slate-900 dark:text-white mt-8 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2">8. Изменение оферты и реквизиты</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                <li>Исполнитель вправе изменять условия оферты в одностороннем порядке с публикацией новой редакции на этой странице. Действующая редакция определяется датой, указанной в начале документа.</li>
+                <li>Все споры решаются путём переговоров; претензии направляются на <strong>support@drillsim.ru</strong>. Срок ответа на претензию — 15 календарных дней.</li>
+                <li>Сопутствующие документы: <a href="../../privacy.html" class="text-amber-600 dark:text-amber-400 font-bold underline hover:no-underline">Политика конфиденциальности</a>.</li>
+            </ul>
+
+            <div class="mt-8 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 p-4 text-sm text-amber-800 dark:text-amber-300">
+                ⚖️ Акцепруя настоящую оферту (путём регистрации, активации ключа или оплаты), Пользователь подтверждает, что полностью ознакомлен с условиями пробного периода (7 дней), правилами возврата средств и порядком привязки лицензии к HWID.
+            </div>
+        </article>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-6 text-xs">
+            <a href="index.html" class="px-4 py-2 rounded-xl font-bold bg-slate-900 text-amber-300 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 no-underline transition">← Вернуться в DrillSim PRO</a>
+            <a href="restore-key.html" class="px-4 py-2 rounded-xl font-bold btn-premium no-underline text-slate-900">🔑 Восстановить ключ</a>
+        </div>
+    </main>
+
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-6 px-4 text-xs text-slate-500 dark:text-slate-400 mt-6">
+        <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div>© 2026 DrillSim PRO • support@drillsim.ru</div>
+            <div class="flex gap-3">
+                <a href="oferta.html" class="underline hover:text-slate-900 dark:hover:text-white">Оферта</a>
+                <a href="../../privacy.html" class="underline hover:text-slate-900 dark:hover:text-white">Конфиденциальность</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
