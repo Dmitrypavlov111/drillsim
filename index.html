@@ -768,6 +768,23 @@
         ym(114419214, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true, trackHash:true});
     </script>
     <!-- /Yandex.Metrika counter -->
+<style id="ux-clarity-css">
+/* === UX-CLARITY: постоянная панель разделов, читаемость, доступность === */
+#uxQuickNav{border-top:1px solid rgba(148,163,184,.18);background:#0b1220}
+#uxQuickNav .ux-qn-inner{display:flex;gap:6px;overflow-x:auto;padding:6px 12px;max-width:1400px;margin:0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#uxQuickNav .ux-qn-inner::-webkit-scrollbar{display:none}
+.ux-nav-item{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;min-height:36px;border-radius:10px;font:700 13px/1.1 Inter,system-ui,sans-serif;color:#cbd5e1;background:transparent;border:1px solid transparent;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+.ux-nav-item:hover{background:rgba(148,163,184,.16);color:#fff}
+.ux-nav-item.ux-active{background:#f59e0b;border-color:#f59e0b;color:#0f172a}
+body.theme-daylight #uxQuickNav{background:#fff;border-top-color:#e2e8f0}
+body.theme-daylight .ux-nav-item{color:#334155}
+body.theme-daylight .ux-nav-item:hover{background:#f1f5f9;color:#0f172a}
+body.theme-daylight .ux-nav-item.ux-active{background:#f59e0b;border-color:#f59e0b;color:#0f172a}
+@media(max-width:767px){.ux-nav-item{padding:6px 10px;font-size:12px;min-height:34px}}
+.site-view:not(#tabView-sim) [class*="text-[9px]"],.site-view:not(#tabView-sim) [class*="text-[10px]"]{font-size:11px!important}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+#modalRegister{z-index:60}
+</style>
 </head>
 <body class="theme-daylight min-h-screen flex flex-col overflow-x-hidden">
     <noscript><div><img src="https://mc.yandex.ru/watch/114419214" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -16043,5 +16060,53 @@
             }
         })();
     </script>
+<script id="ux-clarity-js">
+/* UX-CLARITY: панель разделов + автокоррекция контраста текста */
+(function(){'use strict';
+if(window.__uxClarity)return;window.__uxClarity=1;
+var ITEMS=[['home','🏠',{ru:'Главная',en:'Home',az:'Ana səhifə'}],['sim','🎛',{ru:'Тренажёр',en:'Simulator',az:'Trenajor'}],['courses','🎓',{ru:'Обучение',en:'Training',az:'Təlim'}],['tools','🛠',{ru:'Справочник',en:'Reference',az:'Məlumat kitabı'}],['docs','📚',{ru:'Документация',en:'Docs',az:'Sənədlər'}],['troubleshoot','🔍',{ru:'Поиск отказов',en:'Troubleshooting',az:'Nasazlıq axtarışı'}],['hydraulic','🔧',{ru:'Гидростенд',en:'Hydraulics',az:'Hidrostend'}],['s7studio','💻',{ru:'S7 Studio',en:'S7 Studio',az:'S7 Studio'}],['instructor','👨‍🏫',{ru:'Инструктор',en:'Instructor',az:'Təlimatçı'}],['profile','👤',{ru:'Кабинет',en:'Profile',az:'Kabinet'}]];
+function lang(){try{var l=localStorage.getItem('drillsim_lang')||'ru';return /^(ru|en|az)$/.test(l)?l:'ru'}catch(e){return 'ru'}}
+function srcBtn(t){return document.querySelector('[data-switch-tab="'+t+'"]')}
+function activeTab(){var v=document.querySelector('.site-view:not(.hidden)');if(!v)return null;var t=v.id.replace('tabView-','');return t==='maintenance'?'tools':t}
+function relabel(){var l=lang();document.querySelectorAll('.ux-nav-item').forEach(function(b){var it=ITEMS.filter(function(x){return x[0]===b.getAttribute('data-ux-tab')})[0];if(it)b.querySelector('.ux-lbl').textContent=it[2][l]})}
+function sync(){var t=activeTab(),inner=document.querySelector('#uxQuickNav .ux-qn-inner');document.querySelectorAll('.ux-nav-item').forEach(function(b){var on=b.getAttribute('data-ux-tab')===t;b.classList.toggle('ux-active',on);if(on){b.setAttribute('aria-current','page');if(inner){var l=b.offsetLeft-inner.offsetLeft;if(l<inner.scrollLeft||l+b.offsetWidth>inner.scrollLeft+inner.clientWidth)inner.scrollLeft=Math.max(0,l-40)}}else b.removeAttribute('aria-current')})}
+function build(){var nav=document.getElementById('mainNavHeader');if(!nav||document.getElementById('uxQuickNav'))return;
+ var bar=document.createElement('div');bar.id='uxQuickNav';bar.setAttribute('role','navigation');bar.setAttribute('aria-label','Разделы сайта');
+ var inner=document.createElement('div');inner.className='ux-qn-inner';
+ ITEMS.forEach(function(it){if(!srcBtn(it[0]))return;var b=document.createElement('button');b.type='button';b.className='ux-nav-item';b.setAttribute('data-ux-tab',it[0]);
+  b.innerHTML='<span aria-hidden="true">'+it[1]+'</span><span class="ux-lbl"></span>';
+  b.addEventListener('click',function(){var s=srcBtn(it[0]);if(s)s.click();setTimeout(function(){var dd=document.getElementById('mainDropdownMenu'),c=document.getElementById('btnCloseMainMenu');if(dd&&c&&!dd.classList.contains('hidden'))c.click();sync()},0);try{window.scrollTo(0,0)}catch(e){}});
+  inner.appendChild(b)});
+ bar.appendChild(inner);var dd=document.getElementById('mainDropdownMenu');if(dd&&dd.parentNode===nav)nav.insertBefore(bar,dd);else nav.appendChild(bar);
+ relabel();sync()}
+/* --- контраст --- */
+function parse(c){var m=String(c).match(/[\d.]+/g);return m?m.map(Number):[0,0,0,0]}
+function lum(c){function f(x){x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)}return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])}
+function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function bgOf(e,cache){if(!e||e.nodeType!==1)return [255,255,255];if(cache.has(e))return cache.get(e);var s=getComputedStyle(e),r;
+ if(s.backgroundImage&&s.backgroundImage!=='none')r=null;else{var c=parse(s.backgroundColor),a=c.length>3?c[3]:1;if(a>=.99)r=c.slice(0,3);else{var p=bgOf(e.parentElement,cache);r=p===null?null:(a<=0?p:p.map(function(v,k){return v*(1-a)+c[k]*a}))}}
+ cache.set(e,r);return r}
+function fixContrast(){var cache=new Map(),els=document.querySelectorAll('.site-view:not(.hidden):not(#tabView-sim) *'),n=0;
+ for(var i=0;i<els.length&&n<2500;i++){var e=els[i];if(e.hasAttribute('data-ux-c')||e.tagName==='OPTION'||e.namespaceURI!=='http://www.w3.org/1999/xhtml')continue;
+  var has=false;for(var k=0;k<e.childNodes.length;k++){var t=e.childNodes[k];if(t.nodeType===3&&t.textContent.trim()){has=true;break}}
+  if(!has||!e.getClientRects().length)continue;n++;
+  var bg=bgOf(e,cache);if(!bg)continue;var fc=parse(getComputedStyle(e).color),a=fc.length>3?fc[3]:1,c=fc.slice(0,3),fg=c.map(function(v,k){return v*a+bg[k]*(1-a)});
+  if(ratio(fg,bg)>=3.5)continue;var dark=lum(bg)>.35,ok=false;c=fg;
+  for(var j=0;j<28;j++){c=c.map(function(v){return dark?v*.85:v+(255-v)*.18});if(ratio(c,bg)>=4.6){ok=true;break}}
+  if(!ok)c=dark?[15,23,42]:[248,250,252];
+  e.__uxOrig=[e.style.getPropertyValue('color'),e.style.getPropertyPriority('color')];
+  e.style.setProperty('color','rgb('+c.map(Math.round).join(',')+')','important');e.setAttribute('data-ux-c','1')}}
+function clearFix(){document.querySelectorAll('[data-ux-c]').forEach(function(e){var o=e.__uxOrig||['',''];if(o[0])e.style.setProperty('color',o[0],o[1]);else e.style.removeProperty('color');e.removeAttribute('data-ux-c')})}
+var tm=null;function schedule(d){clearTimeout(tm);tm=setTimeout(function(){try{fixContrast()}catch(e){}},d||220)}
+function init(){try{build();
+ var mo=new MutationObserver(function(){sync();schedule(220)});document.querySelectorAll('.site-view').forEach(function(v){mo.observe(v,{attributes:true,attributeFilter:['class']})});
+ var light=document.body.classList.contains('theme-daylight');
+ new MutationObserver(function(){var l=document.body.classList.contains('theme-daylight');if(l!==light){light=l;clearFix();schedule(450)}}).observe(document.body,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('click',function(ev){if(ev.target&&ev.target.closest&&ev.target.closest('[data-lang-switch]'))setTimeout(relabel,60);schedule(260)},true);
+ document.addEventListener('input',function(){schedule(450)},true);
+ schedule(300);setTimeout(function(){sync();schedule(10)},1500);setTimeout(function(){schedule(10)},4000)}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 </body>
 </html>
