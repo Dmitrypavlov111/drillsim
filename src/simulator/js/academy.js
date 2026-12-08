@@ -30,7 +30,8 @@ function renderCoursesCatalog() {
                     </span>
                 </div>
                 <h3 class="text-base font-bold text-white leading-snug">${item.title}</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p>
+                <button type="button" class="text-xs text-amber-400 hover:text-amber-300 mt-2 font-bold" onclick="this.nextElementSibling.classList.toggle('hidden')">Подробнее ▼</button>
+                <div class="course-desc hidden mt-2"><p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p></div>
                 <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-semibold text-slate-300">
                     <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">📖 Теория (${item.pages})</span>
                     <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">${item.track === 'driller' ? '🎛 Практика на пульте' : '🛠 Стенд наладки узла'}</span>
