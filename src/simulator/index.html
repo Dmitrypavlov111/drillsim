@@ -3617,8 +3617,8 @@
         document.getElementById('examStartModal').classList.replace('hidden', 'flex');
         document.getElementById('btnConfirmStartExam').onclick = () => {
             document.getElementById('examStartModal').classList.replace('flex', 'hidden');
-            // Передаем роль в тестовый движок (пока просто логируем)
-            console.log('Запуск теста для:', role);
+            // TASK-22: передаем роль в тестовый движок
+            if (window.startExamEngine) window.startExamEngine(role);
         };
     };
 </script>
@@ -3635,5 +3635,29 @@
         </div>
     </div>
 </div>
+
+<!-- TASK-22: Модалка прохождения теста -->
+<div id="examQuestionModal" class="fixed inset-0 bg-slate-950/95 hidden items-center justify-center z-[160] p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-xl w-full p-8 relative">
+        <div class="flex justify-between items-center mb-6">
+            <span class="text-sm font-bold text-slate-400">Вопрос <span id="examCurrentNum">1</span> из <span id="examTotalNum">5</span></span>
+        </div>
+        <h3 id="examQuestionText" class="text-xl font-bold text-white mb-6"></h3>
+        <div id="examOptionsList" class="space-y-3"></div>
+    </div>
+</div>
+
+<!-- TASK-22: Модалка провала -->
+<div id="examFailModal" class="fixed inset-0 bg-slate-950/90 hidden items-center justify-center z-[160] p-4">
+    <div class="bg-slate-900 border-2 border-red-500 rounded-3xl max-w-md w-full p-8 text-center">
+        <div class="text-5xl mb-4">❌</div>
+        <h2 class="text-2xl font-black text-white mb-2">Экзамен не сдан</h2>
+        <p class="text-slate-300 mb-6">Вы ответили правильно на <span id="examFailScore"></span>. Нужно минимум 80%.</p>
+        <button onclick="document.getElementById('examFailModal').classList.replace('flex', 'hidden')" class="bg-slate-800 text-white font-bold py-3 px-6 rounded-xl">Попробовать снова</button>
+    </div>
+</div>
+
+<!-- TASK-22: движок прохождения теста -->
+<script src="js/exams-engine.js"></script>
 </body>
 </html>
