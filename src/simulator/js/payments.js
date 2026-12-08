@@ -333,7 +333,9 @@ function updateSiteAccessUI() {
 
     const roleNames = { driller: 'Бурильщик', mechanic: 'Механик СВП', electrician: 'Энергетик ЧРП', instructor: 'Инструктор УКК' };
     document.getElementById('profUserTitle').textContent = `${siteState.userInfo.fio} (${roleNames[siteState.userInfo.role] || 'Специалист'}) • ${escHtml(siteState.userInfo.company)}`;
-    document.getElementById('certDisplayName').textContent = siteState.userInfo.fio;
+    // TASK-24: id поля имени в сертификате — certStudentName (fallback на старый certDisplayName)
+    const certNameEl = document.getElementById('certStudentName') || document.getElementById('certDisplayName');
+    if (certNameEl) certNameEl.textContent = siteState.userInfo.fio;
     const totalStdMods = academyModules.filter(m => !m.id.startsWith('exam_') && m.id !== 'master_exam').length || 14;
     document.getElementById('lblCompletedCount').textContent = `${siteState.completedCourses.length} / ${totalStdMods}`;
     document.getElementById('profCoursesDone').textContent = `${siteState.completedCourses.length} / ${totalStdMods}`;

@@ -32,7 +32,8 @@
             const titleMain = document.getElementById('certTitleMain')?.textContent || 'УЧЕБНЫЙ СЕРТИФИКАТ О ПРОХОЖДЕНИИ КУРСА';
             const roleBadge = document.getElementById('certRoleBadge')?.textContent || 'Специалист СВП TDS-11SA';
             const introLine = document.getElementById('certIntroLine')?.textContent || 'Настоящим подтверждается, что специалист';
-            const fio = document.getElementById('certDisplayName')?.textContent || siteState.userInfo.fio || 'Специалист СВП';
+            // TASK-24: id поля имени в сертификате — certStudentName (fallback на старый certDisplayName)
+            const fio = (document.getElementById('certStudentName') || document.getElementById('certDisplayName'))?.textContent || siteState.userInfo.fio || 'Специалист СВП';
             const comp = document.getElementById('certCompanyLine')?.textContent || `Организация: ${siteState.userInfo.company || '—'}`;
             const desc = document.getElementById('certProgramDesc')?.textContent || '';
             const scoreLine = document.getElementById('certExamScoreLine')?.textContent || '';

@@ -418,7 +418,9 @@ syncProfileInputsFromState();
 
 document.getElementById('certNameInput')?.addEventListener('input', (e) => {
     const val = e.target.value.trim() || siteState.userInfo.fio || 'Специалист СВП';
-    document.getElementById('certDisplayName').textContent = val;
+    // TASK-24: id поля имени в сертификате — certStudentName (fallback на старый certDisplayName)
+    const nameEl = document.getElementById('certStudentName') || document.getElementById('certDisplayName');
+    if (nameEl) nameEl.textContent = val;
 });
 document.getElementById('profCompanyInput')?.addEventListener('input', (e) => {
     const val = e.target.value.trim() || siteState.userInfo.company || 'Самостоятельная подготовка';
