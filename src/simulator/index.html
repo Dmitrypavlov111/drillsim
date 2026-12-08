@@ -16,6 +16,7 @@
     </script>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/ux.css">
     <!-- TASK-10: AOS (Animate On Scroll) — мягкое появление секций главной страницы -->
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
@@ -123,7 +124,14 @@
                         <span class="text-xs sm:text-sm">DRILLSIM</span>
                         <span class="text-xs flex items-center gap-1"><span>☰ Меню</span><span id="mainMenuChevron" class="text-[10px]">▼</span></span>
                     </button>
-                    <span id="lblCurrentSectionBreadcrumb" class="hidden lg:inline-flex text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl">🏠 Главная</span>
+                    <span id="lblCurrentSectionBreadcrumb" class="hidden 2xl:inline-flex text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-xl">🏠 Главная</span>
+                </div>
+                <div id="uxTopNav" class="ux-topnav" role="navigation" aria-label="Основные разделы">
+                    <button type="button" data-ux-tab="home" class="ux-topnav__item">🏠 Главная</button>
+                    <button type="button" data-ux-tab="sim" class="ux-topnav__item">🎛 Тренажёр</button>
+                    <button type="button" data-ux-tab="courses" class="ux-topnav__item">🎓 Обучение</button>
+                    <button type="button" data-ux-tab="tools" class="ux-topnav__item">🛠 Справочник</button>
+                    <button type="button" data-ux-tab="instructor" class="ux-topnav__item">👨‍🏫 Инструктор</button>
                 </div>
                 <div class="flex items-center gap-2">
                     <!-- TASK-12: кнопка переключения темы удалена — сайт строго тёмный -->
@@ -3087,9 +3095,6 @@
         }
     }
     </script>
-    <script src="js/license-system.js"></script>
-    <script src="js/i18n-final-patch.js"></script>
-    <script src="js/cookie-consent.js"></script>
     <script src="js/key-order-form.js"></script>
 
     <!-- Модальное окно установки PWA-приложения (Android / iPhone / ПК) -->
@@ -3689,5 +3694,6 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
 </div>
 
+<script src="js/ux-nav.js"></script>
 </body>
 </html>
