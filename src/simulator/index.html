@@ -1414,12 +1414,15 @@
                             <span id="certRoleBadge" class="inline-block text-xs sm:text-sm font-black px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/60"></span>
                         </div>
                         <div id="certIntroLine" class="text-xs sm:text-sm text-slate-200 font-medium">Настоящим подтверждается, что специалист</div>
-                        <div class="text-xl sm:text-3xl font-black text-white underline decoration-amber-400 decoration-2 underline-offset-8 py-1" id="certDisplayName">Демо-пользователь</div>
+                        <!-- TASK-24: динамические поля сертификата (id для JS-заполнения) -->
+                        <div class="text-xl sm:text-3xl font-black text-white underline decoration-amber-400 decoration-2 underline-offset-8 py-1" id="certStudentName">Демо-пользователь</div>
+                        <div><span id="certProfession" class="inline-block text-xs sm:text-sm font-black px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/60">Бурильщик СВП</span></div>
+                        <ul id="certModulesList" class="text-xs sm:text-sm text-slate-100 leading-relaxed max-w-2xl mx-auto font-medium pt-1 list-disc pl-5 text-left space-y-1"></ul>
                         <div id="certCompanyLine" class="text-xs font-bold text-slate-300">Подразделение: Demo Drilling Co. • Top Drive Dept</div>
                         <div id="certProgramDesc" class="text-xs sm:text-sm text-slate-100 leading-relaxed max-w-2xl mx-auto font-medium pt-1"></div>
                         <div id="certExamScoreLine" class="text-xs sm:text-sm font-extrabold text-emerald-400 bg-slate-900/90 border border-slate-800 rounded-xl py-2 px-3 inline-block"></div>
                         <div class="pt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 text-xs text-slate-200">
-                            <div><span id="certDateLbl" class="text-slate-400">Дата выдачи:</span> <span id="certIssueDate" class="text-white font-bold">18.11.2026</span></div>
+                            <div><span id="certDateLbl" class="text-slate-400">Дата выдачи:</span> <span id="certIssueDate" class="text-white font-bold">18.11.2026</span> <span id="certDate" class="text-white font-bold"></span></div>
                             <div id="certLockNote" class="text-amber-300 font-bold">Учебный сертификат (не является документом о квалификации)</div>
                             <div class="font-bold text-cyan-300">drillsim.ru</div>
                         </div>
@@ -3136,6 +3139,37 @@
     <script src="js/plans-ui.js"></script>
     <script src="js/reference.js"></script>
     <script src="js/cert-and-theme.js"></script>
+    <script>
+    // TASK-24: Динамическое заполнение сертификата (имя, профессия, дата, модули)
+    const certName = document.getElementById('certStudentName');
+    if (certName) {
+        // Берем имя из профиля (если есть), иначе "Выпускник"
+        const userName = localStorage.getItem('drillsim_user_name') || 'Выпускник DrillSim';
+        certName.textContent = userName;
+
+        // Подтягиваем профессию (по умолчанию Бурильщик)
+        const userRole = localStorage.getItem('drillsim_passed_role') || 'Бурильщик СВП';
+        document.getElementById('certProfession').textContent = userRole;
+
+        document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
+
+        // Генерируем список модулей (имитация пройденных курсов)
+        const modulesList = document.getElementById('certModulesList');
+        if (modulesList) {
+            modulesList.innerHTML = '';
+            const modules = [
+                'Теория: Устройство СВП и пульта управления',
+                'Практика: Наращивание и отворот колонны',
+                'Практика: Работа с КШЦ и Stand Jump'
+            ];
+            modules.forEach(m => {
+                const li = document.createElement('li');
+                li.textContent = m;
+                modulesList.appendChild(li);
+            });
+        }
+    }
+    </script>
     <script src="js/license-system.js"></script>
     <script src="js/i18n-final-patch.js"></script>
     <script src="js/cookie-consent.js"></script>
@@ -3620,6 +3654,21 @@
             // TASK-22: передаем роль в тестовый движок
             if (window.startExamEngine) window.startExamEngine(role);
         };
+    };
+
+    // TASK-22/TASK-24: хук успешной сдачи экзамена (вызывается из js/exams-engine.js через window.finishExam)
+    window.finishExam = function(result) {
+        const role = result && result.role;
+        if (role && window.ExamsData && window.ExamsData[role]) {
+            // В момент успешной сдачи экзамена сохраняем профессию
+            localStorage.setItem('drillsim_passed_role', window.ExamsData[role].title);
+        }
+        // Сохраняем имя пользователя для динамического сертификата
+        const nameInput = document.getElementById('certNameInput');
+        const userName = (nameInput && nameInput.value.trim())
+            || (typeof siteState !== 'undefined' && siteState.userInfo && siteState.userInfo.fio)
+            || localStorage.getItem('drillsim_user_name');
+        if (userName) localStorage.setItem('drillsim_user_name', userName);
     };
 </script>
 
