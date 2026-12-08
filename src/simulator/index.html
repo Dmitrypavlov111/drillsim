@@ -3688,6 +3688,7 @@
 <!-- TASK-22: Модалка прохождения теста -->
 <div id="examQuestionModal" class="fixed inset-0 bg-slate-950/95 hidden items-center justify-center z-[160] p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-xl w-full p-8 relative">
+        <button id="btnCloseExam" type="button" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
         <div class="flex justify-between items-center mb-6">
             <span class="text-sm font-bold text-slate-400">Вопрос <span id="examCurrentNum">1</span> из <span id="examTotalNum">5</span></span>
         </div>
@@ -3696,12 +3697,22 @@
     </div>
 </div>
 
+<!-- TASK-26: Модалка успеха -->
+<div id="examSuccessModal" class="fixed inset-0 bg-slate-950/90 hidden items-center justify-center z-[160] p-4">
+    <div class="bg-slate-900 border-2 border-emerald-500 rounded-3xl max-w-md w-full p-8 text-center">
+        <div class="text-5xl mb-4">🎓</div>
+        <h2 class="text-2xl font-black text-white mb-2">Аттестация пройдена</h2>
+        <p class="text-slate-300 mb-6">Вы успешно прошли аттестацию по специальности <b id="examSuccessRole">Бурильщик СВП</b>.<br>Ваш результат: <b id="examSuccessScore" class="text-emerald-400">0 из 0</b>.<br>Ваш сертификат разблокирован в личном кабинете.</p>
+        <button onclick="document.getElementById('examSuccessModal').classList.replace('flex', 'hidden')" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-6 rounded-xl">Отлично</button>
+    </div>
+</div>
+
 <!-- TASK-22: Модалка провала -->
 <div id="examFailModal" class="fixed inset-0 bg-slate-950/90 hidden items-center justify-center z-[160] p-4">
     <div class="bg-slate-900 border-2 border-red-500 rounded-3xl max-w-md w-full p-8 text-center">
         <div class="text-5xl mb-4">❌</div>
         <h2 class="text-2xl font-black text-white mb-2">Экзамен не сдан</h2>
-        <p class="text-slate-300 mb-6">Вы ответили правильно на <span id="examFailScore"></span>. Нужно минимум 80%.</p>
+        <p class="text-slate-300 mb-6">Вы ответили правильно на <b id="examFailScore" class="text-red-400">0 из 0</b>.<br>Нужно минимум 80% правильных ответов.</p>
         <button onclick="document.getElementById('examFailModal').classList.replace('flex', 'hidden')" class="bg-slate-800 text-white font-bold py-3 px-6 rounded-xl">Попробовать снова</button>
     </div>
 </div>
