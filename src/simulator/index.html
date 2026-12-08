@@ -1029,6 +1029,13 @@
     <div id="tabView-courses" class="site-view hidden flex-1">
         <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
 
+            <!-- TASK-27: ТАБЫ ПЕРЕКЛЮЧЕНИЯ ПРОФЕССИЙ -->
+            <div class="flex flex-wrap gap-2 mb-6 justify-center" id="courseTabs">
+                <button data-filter="driller" class="course-tab-btn px-6 py-2 rounded-xl font-bold bg-amber-500 text-slate-950 transition">🛢 Бурильщик</button>
+                <button data-filter="mechanic" class="course-tab-btn px-6 py-2 rounded-xl font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🔧 Механик</button>
+                <button data-filter="electrician" class="course-tab-btn px-6 py-2 rounded-xl font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">⚡ Электрик</button>
+            </div>
+
             <!-- TASK-21: ЦЕНТР АТТЕСТАЦИИ ПО ПРОФЕССИЯМ -->
             <div class="mb-8">
                 <h2 class="text-2xl font-black text-white mb-4">🎓 Центр аттестации</h2>
@@ -3719,5 +3726,46 @@
 
 <!-- TASK-22: движок прохождения теста -->
 <script src="js/exams-engine.js"></script>
+
+<script>
+// TASK-27: фильтрация курсов по профессиям + компактные карточки
+document.addEventListener('DOMContentLoaded', () => {
+    const tabs = document.querySelectorAll('.course-tab-btn');
+    // Карточки центра аттестации (в index.html) + карточки каталога курсов (генерируются в academy.js)
+    const getCards = () => Array.from(document.querySelectorAll('.premium-card')).concat(
+        Array.from(document.querySelectorAll('#coursesCatalogGrid > div'))
+    );
+
+    function filterCourses(filter) {
+        tabs.forEach(t => {
+            if (t.dataset.filter === filter) {
+                t.className = 'course-tab-btn px-6 py-2 rounded-xl font-bold bg-amber-500 text-slate-950 transition';
+            } else {
+                t.className = 'course-tab-btn px-6 py-2 rounded-xl font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+            }
+        });
+
+        getCards().forEach(card => {
+            const text = card.textContent.toLowerCase();
+            if (filter === 'driller' && (text.includes('бурильщик') || text.includes('д-'))) {
+                card.style.display = 'flex';
+            } else if (filter === 'mechanic' && (text.includes('механик') || text.includes('м-'))) {
+                card.style.display = 'flex';
+            } else if (filter === 'electrician' && (text.includes('электрик') || text.includes('э-'))) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => filterCourses(tab.dataset.filter));
+    });
+
+    // Показываем Бурильщика по умолчанию
+    filterCourses('driller');
+});
+</script>
 </body>
 </html>
