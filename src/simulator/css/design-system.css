@@ -154,3 +154,10 @@ body.no-aos [data-aos] {
     from { opacity: 0; transform: translateY(-5px); }
     to { opacity: 1; transform: translateY(0); }
 }
+
+@media print {
+    body * { visibility: hidden; }
+    #certificateBox, #certificateBox * { visibility: visible; }
+    #certificateBox { position: absolute; left: 0; top: 0; width: 100%; border: none !important; box-shadow: none !important; }
+    #certLockOverlay, #certActionButtons { display: none !important; }
+}

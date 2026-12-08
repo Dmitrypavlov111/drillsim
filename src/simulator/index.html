@@ -1366,7 +1366,7 @@
                 </div>
 
                 <!-- ПРАВАЯ КОЛОНКА (7): ИМЕННОЙ СЕРТИФИКАТ И АКТИВНЫЕ КНОПКИ ПЕЧАТИ И СКАЧИВАНИЯ PNG -->
-                <div class="lg:col-span-7 bg-slate-900 border border-slate-700 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
+                <div id="certificateBox" class="relative lg:col-span-7 bg-slate-900 border border-slate-700 rounded-3xl p-5 sm:p-6 space-y-4 shadow-xl">
                     <div class="no-print-on-cert flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
                         <div>
                             <div class="text-[11px] font-extrabold text-amber-400 uppercase tracking-wider">Именной документ о прохождении курса</div>
@@ -1377,7 +1377,7 @@
                             <button id="btnDownloadCertPng" type="button" class="hidden bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs px-3.5 py-2.5 rounded-xl shadow-lg transition items-center gap-1.5">
                                 📥 Скачать PNG
                             </button>
-                            <button id="btnPrintCert" type="button" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs px-3.5 py-2.5 rounded-xl shadow-lg transition flex items-center gap-1.5">
+                            <button id="btnPrintCertTop" type="button" class="hidden bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs px-3.5 py-2.5 rounded-xl shadow-lg transition items-center gap-1.5">
                                 🖨 Печать (А4)
                             </button>
                         </div>
@@ -1404,6 +1404,19 @@
                             <div id="certLockNote" class="text-amber-300 font-bold">Учебный сертификат (не является документом о квалификации)</div>
                             <div class="font-bold text-cyan-300">drillsim.ru</div>
                         </div>
+                    </div>
+
+                    <!-- Плашка блокировки -->
+                    <div id="certLockOverlay" class="absolute inset-0 bg-slate-900/90 backdrop-blur-sm flex flex-col items-center justify-center rounded-3xl z-10 transition-opacity">
+                        <div class="text-5xl mb-4">🔒</div>
+                        <h3 class="text-xl font-black text-white mb-2">Сертификат заблокирован</h3>
+                        <p class="text-sm text-slate-400 text-center px-4 mb-4">Сдайте итоговый экзамен по профессии, чтобы получить сертификат.</p>
+                        <button type="button" data-route="#/courses" class="btn-premium px-6 py-2 rounded-xl text-sm font-bold">Перейти к курсам</button>
+                    </div>
+
+                    <!-- Кнопки управления (скрыты, пока не сдан экзамен) -->
+                    <div id="certActionButtons" class="hidden absolute -bottom-16 left-0 right-0 flex justify-center gap-4">
+                        <button id="btnPrintCert" class="btn-premium px-6 py-3 rounded-xl font-bold text-sm">🖨 Скачать PDF</button>
                     </div>
                 </div>
             </div>
@@ -3590,5 +3603,30 @@
         <p class="text-xs text-slate-400 mt-4 text-center">При первом запуске активируется 7-дневный триал.</p>
     </div>
 </div>
+    <script>
+    // TASK-18: Логика блокировки сертификата и печати после сдачи итогового экзамена
+    document.addEventListener('DOMContentLoaded', () => {
+        const isPassed = localStorage.getItem('drillsim_exam_passed') === 'true';
+        const overlay = document.getElementById('certLockOverlay');
+        const actionBtns = document.getElementById('certActionButtons');
+        const topPrintBtn = document.getElementById('btnPrintCertTop');
+        const topPngBtn = document.getElementById('btnDownloadCertPng');
+
+        if (isPassed && overlay && actionBtns) {
+            overlay.style.display = 'none';
+            actionBtns.classList.remove('hidden');
+            if (topPrintBtn) topPrintBtn.classList.replace('hidden', 'flex');
+            if (topPngBtn) topPngBtn.classList.replace('hidden', 'flex');
+        }
+
+        // Кнопка печати (сохранения в PDF)
+        const printBtn = document.getElementById('btnPrintCert');
+        if (printBtn) {
+            printBtn.addEventListener('click', () => {
+                window.print();
+            });
+        }
+    });
+    </script>
 </body>
 </html>
