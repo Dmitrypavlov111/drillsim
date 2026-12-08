@@ -241,11 +241,11 @@
                 </div>
                 <div class="premium-card p-6 rounded-3xl flex flex-col justify-between border-2 border-amber-500 shadow-[0_0_30px_rgba(245,158,11,0.2)]">
                     <div><h3 class="text-lg font-black text-white">PRO Месяц</h3><p class="text-sm text-slate-400 mt-2">Всё включено: тренажер, скачивание программ, мануалы, сертификат.</p></div>
-                    <div><div class="text-2xl font-black text-amber-400 mt-4">990 ₽</div><button class="btn-premium mt-4 w-full font-bold py-3 rounded-xl">Оформить</button></div>
+                    <div><div class="text-2xl font-black text-amber-400 mt-4">990 ₽</div><button type="button" onclick="dsOpenCheckout()" class="btn-premium mt-4 w-full font-bold py-3 rounded-xl">Оформить</button></div>
                 </div>
                 <div class="premium-card p-6 rounded-3xl flex flex-col justify-between border border-slate-700">
                     <div><h3 class="text-lg font-black text-white">PRO Год</h3><p class="text-sm text-slate-400 mt-2">Всё включено на 365 дней. Выгода 17%.</p></div>
-                    <div><div class="text-2xl font-black text-amber-400 mt-4">9 900 ₽</div><button class="mt-4 w-full bg-amber-500/20 text-amber-400 font-bold py-3 rounded-xl">Оформить</button></div>
+                    <div><div class="text-2xl font-black text-amber-400 mt-4">9 900 ₽</div><button type="button" onclick="dsOpenCheckout()" class="mt-4 w-full bg-amber-500/20 text-amber-400 font-bold py-3 rounded-xl">Оформить</button></div>
                 </div>
             </div>
         </section>
@@ -3410,6 +3410,7 @@
             }
 
             function answerQuiz(value) {
+                if (!QUIZ_STEPS[quizStep]) return; // защита от повторного клика после завершения квиза
                 quizAnswers[QUIZ_STEPS[quizStep].q] = value;
                 quizStep++;
                 if (quizStep < QUIZ_STEPS.length) {
@@ -3650,7 +3651,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="text-2xl font-black text-white mt-2">0 ₽</div>
                     <ul class="text-sm text-slate-400 mt-4 space-y-2"><li>✅ Веб-тренажер (7 дней)</li><li>✅ Базовый курс</li></ul>
                 </div>
-                <button class="mt-6 w-full bg-slate-800 text-white font-bold py-2 rounded-xl">Попробовать</button>
+                <button type="button" onclick="document.getElementById('pricingModal').classList.replace('flex','hidden'); window.location.hash='#/sim'" class="mt-6 w-full bg-slate-800 text-white font-bold py-2 rounded-xl">Попробовать</button>
             </div>
             <div class="premium-card p-6 rounded-2xl border-2 border-amber-500 shadow-[0_0_20px_rgba(245,158,11,0.15)] flex flex-col justify-between relative">
                 <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-slate-950 text-xs font-black px-3 py-1 rounded-full">Рекомендуем</div>
@@ -3659,7 +3660,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="text-2xl font-black text-amber-400 mt-2">990 ₽</div>
                     <ul class="text-sm text-slate-300 mt-4 space-y-2"><li>✅ Всё из Старт</li><li>✅ Безлимитный тренажер</li><li>✅ Скачивание APK/EXE</li><li>✅ Гидростенд и S7</li></ul>
                 </div>
-                <button class="mt-6 w-full btn-premium font-black py-2 rounded-xl">Оформить</button>
+                <button type="button" onclick="dsOpenCheckout()" class="mt-6 w-full btn-premium font-black py-2 rounded-xl">Оформить</button>
             </div>
             <div class="premium-card p-6 rounded-2xl border border-slate-700 flex flex-col justify-between">
                 <div>
@@ -3667,7 +3668,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="text-2xl font-black text-white mt-2">9 900 ₽</div>
                     <ul class="text-sm text-slate-400 mt-4 space-y-2"><li>✅ Всё из PRO Месяц</li><li>✅ Выгода 17%</li><li>✅ Приоритетная поддержка</li></ul>
                 </div>
-                <button class="mt-6 w-full bg-amber-500/20 text-amber-400 font-bold py-2 rounded-xl border border-amber-500/50">Оформить</button>
+                <button type="button" onclick="dsOpenCheckout()" class="mt-6 w-full bg-amber-500/20 text-amber-400 font-bold py-2 rounded-xl border border-amber-500/50">Оформить</button>
             </div>
         </div>
     </div>
@@ -3695,5 +3696,14 @@ document.addEventListener('DOMContentLoaded', () => {
 </div>
 
 <script src="js/ux-nav.js"></script>
+<script>
+// Кнопки «Оформить» в блоках тарифов: закрывают окно тарифов и открывают существующее окно оформления PRO
+function dsOpenCheckout() {
+    var p = document.getElementById('pricingModal');
+    if (p) p.classList.replace('flex', 'hidden');
+    var m = document.getElementById('modalUpgradePro');
+    if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+}
+</script>
 </body>
 </html>
