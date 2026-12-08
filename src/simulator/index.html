@@ -1407,6 +1407,27 @@
                     </div>
                 </div>
             </div>
+
+            <!-- TASK-17: Шаблон сертификата с логотипом компании -->
+            <div class="mt-8 premium-card rounded-3xl p-8 border-4 border-amber-500 max-w-3xl mx-auto relative overflow-hidden" id="certificateBox">
+                <div class="text-center space-y-4">
+                    <img id="certCompanyLogo" src="" class="hidden h-16 mx-auto object-contain mb-4" alt="Логотип компании">
+                    <div class="text-xs font-black uppercase tracking-widest text-amber-500">DrillSim PRO • Официальный сертификат</div>
+                    <h2 class="text-3xl font-black text-white">СЕРТИФИКАТ</h2>
+                    <p class="text-sm text-slate-400">Настоящим подтверждается, что</p>
+                    <div class="text-2xl font-black text-white border-b border-slate-700 pb-2" id="certStudentName">ФИО Ученика</div>
+                    <p class="text-sm text-slate-400">успешно прошёл обучение по профессии</p>
+                    <div class="text-xl font-bold text-amber-400" id="certProfession">Бурильщик СВП</div>
+                    <div class="bg-slate-950/50 p-4 rounded-xl text-left border border-slate-800 my-4">
+                        <div class="text-xs font-bold text-slate-400 uppercase mb-2">Пройденные модули:</div>
+                        <ul id="certModulesList" class="text-sm text-slate-300 list-disc pl-5 space-y-1"></ul>
+                    </div>
+                    <div class="flex justify-between items-end pt-8 text-xs text-slate-500">
+                        <div>Дата: <span id="certDate"></span></div>
+                        <div>Подпись: _________________</div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -2087,6 +2108,20 @@
          ========================================================================================= -->
     <div id="tabView-instructor" class="site-view hidden flex-1">
         <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+            <!-- TASK-17: Панель загрузки логотипа компании -->
+            <div class="premium-card rounded-2xl p-6 mb-6 flex items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-lg font-black text-white">Логотип компании</h3>
+                    <p class="text-sm text-slate-400">Он появится на сертификатах всех ваших учеников.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <img id="instructorLogoPreview" src="" class="hidden h-12 object-contain bg-slate-800 p-1 rounded border border-slate-700">
+                    <label class="btn-premium font-bold px-4 py-2 rounded-xl cursor-pointer text-sm">
+                        Загрузить
+                        <input type="file" id="logoUploadInput" accept="image/*" class="hidden">
+                    </label>
+                </div>
+            </div>
             <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-2.5">
                 <button type="button" data-route="#/home" class="text-xs font-black text-amber-400 hover:text-amber-300 flex items-center gap-1.5 transition">
                     ← На главную страницу
@@ -3571,6 +3606,49 @@
             accordion.classList.toggle('active');
         }
     };
+</script>
+<script>
+// TASK-17: Сертификат и логотип компании (localStorage)
+document.addEventListener('DOMContentLoaded', () => {
+    // Логика загрузки логотипа
+    const logoInput = document.getElementById('logoUploadInput');
+    if (logoInput) {
+        logoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    localStorage.setItem('drillsim_company_logo', event.target.result);
+                    updateLogos();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+
+    function updateLogos() {
+        const savedLogo = localStorage.getItem('drillsim_company_logo');
+        const certLogo = document.getElementById('certCompanyLogo');
+        const preview = document.getElementById('instructorLogoPreview');
+        if (savedLogo) {
+            if (certLogo) { certLogo.src = savedLogo; certLogo.classList.remove('hidden'); }
+            if (preview) { preview.src = savedLogo; preview.classList.remove('hidden'); }
+        }
+    }
+    updateLogos();
+
+    // Заполнение сертификата (демо-данные, позже подтянем из базы)
+    const certName = document.getElementById('certStudentName');
+    if (certName) {
+        certName.textContent = localStorage.getItem('drillsim_user_name') || 'Иванов Иван';
+        document.getElementById('certProfession').textContent = 'Бурильщик СВП';
+        document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
+        const modulesList = document.getElementById('certModulesList');
+        ['Модуль 1: Пульт и КШЦ', 'Модуль 2: Наращивание', 'Модуль 3: ГНВП'].forEach(m => {
+            const li = document.createElement('li'); li.textContent = m; modulesList.appendChild(li);
+        });
+    }
+});
 </script>
 </body>
 </html>
