@@ -1029,6 +1029,25 @@
     <div id="tabView-courses" class="site-view hidden flex-1">
         <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
 
+            <!-- TASK-21: ЦЕНТР АТТЕСТАЦИИ ПО ПРОФЕССИЯМ -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-black text-white mb-4">🎓 Центр аттестации</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="premium-card p-5 rounded-2xl flex flex-col justify-between">
+                        <div><div class="text-3xl mb-2">🛢</div><h3 class="text-lg font-bold text-white">Бурильщик</h3><p class="text-xs text-slate-400 mt-1">Пульт, КШЦ, тормоза</p></div>
+                        <button onclick="startExam('driller')" class="mt-4 btn-premium py-2 rounded-xl text-sm font-bold">Начать тест</button>
+                    </div>
+                    <div class="premium-card p-5 rounded-2xl flex flex-col justify-between">
+                        <div><div class="text-3xl mb-2">🔧</div><h3 class="text-lg font-bold text-white">Механик СВП</h3><p class="text-xs text-slate-400 mt-1">Гидравлика, клапаны, масло</p></div>
+                        <button onclick="startExam('mechanic')" class="mt-4 btn-premium py-2 rounded-xl text-sm font-bold">Начать тест</button>
+                    </div>
+                    <div class="premium-card p-5 rounded-2xl flex flex-col justify-between">
+                        <div><div class="text-3xl mb-2">⚡</div><h3 class="text-lg font-bold text-white">Электрик ЧРП</h3><p class="text-xs text-slate-400 mt-1">ABB ACS880, ПЛК WAGO</p></div>
+                        <button onclick="startExam('electrician')" class="mt-4 btn-premium py-2 rounded-xl text-sm font-bold">Начать тест</button>
+                    </div>
+                </div>
+            </div>
+
             <!-- РЕЖИМ КАТАЛОГА ПРОФЕССИЙ И МОДУЛЕЙ -->
             <div id="academyCatalogView" class="space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-2.5">
@@ -3588,6 +3607,32 @@
             </a>
         </div>
         <p class="text-xs text-slate-400 mt-4 text-center">При первом запуске активируется 7-дневный триал.</p>
+    </div>
+</div>
+<script src="js/exams-data.js"></script>
+<script>
+    window.startExam = function(role) {
+        if (!window.ExamsData || !window.ExamsData[role]) return;
+        document.getElementById('examStartTitle').textContent = window.ExamsData[role].title;
+        document.getElementById('examStartModal').classList.replace('hidden', 'flex');
+        document.getElementById('btnConfirmStartExam').onclick = () => {
+            document.getElementById('examStartModal').classList.replace('flex', 'hidden');
+            // Передаем роль в тестовый движок (пока просто логируем)
+            console.log('Запуск теста для:', role);
+        };
+    };
+</script>
+
+<!-- Модалка старта экзамена -->
+<div id="examStartModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md hidden items-center justify-center z-[150] p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-8 text-center">
+        <div class="text-5xl mb-4">📝</div>
+        <h2 class="text-2xl font-black text-white mb-2">Аттестация</h2>
+        <p class="text-slate-300 mb-6">Вы готовы начать экзамен по специальности <br><b id="examStartTitle" class="text-amber-400 text-lg"></b>?</p>
+        <div class="flex flex-col gap-3">
+            <button id="btnConfirmStartExam" class="btn-premium font-black py-3 rounded-xl">Начать тест</button>
+            <button onclick="document.getElementById('examStartModal').classList.replace('flex', 'hidden')" class="bg-slate-800 text-white font-bold py-3 rounded-xl">Отмена</button>
+        </div>
     </div>
 </div>
 </body>
