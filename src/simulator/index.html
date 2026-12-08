@@ -1029,6 +1029,25 @@
     <div id="tabView-courses" class="site-view hidden flex-1">
         <div class="max-w-6xl mx-auto px-4 py-8 space-y-6">
 
+            <!-- TASK-21: ЦЕНТР АТТЕСТАЦИИ ПО ПРОФЕССИЯМ -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-black text-white mb-4">🎓 Центр аттестации</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="premium-card p-5 rounded-2xl flex flex-col justify-between">
+                        <div><div class="text-3xl mb-2">🛢</div><h3 class="text-lg font-bold text-white">Бурильщик</h3><p class="text-xs text-slate-400 mt-1">Пульт, КШЦ, тормоза</p></div>
+                        <button onclick="startExam('driller')" class="mt-4 btn-premium py-2 rounded-xl text-sm font-bold">Начать тест</button>
+                    </div>
+                    <div class="premium-card p-5 rounded-2xl flex flex-col justify-between">
+                        <div><div class="text-3xl mb-2">🔧</div><h3 class="text-lg font-bold text-white">Механик СВП</h3><p class="text-xs text-slate-400 mt-1">Гидравлика, клапаны, масло</p></div>
+                        <button onclick="startExam('mechanic')" class="mt-4 btn-premium py-2 rounded-xl text-sm font-bold">Начать тест</button>
+                    </div>
+                    <div class="premium-card p-5 rounded-2xl flex flex-col justify-between">
+                        <div><div class="text-3xl mb-2">⚡</div><h3 class="text-lg font-bold text-white">Электрик ЧРП</h3><p class="text-xs text-slate-400 mt-1">ABB ACS880, ПЛК WAGO</p></div>
+                        <button onclick="startExam('electrician')" class="mt-4 btn-premium py-2 rounded-xl text-sm font-bold">Начать тест</button>
+                    </div>
+                </div>
+            </div>
+
             <!-- РЕЖИМ КАТАЛОГА ПРОФЕССИЙ И МОДУЛЕЙ -->
             <div id="academyCatalogView" class="space-y-6">
                 <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-2.5">
@@ -2303,10 +2322,67 @@
                 <div id="instDetailQuestionsList" class="space-y-3 max-h-[520px] overflow-y-auto pr-1"></div>
             </div>
 
-            <div class="text-center mt-6">
-                <button type="button" onclick="document.getElementById('instructorHelpModal').classList.replace('hidden', 'flex')" class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-6 py-3 rounded-xl transition">
-                    ❓ Как отправить курс стажёру?
-                </button>
+            <!-- БЛОК ДИСТАНЦИОННОЙ ОТПРАВКИ ССЫЛКИ БРИГАДЕ И ИМПОРТА ПРОТОКОЛОВ С ТЕЛЕФОНОВ -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-7 bg-slate-900/70 rounded-3xl p-5 space-y-4">
+                    <div>
+                        <div class="text-[10px] font-extrabold text-amber-400 uppercase">📲 Дистанционное обучение и тестирование без ключей</div>
+                        <h3 class="text-base font-black text-white mt-0.5">Как отправить курс и экзамен сотрудникам на вахту (за 3 шага)</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                            Вам не нужно раздавать сложные ключи каждому человеку — достаточно отправить прямую ссылку на сайт в рабочий чат бригады (WhatsApp, Telegram или по почте):
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-slate-950/80 rounded-2xl p-3.5 space-y-1">
+                            <div class="text-amber-400 font-black">Шаг 1. Отправьте ссылку</div>
+                            <p class="text-slate-300 text-[11px] leading-snug">Скопируйте ссылку <b>https://drillsim.ru</b> кнопкой ниже и перешлите её бурильщикам, механикам и электрикам.</p>
+                        </div>
+                        <div class="bg-slate-950/80 rounded-2xl p-3.5 space-y-1">
+                            <div class="text-emerald-400 font-black">Шаг 2. Теория → Стенд → Тест</div>
+                            <p class="text-slate-300 text-[11px] leading-snug">Сотрудник вводит свои ФИО, изучает теорию по своей профессии, проходит стенд и сдаёт экзамен (20 вопросов).</p>
+                        </div>
+                        <div class="bg-slate-950/80 rounded-2xl p-3.5 space-y-1">
+                            <div class="text-cyan-400 font-black">Шаг 3. Получите код DS-RES</div>
+                            <p class="text-slate-300 text-[11px] leading-snug">После сдачи сотрудник копирует шифр-код <b>DS-RES-...</b> и присылает вам — вставьте его справа для разбора ответов.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                        <button type="button" onclick="if(typeof shareSiteLink==='function')shareSiteLink()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl shadow transition flex items-center gap-1.5">
+                            🔗 Скопировать / отправить ссылку https://drillsim.ru
+                        </button>
+                        <button type="button" data-route="#/courses" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs px-3.5 py-2.5 rounded-xl transition">
+                            🎓 Перейти к программам обучения
+                        </button>
+                    </div>
+
+                    <details class="text-xs text-slate-400 pt-1">
+                        <summary class="cursor-pointer hover:text-slate-200 font-semibold select-none">Дополнительно: ролевые коды быстрого назначения для B2B-бригад</summary>
+                        <div class="mt-3 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] text-slate-400">Необязательные коды быстрого выбора профиля:</span>
+                                <button id="btnInstGenNewKeyBatch" type="button" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 font-bold text-[11px] px-2.5 py-1 rounded-lg transition">+ Добавить код</button>
+                            </div>
+                            <div id="instCompanyKeysTable" class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs mono"></div>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="lg:col-span-5 bg-slate-900/70 rounded-3xl p-5 space-y-3.5">
+                    <div>
+                        <div class="text-[10px] font-extrabold text-emerald-400 uppercase">📲 Удаленный сбор результатов с вахты</div>
+                        <h3 class="text-base font-black text-white">Импорт шифр-кода протокола сдачи</h3>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                            Если сотрудник сдавал экзамен на своем телефоне или домашнем ПК, он копирует полученный <b>Шифр-код протокола (DS-RES-...)</b> и присылает вам в мессенджер. Вставьте его ниже — и весь билет с ответами появится в вашей ведомости:
+                        </p>
+                    </div>
+                    <textarea id="instImportTokenInput" rows="2" placeholder="Вставьте шифр-код протокола сотрудника: DS-RES-..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-2.5 text-xs mono text-emerald-300 focus:outline-none focus:border-emerald-400"></textarea>
+                    <button id="btnInstImportToken" type="button" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs py-2.5 px-4 rounded-xl shadow transition">
+                        📥 Загрузить протокол сотрудника в ведомость
+                    </button>
+                    <div id="instImportTokenMsg" class="hidden text-xs font-bold"></div>
+                </div>
             </div>
 
             </div> <!-- Конец #instructorUnlockedContainer -->
@@ -3533,28 +3609,29 @@
         <p class="text-xs text-slate-400 mt-4 text-center">При первом запуске активируется 7-дневный триал.</p>
     </div>
 </div>
+<script src="js/exams-data.js"></script>
+<script>
+    window.startExam = function(role) {
+        if (!window.ExamsData || !window.ExamsData[role]) return;
+        document.getElementById('examStartTitle').textContent = window.ExamsData[role].title;
+        document.getElementById('examStartModal').classList.replace('hidden', 'flex');
+        document.getElementById('btnConfirmStartExam').onclick = () => {
+            document.getElementById('examStartModal').classList.replace('flex', 'hidden');
+            // Передаем роль в тестовый движок (пока просто логируем)
+            console.log('Запуск теста для:', role);
+        };
+    };
+</script>
 
-<!-- Модалка помощи инструктору -->
-<div id="instructorHelpModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center z-[100] p-4">
-    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full p-6 relative max-h-[90vh] overflow-y-auto">
-        <button onclick="document.getElementById('instructorHelpModal').classList.replace('flex', 'hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
-        <h3 class="text-xl font-black text-white mb-4">Как отправить курс стажёру</h3>
-        <div class="space-y-4 text-slate-300 text-sm">
-            <p class="text-[11px] font-extrabold text-amber-400 uppercase">📲 Дистанционное обучение и тестирование без ключей</p>
-            <p>Вам не нужно раздавать сложные ключи. Достаточно отправить ссылку на сайт: <b>https://drillsim.ru</b></p>
-            <ul class="list-disc pl-5 space-y-2">
-                <li><b>Шаг 1:</b> Отправьте ссылку стажёру (WhatsApp, Telegram).</li>
-                <li><b>Шаг 2:</b> Стажёр вводит ФИО, учится и сдаёт экзамен.</li>
-                <li><b>Шаг 3:</b> Стажёр присылает вам шифр-код (DS-RES-...). Вставьте его в поле «Импорт шифр-кода» ниже.</li>
-            </ul>
-            <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-4 text-xs space-y-2">
-                <div class="text-amber-400 font-black">Шаг 1. Отправьте ссылку</div>
-                <p class="text-slate-300 leading-snug">Скопируйте ссылку <b>https://drillsim.ru</b> и перешлите её бурильщикам, механикам и электрикам в рабочий чат бригады (WhatsApp, Telegram или по почте).</p>
-                <div class="text-emerald-400 font-black pt-1">Шаг 2. Теория → Стенд → Тест</div>
-                <p class="text-slate-300 leading-snug">Сотрудник вводит свои ФИО, изучает теорию по своей профессии, проходит стенд и сдаёт экзамен (20 вопросов).</p>
-                <div class="text-cyan-400 font-black pt-1">Шаг 3. Получите код DS-RES</div>
-                <p class="text-slate-300 leading-snug">После сдачи сотрудник копирует шифр-код <b>DS-RES-...</b> и присылает вам — вставьте его в поле «Импорт шифр-кода протокола сдачи» в Кабинете инструктора, и весь билет с ответами появится в вашей ведомости.</p>
-            </div>
+<!-- Модалка старта экзамена -->
+<div id="examStartModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md hidden items-center justify-center z-[150] p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-8 text-center">
+        <div class="text-5xl mb-4">📝</div>
+        <h2 class="text-2xl font-black text-white mb-2">Аттестация</h2>
+        <p class="text-slate-300 mb-6">Вы готовы начать экзамен по специальности <br><b id="examStartTitle" class="text-amber-400 text-lg"></b>?</p>
+        <div class="flex flex-col gap-3">
+            <button id="btnConfirmStartExam" class="btn-premium font-black py-3 rounded-xl">Начать тест</button>
+            <button onclick="document.getElementById('examStartModal').classList.replace('flex', 'hidden')" class="bg-slate-800 text-white font-bold py-3 rounded-xl">Отмена</button>
         </div>
     </div>
 </div>
