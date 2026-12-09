@@ -1050,228 +1050,60 @@
          ВКЛАДКА 0: ГЛАВНАЯ ВИТРИНА САЙТА (О ПЛАТФОРМЕ)
          ========================================================================================= -->
     <div id="tabView-home" class="site-view flex-1">
-        <div class="max-w-6xl mx-auto px-4 py-6 sm:py-10 space-y-7">
+        <div class="max-w-6xl mx-auto px-4 py-12 space-y-16">
+            
+            <!-- HERO -->
+            <section class="text-center space-y-6 pt-8">
+                <h1 class="text-4xl sm:text-6xl font-black text-white leading-tight">
+                    Отработайте пульт СВП<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-orange-500">NOV TDS-11SA</span> до смены
+                </h1>
+                <p class="text-lg text-slate-400 max-w-2xl mx-auto">Интерактивный тренажер, гидростенд и среда S7 в одном месте.</p>
+                <button type="button" data-route="#/sim" class="btn-premium font-black text-lg px-10 py-4 rounded-2xl">▶ Начать бесплатно</button>
+            </section>
 
-            <!-- ГЛАВНЫЙ ЭКРАН (HERO): ЧЕТКОЕ ОБЕЩАНИЕ, 1 ГЛАВНАЯ КНОПКА И ПРЕВЬЮ ПУЛЬТА -->
-            <section class="bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-sm">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <div class="lg:col-span-7 space-y-4">
-                        <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold px-3 py-1 rounded-full">
-                            ⏳ 7 дней бесплатно • Полный доступ, далее по подписке
-                        </div>
-                        <h1 class="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
-                            Отработайте пульт СВП <span class="text-amber-400">NOV TDS-11SA</span> до выхода на смену
-                        </h1>
-                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
-                            Интерактивный тренажёр пульта бурильщика Gen-2, курсы для бурильщиков, механиков и электриков ЧРП ABB ACS880, а также база на 526 запчастей и калькулятор моментов затяжки.
-                        </p>
-
-                        <!-- Одна главная целевая кнопка -->
-                        <div class="flex flex-wrap items-center gap-3 pt-1">
-                            <button type="button" data-route="#/sim" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-md transition flex items-center gap-2">
-                                ▶ Запустить тренажёр СВП
-                            </button>
-                            <button type="button" data-route="#/courses" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-xs sm:text-sm px-5 py-3.5 rounded-2xl transition">
-                                Выбрать курс по профессии
-                            </button>
-                        </div>
-
-                        <!-- Прямое скачивание автономного приложения DrillSim PRO (Android + Windows) -->
-                        <div class="flex flex-wrap items-center gap-2 pt-1">
-                            <a href="https://drillsim.ru/DrillSim_PRO.apk" download="DrillSim_PRO.apk" class="inline-flex items-center gap-1.5 bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/50 text-emerald-300 font-extrabold text-xs px-3.5 py-2 rounded-xl transition">
-                                <span>📱 Скачать DrillSim PRO на телефон (Android, 1.9 МБ)</span>
-                            </a>
-                            <a href="https://drillsim.ru/DrillSim_PRO.exe" download="DrillSim_PRO.exe" class="inline-flex items-center gap-1.5 bg-sky-600/20 hover:bg-sky-600/35 border border-sky-500/50 text-sky-300 font-extrabold text-xs px-3.5 py-2 rounded-xl transition">
-                                <span>💻 Скачать DrillSim PRO на компьютер (Windows, 13.6 МБ)</span>
-                            </a>
-                        </div>
-
-                        <!-- 3 преимущества в одну строку -->
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 text-xs font-bold text-slate-300">
-                            <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2">
-                                <span class="text-amber-400 font-black">✓</span>
-                                <span>Блокировки PH-75, КШЦ и Stand Jump</span>
-                            </div>
-                            <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2">
-                                <span class="text-emerald-400 font-black">✓</span>
-                                <span>107 уникальных вопросов + стенды</span>
-                            </div>
-                            <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2">
-                                <span class="text-cyan-400 font-black">✓</span>
-                                <span>526 запчастей ТО + болты DS00008</span>
-                            </div>
-                        </div>
+            <!-- ПРОГРАММЫ -->
+            <section>
+                <h2 class="text-3xl font-black text-white text-center mb-8">Наши программы</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="premium-card p-6 rounded-3xl text-center space-y-4">
+                        <div class="text-5xl">🎛</div>
+                        <h3 class="text-xl font-bold text-white">Пульт СВП</h3>
+                        <p class="text-sm text-slate-400">Интерактивный тренажер пульта бурильщика Gen-2.</p>
+                        <button data-route="#/sim" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl transition">Открыть</button>
                     </div>
-
-                    <!-- Визуальное превью стального пульта Gen-2 (кликабельно — сразу запускает симулятор) -->
-                    <div class="lg:col-span-5">
-                        <button type="button" data-route="#/sim" class="w-full text-left group block rounded-2xl overflow-hidden border-2 border-slate-700 hover:border-amber-500 transition shadow-md" aria-label="Открыть интерактивный пульт СВП TDS-11SA">
-                            <div class="nov-panel p-4 space-y-3">
-                                <div class="flex items-center justify-between border-b border-slate-500/50 pb-2">
-                                    <span class="phenolic-tag text-[10px] font-black px-2 py-0.5 rounded uppercase">NOV TDS-11SA • GEN-2 CONSOLE</span>
-                                    <span class="text-[11px] font-black text-emerald-800 bg-emerald-200 px-2 py-0.5 rounded">800 HP • 500 TON</span>
-                                </div>
-                                <div class="grid grid-cols-3 gap-2 text-center">
-                                    <div class="bg-slate-900 rounded-xl p-2.5 border border-slate-600">
-                                        <div class="text-[10px] text-slate-300 font-bold uppercase">TORQUE</div>
-                                        <div class="text-lg font-black mono text-amber-400">37.5</div>
-                                        <div class="text-[10px] text-slate-400">kft·lb</div>
-                                    </div>
-                                    <div class="bg-slate-900 rounded-xl p-2.5 border border-slate-600">
-                                        <div class="text-[10px] text-slate-300 font-bold uppercase">SPEED</div>
-                                        <div class="text-lg font-black mono text-emerald-400">114</div>
-                                        <div class="text-[10px] text-slate-400">RPM</div>
-                                    </div>
-                                    <div class="bg-slate-900 rounded-xl p-2.5 border border-slate-600">
-                                        <div class="text-[10px] text-slate-300 font-bold uppercase">HYD SA</div>
-                                        <div class="text-lg font-black mono text-cyan-400">2000</div>
-                                        <div class="text-[10px] text-slate-400">PSI</div>
-                                    </div>
-                                </div>
-                                <div class="grid grid-cols-4 gap-1.5 text-[10px] font-black text-center">
-                                    <div class="lamp-green-on rounded-lg py-1.5">TDS ON</div>
-                                    <div class="lamp-green-on rounded-lg py-1.5">IBOP OPEN</div>
-                                    <div class="lamp-yellow-on rounded-lg py-1.5">FLOAT 0°</div>
-                                    <div class="bg-slate-800 text-white rounded-lg py-1.5 border border-slate-600">PH-75</div>
-                                </div>
-                                <div class="text-center text-xs font-black text-slate-900 bg-amber-400 group-hover:bg-amber-300 rounded-xl py-2 transition">
-                                    Нажмите, чтобы открыть живой пульт →
-                                </div>
-                            </div>
-                        </button>
+                    <div class="premium-card p-6 rounded-3xl text-center space-y-4">
+                        <div class="text-5xl">🔧</div>
+                        <h3 class="text-xl font-bold text-white">Гидростенд</h3>
+                        <p class="text-sm text-slate-400">Стенд наладки гидравлики TDS-11SA.</p>
+                        <button onclick="document.getElementById('downloadModal').classList.replace('hidden','flex')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl transition">Скачать</button>
+                    </div>
+                    <div class="premium-card p-6 rounded-3xl text-center space-y-4">
+                        <div class="text-5xl">💻</div>
+                        <h3 class="text-xl font-bold text-white">S7 TD Studio</h3>
+                        <p class="text-sm text-slate-400">Полноценная работа с ПЛК Siemens (аналог STEP 7).</p>
+                        <button onclick="document.getElementById('downloadModal').classList.replace('hidden','flex')" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl transition">Скачать</button>
                     </div>
                 </div>
             </section>
 
-            <!-- 4 ОСНОВНЫХ РАЗДЕЛА ПЛАТФОРМЫ (БЕЗ УСТАРЕВШИХ ЗАМКОВ PRO) -->
-
-            <!-- TASK-9: Двухшаговый онбординг-квиз (progressive disclosure) -->
-            <section id="onbQuiz" class="bg-slate-900 border border-amber-500/40 rounded-3xl p-5 sm:p-6 shadow-sm space-y-4">
-                <div id="onbStep1">
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="onb-step-title">🧭 С чего начнём? Куда готовитесь?</span>
-                        <span class="text-[10px] font-black text-slate-500 uppercase tracking-wider shrink-0">Шаг 1 из 2</span>
+            <!-- ТАРИФЫ -->
+            <section>
+                <h2 class="text-3xl font-black text-white text-center mb-8">Выберите тариф</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="premium-card p-6 rounded-3xl flex flex-col justify-between border border-slate-700">
+                        <div><h3 class="text-lg font-black text-white">Старт</h3><p class="text-sm text-slate-400 mt-2">7 дней бесплатно. Доступ к веб-тренажеру и теории.</p></div>
+                        <button data-route="#/sim" class="mt-6 w-full bg-slate-800 font-bold py-3 rounded-xl text-white">Попробовать</button>
                     </div>
-                    <div class="onb-grid grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                        <button type="button" class="onb-opt" data-onb-role="driller"><span class="text-xl">🎛</span><span>Бурильщик<br><span class="text-[10px] font-bold text-slate-400">пульт СВП, смены</span></span></button>
-                        <button type="button" class="onb-opt" data-onb-role="mechanic"><span class="text-xl">🔧</span><span>Механик СВП<br><span class="text-[10px] font-bold text-slate-400">ТО, запчасти, PH-75</span></span></button>
-                        <button type="button" class="onb-opt" data-onb-role="electrician"><span class="text-xl">⚡</span><span>Электрик ЧРП<br><span class="text-[10px] font-bold text-slate-400">ABB ACS880, коды</span></span></button>
-                        <button type="button" class="onb-opt" data-onb-role="instructor"><span class="text-xl">👨‍🏫</span><span>Инженер / УКК<br><span class="text-[10px] font-bold text-slate-400">аттестация бригад</span></span></button>
+                    <div class="premium-card p-6 rounded-3xl flex flex-col justify-between border-2 border-amber-500 shadow-[0_0_30px_rgba(245,158,11,0.2)]">
+                        <div><h3 class="text-lg font-black text-white">PRO Месяц</h3><p class="text-sm text-slate-400 mt-2">Всё включено: тренажер, скачивание программ, мануалы, сертификат.</p></div>
+                        <div><div class="text-2xl font-black text-amber-400 mt-4">990 ₽</div><button class="btn-premium mt-4 w-full font-bold py-3 rounded-xl text-slate-950">Оформить</button></div>
                     </div>
-                </div>
-                <div id="onbStep2" class="hidden">
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="onb-step-title" id="onbStep2Title">📊 Какой у вас сейчас уровень?</span>
-                        <span class="text-[10px] font-black text-slate-500 uppercase tracking-wider shrink-0">Шаг 2 из 2</span>
+                    <div class="premium-card p-6 rounded-3xl flex flex-col justify-between border border-slate-700">
+                        <div><h3 class="text-lg font-black text-white">PRO Год</h3><p class="text-sm text-slate-400 mt-2">Всё включено на 365 дней. Выгода 17%.</p></div>
+                        <div><div class="text-2xl font-black text-amber-400 mt-4">9 900 ₽</div><button class="mt-4 w-full bg-amber-500/20 text-amber-400 font-bold py-3 rounded-xl">Оформить</button></div>
                     </div>
-                    <div class="onb-grid grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        <button type="button" class="onb-opt" data-onb-level="new"><span class="text-xl">🌱</span><span>Новичок<br><span class="text-[10px] font-bold text-slate-400">первый раз за пультом</span></span></button>
-                        <button type="button" class="onb-opt" data-onb-level="work"><span class="text-xl">⚙️</span><span>Работаю, но<br><span class="text-[10px] font-bold text-slate-400">хочу уверенность и аттестацию</span></span></button>
-                        <button type="button" class="onb-opt" data-onb-level="exam"><span class="text-xl">🎯</span><span>Готовлюсь к экзамену<br><span class="text-[10px] font-bold text-slate-400">УКК / комиссия в ближайшие недели</span></span></button>
-                    </div>
-                    <button type="button" id="onbBack" class="mt-3 text-xs font-bold text-slate-400 hover:text-amber-400 transition">← Назад к выбору профессии</button>
-                </div>
-                <div id="onbResult" class="hidden">
-                    <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="onb-step-title" id="onbResultTitle">✅ Ваш маршрут подготовки</span>
-                        <button type="button" id="onbReset" class="text-[10px] font-black text-slate-500 hover:text-amber-400 uppercase tracking-wider transition">Начать заново ↻</button>
-                    </div>
-                    <div id="onbRecList" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
                 </div>
             </section>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <button type="button" data-route="#/courses" class="text-left bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500 rounded-2xl p-5 transition flex flex-col justify-between gap-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-lg font-black text-white">Обучение и Экзамены</span>
-                        <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">3 профессии • 14 модулей</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-400">Пошаговые программы для Бурильщика, Механика СВП и Электрика ЧРП: теория (6 глав), лабораторный стенд и итоговый тест на 20 вопросов.</p>
-                </button>
-
-                <button type="button" data-route="#/tools/parts" class="text-left bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-500 rounded-2xl p-5 transition flex flex-col justify-between gap-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-lg font-black text-white">Запчасти и График ТО</span>
-                        <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300">526 позиций</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-400">Полный каталог запчастей до болтов и гаек с разбивкой по графикам обслуживания: Ежедневно, Еженедельно, Ежемесячно, 3 мес., 6 мес. и Капремонт.</p>
-                </button>
-
-                <button type="button" data-route="#/tools" class="text-left bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-500 rounded-2xl p-5 transition flex flex-col justify-between gap-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-lg font-black text-white">Инженерный справочник</span>
-                        <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300">10 инструментов</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-400">Калькулятор моментов затяжки болтов DS00008, допуски износа, карта портов манифольда, подбор ГСМ по температуре, декодер кодов ЧРП ABB ACS880 и мануал.</p>
-                </button>
-
-                <button type="button" data-route="#/instructor" class="text-left bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-rose-500 rounded-2xl p-5 transition flex flex-col justify-between gap-3">
-                    <div class="flex items-center justify-between">
-                        <span class="text-lg font-black text-white">Кабинет инструктора</span>
-                        <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-950/50 text-rose-300">Ведомость УКК</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-400">Проверка протоколов сдачи экзаменов бригадой, разбор ошибок по каждому вопросу и загрузка шифр-кодов DS-RES с телефонов стажёров.</p>
-                </button>
-            </div>
-
-            <!-- Фирменный баннер S7 TD Studio (Android APK + Windows + PDF руководство) -->
-            <div class="bg-slate-900 border border-sky-500/40 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-lg">
-                <div class="space-y-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">Siemens S7-300 / S7-400</span>
-                        <span class="text-[11px] font-extrabold text-emerald-400">Триал 7 дней • Android APK &amp; Windows</span>
-                    </div>
-                    <h3 class="text-base sm:text-lg font-black text-white">💻 S7 TD Studio — анализ и диагностика ПЛК без STEP 7</h3>
-                    <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">Открывайте проекты <b>.s7p</b> и <b>.zip</b> (CPU 315-2 DP), смотрите карту блоков, таймеры и уставки, ищите расхождения и скачивайте руководство пользователя.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <button type="button" data-route="#/s7studio" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">
-                        Открыть S7 TD Studio →
-                    </button>
-                    <a href="https://drillsim.ru/S7_TD_Studio.apk" download="S7_TD_Studio.apk" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
-                        📱 На телефон • Android (3.6 МБ)
-                    </a>
-                    <a href="https://drillsim.ru/S7_TD_Studio.exe" download="S7_TD_Studio.exe" class="bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/40 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
-                        💻 На компьютер • Windows (11.2 МБ)
-                    </a>
-                </div>
-            </div>
-
-            <!-- Промо-карточка TDS-11SA Гидравлика -->
-            <div class="bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-900 border border-amber-500/40 rounded-2xl p-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
-                <div class="space-y-1.5">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-[11px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">NOV TDS-11SA • 11415740-SCH</span>
-                        <span class="text-[11px] font-extrabold text-emerald-400">Триал 7 дней • Android APK &amp; Windows</span>
-                    </div>
-                    <h3 class="text-base sm:text-lg font-black text-white">🔧 TDS-11SA Гидравлика — интерактивный стенд манифольда и 12 отказов</h3>
-                    <p class="text-xs sm:text-sm text-slate-300 max-w-2xl">Полная ISO-схема с «рентгеном плиты», 6 анимированных разрезов цилиндров, ручная настройка клапанов (RV1, UV1, PCC, PC1, SJR) и справочник SM00856 на 40+ элементов.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 shrink-0">
-                    <button type="button" data-route="#/hydraulic" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer">
-                        Открыть Гидростенд →
-                    </button>
-                    <a href="./TDS11SA_Hydraulic_Bench.apk" download="TDS11SA_Hydraulic_Bench.apk" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
-                        📱 Android (.APK)
-                    </a>
-                    <a href="./TDS11SA_Hydraulic_Manual_RU.pdf" target="_blank" rel="noopener" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl transition">
-                        📄 Мануал (PDF)
-                    </a>
-                </div>
-            </div>
-
-            <!-- Короткое описание платформы (2 абзаца) + Дисклеймер -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs leading-relaxed">
-                <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-2 text-slate-300">
-                    <h2 class="text-sm font-black text-white">О платформе DrillSim PRO (NOV Varco TDS-11SA)</h2>
-                    <p>
-                        Интерактивный учебный тренажёр и справочник по верхнему приводу <b>СВП TDS-11SA</b> (документация <b>11395000-MAN</b>, <b>SM00856</b> и <b>16525241-MAN</b>). Позволяет безопасно отрабатывать пульт Gen-2, блокировки PH-75, КШЦ (IBOP), Stand Jump, наладку гидроманифольда 11415740-SCH и диагностику ЧРП ABB ACS880 / ПЛК WAGO.
-                    </p>
-                </section>
-                <div class="lg:col-span-5 bg-amber-950/30 border border-amber-500/30 rounded-2xl p-5 text-amber-200/85">
-                    <b>Учебный проект (7 дней бесплатно, далее PRO):</b> Неофициальный образовательный симулятор, не связанный с NOV (National Oilwell Varco). Все уставки, моменты и коды приведены в учебных целях — на реальной буровой руководствуйтесь действующим РЭ установки.
-                </div>
-            </div>
         </div>
     </div>
 
