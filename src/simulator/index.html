@@ -1084,7 +1084,7 @@
                 </div>
 
                 <!-- ЦЕНТР ПРОФИЛЬНОЙ ПОДГОТОВКИ И АТТЕСТАЦИИ: ПОШАГОВЫЙ КУРС (ТЕОРИЯ -> СТЕНД -> ЭКЗАМЕН) -->
-                <div id="roleExamsCenterBox" class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border-2 border-amber-500/50 rounded-3xl p-5 space-y-4 shadow-2xl">
+                <div id="roleExamsCenterBox" class="hidden bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border-2 border-amber-500/50 rounded-3xl p-5 space-y-4 shadow-2xl">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800 pb-3">
                         <div>
                             <div class="text-[11px] font-extrabold text-amber-400 uppercase tracking-wider">🎓 Пошаговое обучение по специальностям (Шаг 1: Полная теория → Шаг 2: Лабораторный стенд → Шаг 3: Экзамен 20 вопросов)</div>
@@ -3631,11 +3631,8 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const tabs = document.querySelectorAll('.course-tab-btn');
-    const examCards = document.querySelectorAll('.exam-center-card'); // Карточки экзаменов
-    const courseCards = document.querySelectorAll('#coursesCatalogGrid > div'); // Карточки курсов
 
     function filterContent(filter) {
-        // 1. Меняем стиль активной кнопки
         tabs.forEach(t => {
             if (t.dataset.filter === filter) {
                 t.className = 'course-tab-btn px-6 py-2 rounded-xl font-bold bg-amber-500 text-slate-950 transition';
@@ -3644,24 +3641,13 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // 2. Фильтруем карточки экзаменов (в Центре аттестации)
-        examCards.forEach(card => {
-            const text = card.textContent.toLowerCase();
-            let show = false;
-            if (filter === 'driller' && text.includes('бурильщик')) show = true;
-            if (filter === 'mechanic' && text.includes('механик')) show = true;
-            if (filter === 'electrician' && text.includes('электрик')) show = true;
-            card.style.display = show ? 'flex' : 'none';
-        });
-
-        // 3. Фильтруем карточки курсов (в каталоге)
-        courseCards.forEach(card => {
-            const text = card.textContent.toLowerCase();
-            let show = false;
-            if (filter === 'driller' && (text.includes('бурильщик') || text.includes('пульт'))) show = true;
-            if (filter === 'mechanic' && (text.includes('механик') || text.includes('гидравлика'))) show = true;
-            if (filter === 'electrician' && (text.includes('электрик') || text.includes('чрп') || text.includes('acs880'))) show = true;
-            card.style.display = show ? 'flex' : 'none';
+        // TASK-38: Фильтруем ВСЕ карточки с атрибутом data-role
+        document.querySelectorAll('[data-role]').forEach(card => {
+            if (card.dataset.role === filter) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
         });
     }
 
@@ -3669,8 +3655,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tab.addEventListener('click', () => filterContent(tab.dataset.filter));
     });
 
-    // По умолчанию показываем Бурильщика
-    filterContent('driller');
+    filterContent('driller'); // По умолчанию
 });
 </script>
 

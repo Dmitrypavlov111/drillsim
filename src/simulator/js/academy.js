@@ -18,7 +18,11 @@ function renderCoursesCatalog() {
             electrician: 'border-cyan-500/40 text-cyan-300 bg-cyan-500/10'
         };
         const card = document.createElement('div');
-        card.className = `bg-slate-900 rounded-2xl p-5 border flex flex-col justify-between transition shadow-lg ${done ? 'border-emerald-500/70' : (locked ? 'border-slate-700/80' : 'border-slate-700 hover:border-amber-400/70')}`;
+        card.className = `premium-card bg-slate-900 rounded-2xl p-5 border flex flex-col justify-between transition shadow-lg ${done ? 'border-emerald-500/70' : (locked ? 'border-slate-700/80' : 'border-slate-700 hover:border-amber-400/70')}`;
+        // TASK-38: атрибут data-role для фильтрации карточек модулей по профессии
+        const roleAttr = (item.track === 'driller' || item.track === 'mechanic' || item.track === 'electrician') ? item.track : 'driller';
+        card.setAttribute('data-role', roleAttr);
+        card.setAttribute('data-mod-role', item.track);
         card.innerHTML = `
             <div class="space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
