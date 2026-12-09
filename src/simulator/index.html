@@ -3196,63 +3196,6 @@
     <script src="js/pwa-install.js"></script>
 
 
-    <!-- Модальное окно 7-дневного триала и активации лицензионного ключа (HWID) -->
-    <div id="licenseGateModal" class="hidden fixed inset-0 z-[130] bg-slate-950/92 flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-slate-900 border-2 border-amber-500 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto text-slate-200">
-            <div class="flex items-start justify-between gap-2">
-                <div>
-                    <div id="licModalKicker" class="text-[11px] font-black uppercase tracking-wider text-amber-400">DrillSim PRO • Лицензия устройства</div>
-                    <h3 id="licModalTitle" class="text-lg sm:text-xl font-black text-white mt-0.5">Пробный период (7 дней) и активация</h3>
-                </div>
-                <button id="btnCloseLicenseModal" type="button" onclick="closeLicenseGateModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-lg text-sm font-bold cursor-pointer">✕</button>
-            </div>
-
-            <div id="licStatusBanner" class="rounded-xl p-3 text-xs sm:text-sm font-bold bg-emerald-950/60 border border-emerald-500/40 text-emerald-300">
-                Пробный период активен: осталось 7 дн.
-            </div>
-
-            <!-- HWID устройства -->
-            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1.5">
-                <div class="flex items-center justify-between gap-2">
-                    <span id="licHwidLabel" class="text-[11px] font-bold uppercase text-slate-400">ID этого устройства (HWID):</span>
-                    <button type="button" onclick="copyDrillSimHwid()" id="btnCopyHwid" class="text-[11px] font-extrabold text-amber-400 hover:text-amber-300 cursor-pointer">📋 Копировать ID</button>
-                </div>
-                <div id="lblDeviceHwid" class="mono text-base sm:text-lg font-black text-sky-300 tracking-wider select-all">DSP-0000-0000-0000</div>
-                <div id="licHwidNote" class="text-[11px] text-slate-400">Ключ криптографически привязывается к ID одного устройства. Не переводите системные часы назад во время триала.</div>
-            </div>
-
-            <!-- Выбор тарифа для заявки -->
-            <div class="space-y-1.5">
-                <label for="licPlanSelect" id="licPlanLabel" class="block text-[11px] font-bold uppercase text-slate-300">Выберите тариф для заявки:</label>
-                <select id="licPlanSelect" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white">
-                    <option value="30d">30 дней — разовая подписка</option>
-                    <option value="1y" selected>1 год — годовая лицензия (выгоднее)</option>
-                    <option value="lifetime">Бессрочно — навсегда на это устройство</option>
-                </select>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                    <button type="button" onclick="sendLicenseRequestEmail()" id="btnLicEmailReq" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs py-2.5 px-3 rounded-xl transition cursor-pointer">
-                        ✉ Запросить ключ (support@drillsim.ru)
-                    </button>
-                    <button type="button" onclick="copyLicenseRequestText()" id="btnLicCopyReq" class="bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-bold text-xs py-2.5 px-3 rounded-xl transition cursor-pointer">
-                        📋 Копировать текст заявки
-                    </button>
-                </div>
-            </div>
-
-            <!-- Ввод ключа активации -->
-            <div class="pt-2 border-t border-slate-800 space-y-2">
-                <label for="licKeyInput" id="licKeyLabel" class="block text-[11px] font-bold uppercase text-slate-300">Введите полученный ключ активации:</label>
-                <div class="flex gap-2">
-                    <input id="licKeyInput" type="text" placeholder="DSK1-YYYYMMDD-XXXX-XXXX-XXXX" class="mono flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-amber-300 uppercase focus:border-amber-400 outline-none">
-                    <button type="button" onclick="activateDrillSimKey()" id="btnLicActivate" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs sm:text-sm px-4 py-2 rounded-xl shrink-0 transition cursor-pointer">
-                        Активировать
-                    </button>
-                </div>
-                <div id="licActionMsg" class="hidden text-xs font-bold"></div>
-            </div>
-        </div>
-    </div>
-
     <script src="js/license-system.js"></script>
 
 
