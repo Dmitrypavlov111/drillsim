@@ -3732,9 +3732,9 @@
 document.addEventListener('DOMContentLoaded', () => {
     const tabs = document.querySelectorAll('.course-tab-btn');
     // Карточки центра аттестации (в index.html) + карточки каталога курсов (генерируются в academy.js)
-    const getCards = () => Array.from(document.querySelectorAll('.premium-card')).concat(
-        Array.from(document.querySelectorAll('#coursesCatalogGrid > div'))
-    );
+    // TASK-31: ищем карточки ТОЛЬКО внутри контейнера каталога курсов,
+    // чтобы фильтрация не скрывала .premium-card на Главной странице
+    const getCards = () => Array.from(document.querySelectorAll('#coursesCatalogGrid .premium-card, #coursesCatalogGrid .course-card, #coursesCatalogGrid > div'));
 
     function filterCourses(filter) {
         tabs.forEach(t => {
