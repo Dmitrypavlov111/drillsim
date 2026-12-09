@@ -234,8 +234,7 @@
 
         if (closeBtn) closeBtn.classList.toggle('hidden', !st.active);
         if (!st.active) {
-            const m = document.getElementById('licenseGateModal');
-            if (m) m.classList.remove('hidden');
+            window.openLicenseGateModal();
         }
     }
 
@@ -247,16 +246,20 @@
         return window.__drillSimSignToken(payloadStr) === String(sigHex || '').trim().toUpperCase();
     };
     window.refreshDrillSimLicenseUI = updateLicenseUI;
-    window.openLicenseGateModal = function(forceLock) {
-        updateLicenseUI();
-        const m = document.getElementById('licenseGateModal');
-        if (m) m.classList.remove('hidden');
+    // TASK-34: старая модалка активации удалена — открываем новую модалку тарифов (pricingModal)
+    window.openLicenseGateModal = function() {
+        const pricing = document.getElementById('pricingModal');
+        if (pricing) {
+            pricing.classList.remove('hidden');
+            pricing.classList.add('flex');
+        }
     };
     window.closeLicenseGateModal = function() {
-        const st = getAccessStatus();
-        if (!st.active) return; // Нельзя закрыть после окончания триала
-        const m = document.getElementById('licenseGateModal');
-        if (m) m.classList.add('hidden');
+        const pricing = document.getElementById('pricingModal');
+        if (pricing) {
+            pricing.classList.add('hidden');
+            pricing.classList.remove('flex');
+        }
     };
     window.copyDrillSimHwid = function() {
         if (navigator.clipboard) navigator.clipboard.writeText(licState.hwid).catch(() => {});
@@ -306,8 +309,7 @@
         msg.className = 'text-xs font-bold text-emerald-400';
         updateLicenseUI();
         setTimeout(() => {
-            const m = document.getElementById('licenseGateModal');
-            if (m) m.classList.add('hidden');
+            window.closeLicenseGateModal();
         }, 1200);
     };
 
