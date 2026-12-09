@@ -223,23 +223,11 @@
             </div>
         </section>
 
-        <!-- ТАРИФЫ -->
-        <section>
-            <h2 class="text-3xl font-black text-white text-center mb-8">Выберите тариф</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="premium-card p-6 rounded-3xl flex flex-col justify-between border border-slate-700">
-                    <div><h3 class="text-lg font-black text-white">Старт</h3><p class="text-sm text-slate-400 mt-2">7 дней бесплатно. Доступ к веб-тренажеру и теории.</p></div>
-                    <button data-route="#/sim" class="mt-6 w-full bg-slate-800 font-bold py-3 rounded-xl">Попробовать</button>
-                </div>
-                <div class="premium-card p-6 rounded-3xl flex flex-col justify-between border-2 border-amber-500 shadow-[0_0_30px_rgba(245,158,11,0.2)]">
-                    <div><h3 class="text-lg font-black text-white">PRO Месяц</h3><p class="text-sm text-slate-400 mt-2">Всё включено: тренажер, скачивание программ, мануалы, сертификат.</p></div>
-                    <div><div class="text-2xl font-black text-amber-400 mt-4">990 ₽</div><button class="btn-premium mt-4 w-full font-bold py-3 rounded-xl">Оформить</button></div>
-                </div>
-                <div class="premium-card p-6 rounded-3xl flex flex-col justify-between border border-slate-700">
-                    <div><h3 class="text-lg font-black text-white">PRO Год</h3><p class="text-sm text-slate-400 mt-2">Всё включено на 365 дней. Выгода 17%.</p></div>
-                    <div><div class="text-2xl font-black text-amber-400 mt-4">9 900 ₽</div><button class="mt-4 w-full bg-amber-500/20 text-amber-400 font-bold py-3 rounded-xl">Оформить</button></div>
-                </div>
-            </div>
+        <!-- ТАРИФЫ (Единый центр подписок) -->
+        <section class="text-center py-12">
+            <h2 class="text-3xl font-black text-white mb-4">Готовы начать?</h2>
+            <p class="text-slate-400 mb-8 max-w-2xl mx-auto">Оформите единую подписку PRO и получите доступ ко всем программам без ограничений.</p>
+            <button onclick="document.getElementById('pricingModal').classList.replace('hidden', 'flex')" class="btn-premium font-black text-lg px-10 py-4 rounded-2xl mx-auto">⭐ Выбрать тариф</button>
         </section>
     </div>
 </div>
@@ -3776,60 +3764,66 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 
-<!-- Модалка подписки -->
+<!-- Модалка подписки (Единый центр подписок) -->
 <div id="pricingModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md hidden items-center justify-center z-[150] p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-5xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
         <button onclick="document.getElementById('pricingModal').classList.replace('flex', 'hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
-        <div class="text-center mb-8">
-            <h2 class="text-3xl font-black text-white">Выберите свой тариф</h2>
-            <p class="text-slate-400 mt-2">Единая подписка на все программы, тренажеры и мануалы.</p>
+        
+        <div class="text-center mb-6">
+            <h2 class="text-3xl font-black text-white">Единая подписка</h2>
+            <p class="text-slate-400 mt-2">Все программы и тренажеры в одном аккаунте.</p>
         </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="flex justify-center mb-8">
+            <div class="bg-slate-950 p-1 rounded-xl flex border border-slate-800">
+                <button id="btnBillMonth" onclick="toggleBilling('month')" class="px-6 py-2 rounded-lg font-bold text-sm bg-amber-500 text-slate-950 transition">Ежемесячно</button>
+                <button id="btnBillYear" onclick="toggleBilling('year')" class="px-6 py-2 rounded-lg font-bold text-sm text-slate-400 hover:text-white transition">Ежегодно (-17%)</button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
             <!-- Старт -->
             <div class="premium-card p-6 rounded-2xl border border-slate-700 flex flex-col justify-between">
                 <div>
                     <h3 class="text-lg font-black text-white">Старт</h3>
-                    <div class="text-2xl font-black text-white mt-2">0 ₽</div>
-                    <ul class="text-sm text-slate-400 mt-4 space-y-2">
-                        <li>✅ Веб-тренажер (7 дней)</li>
-                        <li>✅ Базовый курс</li>
-                        <li>❌ Без скачивания APK/EXE</li>
+                    <div class="text-2xl font-black text-white mt-2 mb-4">0 ₽</div>
+                    <ul class="text-sm text-slate-400 space-y-2">
+                        <li>✅ Доступ на 7 дней</li>
+                        <li>✅ Веб-версия тренажера</li>
+                        <li>❌ Скачивание программ</li>
                     </ul>
                 </div>
-                <button class="mt-6 w-full bg-slate-800 text-white font-bold py-2 rounded-xl">Попробовать</button>
+                <button onclick="document.getElementById('pricingModal').classList.replace('flex', 'hidden')" class="mt-6 w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 rounded-xl transition">Попробовать</button>
             </div>
             
-            <!-- PRO Месяц -->
+            <!-- PRO -->
             <div class="premium-card p-6 rounded-2xl border-2 border-amber-500 shadow-[0_0_20px_rgba(245,158,11,0.15)] flex flex-col justify-between relative">
-                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-slate-950 text-xs font-black px-3 py-1 rounded-full">Рекомендуем</div>
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-slate-950 text-xs font-black px-3 py-1 rounded-full whitespace-nowrap">Рекомендуем</div>
                 <div>
-                    <h3 class="text-lg font-black text-white">PRO Месяц</h3>
-                    <div class="text-2xl font-black text-amber-400 mt-2">990 ₽</div>
-                    <ul class="text-sm text-slate-300 mt-4 space-y-2">
-                        <li>✅ Всё из Старт</li>
-                        <li>✅ Безлимитный тренажер</li>
+                    <h3 class="text-lg font-black text-white">PRO (Специалист)</h3>
+                    <div class="text-2xl font-black text-amber-400 mt-2 mb-4"><span id="proPrice">990</span> ₽<span id="proPeriod" class="text-sm text-slate-400 font-normal">/мес</span></div>
+                    <ul class="text-sm text-slate-300 space-y-2">
+                        <li>✅ Безлимитный пульт СВП</li>
                         <li>✅ Скачивание APK/EXE</li>
-                        <li>✅ Гидростенд и S7</li>
-                        <li>✅ Сертификаты</li>
+                        <li>✅ Гидростенд и S7 Studio</li>
+                        <li>✅ Сертификаты (PDF)</li>
                     </ul>
                 </div>
-                <button class="mt-6 w-full btn-premium font-black py-2 rounded-xl">Оформить</button>
+                <button onclick="openCheckout('pro')" class="mt-6 w-full btn-premium font-black py-3 rounded-xl">Оформить PRO</button>
             </div>
 
-            <!-- TEAM (Для компаний) -->
+            <!-- TEAM -->
             <div class="premium-card p-6 rounded-2xl border border-slate-700 flex flex-col justify-between bg-gradient-to-br from-slate-900 to-slate-800">
                 <div>
                     <h3 class="text-lg font-black text-white">TEAM (Компания)</h3>
-                    <div class="text-2xl font-black text-white mt-2">6 900 ₽<span class="text-sm font-normal text-slate-400">/мес</span></div>
-                    <ul class="text-sm text-slate-400 mt-4 space-y-2">
+                    <div class="text-2xl font-black text-white mt-2 mb-4"><span id="teamPrice">6 900</span> ₽<span id="teamPeriod" class="text-sm text-slate-400 font-normal">/мес</span></div>
+                    <ul class="text-sm text-slate-400 space-y-2">
                         <li>✅ До 10 инженеров</li>
-                        <li>✅ Всё из PRO для каждого</li>
                         <li>✅ Кабинет Инструктора</li>
-                        <li>✅ Логотип компании на сертификатах</li>
-                        <li>✅ Общая ведомость УКК</li>
+                        <li>✅ Логотип на сертификатах</li>
                     </ul>
                 </div>
-                <button onclick="document.getElementById('pricingModal').classList.replace('flex', 'hidden'); document.getElementById('cooperationModal').classList.replace('hidden', 'flex');" class="mt-6 w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 rounded-xl transition">Связаться</button>
+                <button onclick="openCheckout('team')" class="mt-6 w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 rounded-xl transition">Оформить TEAM</button>
             </div>
         </div>
     </div>
@@ -3855,5 +3849,69 @@ document.addEventListener('DOMContentLoaded', () => {
         </form>
     </div>
 </div>
+<!-- Модалка оформления заказа -->
+<div id="checkoutModal" class="fixed inset-0 bg-slate-950/95 backdrop-blur-md hidden items-center justify-center z-[160] p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-md w-full p-6 sm:p-8 relative">
+        <button onclick="document.getElementById('checkoutModal').classList.replace('flex', 'hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
+        <h2 class="text-2xl font-black text-white mb-2 text-center">Оформление подписки</h2>
+        <p class="text-sm text-slate-400 mb-6 text-center">Осталось только указать Email. На него придет ключ доступа и чек.</p>
+        <form onsubmit="event.preventDefault(); alert('Симуляция: Переход на страницу оплаты Lava.top... После оплаты ключ придет на почту.'); document.getElementById('checkoutModal').classList.replace('flex', 'hidden');">
+            <div class="bg-slate-800 p-4 rounded-xl mb-4 border border-slate-700">
+                <div class="flex justify-between items-center mb-1">
+                    <span class="text-sm text-slate-400">Выбранный тариф:</span>
+                    <span id="checkoutPlanName" class="font-bold text-amber-400">PRO</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-slate-400">К оплате:</span>
+                    <span id="checkoutPlanPrice" class="text-xl font-black text-white">990 ₽</span>
+                </div>
+            </div>
+            <input type="email" placeholder="Ваш Email для получения ключа" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none mb-4">
+            <button type="submit" class="w-full btn-premium font-black py-3 rounded-xl">Перейти к оплате</button>
+        </form>
+    </div>
+</div>
+
+<script>
+let currentBilling = 'month';
+
+window.toggleBilling = function(mode) {
+    currentBilling = mode;
+    const btnM = document.getElementById('btnBillMonth');
+    const btnY = document.getElementById('btnBillYear');
+    const proPrice = document.getElementById('proPrice');
+    const proPeriod = document.getElementById('proPeriod');
+    const teamPrice = document.getElementById('teamPrice');
+    const teamPeriod = document.getElementById('teamPeriod');
+
+    if (mode === 'month') {
+        btnM.className = 'px-6 py-2 rounded-lg font-bold text-sm bg-amber-500 text-slate-950 transition';
+        btnY.className = 'px-6 py-2 rounded-lg font-bold text-sm text-slate-400 hover:text-white transition';
+        proPrice.textContent = '990'; proPeriod.textContent = '/мес';
+        teamPrice.textContent = '6 900'; teamPeriod.textContent = '/мес';
+    } else {
+        btnY.className = 'px-6 py-2 rounded-lg font-bold text-sm bg-amber-500 text-slate-950 transition';
+        btnM.className = 'px-6 py-2 rounded-lg font-bold text-sm text-slate-400 hover:text-white transition';
+        proPrice.textContent = '9 900'; proPeriod.textContent = '/год';
+        teamPrice.textContent = '69 000'; teamPeriod.textContent = '/год';
+    }
+};
+
+window.openCheckout = function(plan) {
+    document.getElementById('pricingModal').classList.replace('flex', 'hidden');
+    document.getElementById('checkoutModal').classList.replace('hidden', 'flex');
+    
+    const nameEl = document.getElementById('checkoutPlanName');
+    const priceEl = document.getElementById('checkoutPlanPrice');
+    
+    if (plan === 'pro') {
+        nameEl.textContent = 'PRO Специалист';
+        priceEl.textContent = currentBilling === 'month' ? '990 ₽ / мес' : '9 900 ₽ / год';
+    } else {
+        nameEl.textContent = 'TEAM Компания';
+        priceEl.textContent = currentBilling === 'month' ? '6 900 ₽ / мес' : '69 000 ₽ / год';
+    }
+};
+</script>
 </body>
 </html>
