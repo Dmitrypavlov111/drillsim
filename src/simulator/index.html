@@ -1036,15 +1036,15 @@
             <div class="mb-8">
                 <h2 class="text-2xl font-black text-white mb-4">🎓 Центр аттестации</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="premium-card p-5 rounded-2xl flex flex-col justify-between">
+                    <div class="exam-center-card premium-card p-5 rounded-2xl flex flex-col justify-between">
                         <div><div class="text-3xl mb-2">🛢</div><h3 class="text-lg font-bold text-white">Бурильщик</h3><p class="text-xs text-slate-400 mt-1">Пульт, КШЦ, тормоза</p></div>
                         <button onclick="startExam('driller')" class="mt-4 btn-premium py-2 rounded-xl text-sm font-bold">Начать тест</button>
                     </div>
-                    <div class="premium-card p-5 rounded-2xl flex flex-col justify-between">
+                    <div class="exam-center-card premium-card p-5 rounded-2xl flex flex-col justify-between">
                         <div><div class="text-3xl mb-2">🔧</div><h3 class="text-lg font-bold text-white">Механик СВП</h3><p class="text-xs text-slate-400 mt-1">Гидравлика, клапаны, масло</p></div>
                         <button onclick="startExam('mechanic')" class="mt-4 btn-premium py-2 rounded-xl text-sm font-bold">Начать тест</button>
                     </div>
-                    <div class="premium-card p-5 rounded-2xl flex flex-col justify-between">
+                    <div class="exam-center-card premium-card p-5 rounded-2xl flex flex-col justify-between">
                         <div><div class="text-3xl mb-2">⚡</div><h3 class="text-lg font-bold text-white">Электрик ЧРП</h3><p class="text-xs text-slate-400 mt-1">ABB ACS880, ПЛК WAGO</p></div>
                         <button onclick="startExam('electrician')" class="mt-4 btn-premium py-2 rounded-xl text-sm font-bold">Начать тест</button>
                     </div>
@@ -3629,15 +3629,13 @@
 <script src="js/exams-engine.js"></script>
 
 <script>
-// TASK-27: фильтрация курсов по профессиям + компактные карточки
 document.addEventListener('DOMContentLoaded', () => {
     const tabs = document.querySelectorAll('.course-tab-btn');
-    // Карточки центра аттестации (в index.html) + карточки каталога курсов (генерируются в academy.js)
-    // TASK-31: ищем карточки ТОЛЬКО внутри контейнера каталога курсов,
-    // чтобы фильтрация не скрывала .premium-card на Главной странице
-    const getCards = () => Array.from(document.querySelectorAll('#coursesCatalogGrid .premium-card, #coursesCatalogGrid .course-card, #coursesCatalogGrid > div'));
+    const examCards = document.querySelectorAll('.exam-center-card'); // Карточки экзаменов
+    const courseCards = document.querySelectorAll('#coursesCatalogGrid > div'); // Карточки курсов
 
-    function filterCourses(filter) {
+    function filterContent(filter) {
+        // 1. Меняем стиль активной кнопки
         tabs.forEach(t => {
             if (t.dataset.filter === filter) {
                 t.className = 'course-tab-btn px-6 py-2 rounded-xl font-bold bg-amber-500 text-slate-950 transition';
@@ -3646,26 +3644,33 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        getCards().forEach(card => {
+        // 2. Фильтруем карточки экзаменов (в Центре аттестации)
+        examCards.forEach(card => {
             const text = card.textContent.toLowerCase();
-            if (filter === 'driller' && (text.includes('бурильщик') || text.includes('д-'))) {
-                card.style.display = 'flex';
-            } else if (filter === 'mechanic' && (text.includes('механик') || text.includes('м-'))) {
-                card.style.display = 'flex';
-            } else if (filter === 'electrician' && (text.includes('электрик') || text.includes('э-'))) {
-                card.style.display = 'flex';
-            } else {
-                card.style.display = 'none';
-            }
+            let show = false;
+            if (filter === 'driller' && text.includes('бурильщик')) show = true;
+            if (filter === 'mechanic' && text.includes('механик')) show = true;
+            if (filter === 'electrician' && text.includes('электрик')) show = true;
+            card.style.display = show ? 'flex' : 'none';
+        });
+
+        // 3. Фильтруем карточки курсов (в каталоге)
+        courseCards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            let show = false;
+            if (filter === 'driller' && (text.includes('бурильщик') || text.includes('пульт'))) show = true;
+            if (filter === 'mechanic' && (text.includes('механик') || text.includes('гидравлика'))) show = true;
+            if (filter === 'electrician' && (text.includes('электрик') || text.includes('чрп') || text.includes('acs880'))) show = true;
+            card.style.display = show ? 'flex' : 'none';
         });
     }
 
     tabs.forEach(tab => {
-        tab.addEventListener('click', () => filterCourses(tab.dataset.filter));
+        tab.addEventListener('click', () => filterContent(tab.dataset.filter));
     });
 
-    // Показываем Бурильщика по умолчанию
-    filterCourses('driller');
+    // По умолчанию показываем Бурильщика
+    filterContent('driller');
 });
 </script>
 
