@@ -137,6 +137,14 @@
         <span class="text-lg font-black text-slate-900 dark:text-white">DrillSim PRO</span>
         <button id="btnCloseMainMenu" type="button" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-900 dark:text-white transition"><span class="text-xl">✕</span></button>
     </div>
+    <div class="px-3 pb-4 pt-2 space-y-2 border-b border-slate-800 mb-4">
+        <button onclick="document.getElementById('pricingModal').classList.replace('hidden', 'flex')" class="w-full bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black text-sm py-2.5 rounded-xl shadow-[0_0_15px_rgba(245,158,11,0.3)] transition hover:scale-105">
+            ⭐ Подписка PRO
+        </button>
+        <button onclick="document.getElementById('cooperationModal').classList.replace('hidden', 'flex')" class="w-full bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold text-sm py-2.5 rounded-xl transition">
+            🤝 Сотрудничество
+        </button>
+    </div>
     <div class="flex-1 overflow-y-auto py-4 px-3 space-y-6">
         <div class="space-y-1">
             <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">ОБУЧЕНИЕ</div>
@@ -3767,5 +3775,85 @@ document.addEventListener('DOMContentLoaded', () => {
     filterCourses('driller');
 });
 </script>
+
+<!-- Модалка подписки -->
+<div id="pricingModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md hidden items-center justify-center z-[150] p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-5xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+        <button onclick="document.getElementById('pricingModal').classList.replace('flex', 'hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-black text-white">Выберите свой тариф</h2>
+            <p class="text-slate-400 mt-2">Единая подписка на все программы, тренажеры и мануалы.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Старт -->
+            <div class="premium-card p-6 rounded-2xl border border-slate-700 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg font-black text-white">Старт</h3>
+                    <div class="text-2xl font-black text-white mt-2">0 ₽</div>
+                    <ul class="text-sm text-slate-400 mt-4 space-y-2">
+                        <li>✅ Веб-тренажер (7 дней)</li>
+                        <li>✅ Базовый курс</li>
+                        <li>❌ Без скачивания APK/EXE</li>
+                    </ul>
+                </div>
+                <button class="mt-6 w-full bg-slate-800 text-white font-bold py-2 rounded-xl">Попробовать</button>
+            </div>
+            
+            <!-- PRO Месяц -->
+            <div class="premium-card p-6 rounded-2xl border-2 border-amber-500 shadow-[0_0_20px_rgba(245,158,11,0.15)] flex flex-col justify-between relative">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-slate-950 text-xs font-black px-3 py-1 rounded-full">Рекомендуем</div>
+                <div>
+                    <h3 class="text-lg font-black text-white">PRO Месяц</h3>
+                    <div class="text-2xl font-black text-amber-400 mt-2">990 ₽</div>
+                    <ul class="text-sm text-slate-300 mt-4 space-y-2">
+                        <li>✅ Всё из Старт</li>
+                        <li>✅ Безлимитный тренажер</li>
+                        <li>✅ Скачивание APK/EXE</li>
+                        <li>✅ Гидростенд и S7</li>
+                        <li>✅ Сертификаты</li>
+                    </ul>
+                </div>
+                <button class="mt-6 w-full btn-premium font-black py-2 rounded-xl">Оформить</button>
+            </div>
+
+            <!-- TEAM (Для компаний) -->
+            <div class="premium-card p-6 rounded-2xl border border-slate-700 flex flex-col justify-between bg-gradient-to-br from-slate-900 to-slate-800">
+                <div>
+                    <h3 class="text-lg font-black text-white">TEAM (Компания)</h3>
+                    <div class="text-2xl font-black text-white mt-2">6 900 ₽<span class="text-sm font-normal text-slate-400">/мес</span></div>
+                    <ul class="text-sm text-slate-400 mt-4 space-y-2">
+                        <li>✅ До 10 инженеров</li>
+                        <li>✅ Всё из PRO для каждого</li>
+                        <li>✅ Кабинет Инструктора</li>
+                        <li>✅ Логотип компании на сертификатах</li>
+                        <li>✅ Общая ведомость УКК</li>
+                    </ul>
+                </div>
+                <button onclick="document.getElementById('pricingModal').classList.replace('flex', 'hidden'); document.getElementById('cooperationModal').classList.replace('hidden', 'flex');" class="mt-6 w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 rounded-xl transition">Связаться</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модалка сотрудничества -->
+<div id="cooperationModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md hidden items-center justify-center z-[150] p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-lg w-full p-6 sm:p-8 relative">
+        <button onclick="document.getElementById('cooperationModal').classList.replace('flex', 'hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
+        <h2 class="text-2xl font-black text-white mb-2">Стать партнером</h2>
+        <p class="text-sm text-slate-400 mb-6">Заполните форму, и мы свяжемся с вами в течение 24 часов.</p>
+        <form class="space-y-4" onsubmit="event.preventDefault(); alert('Заявка отправлена! Мы свяжемся с вами.'); document.getElementById('cooperationModal').classList.replace('flex', 'hidden');">
+            <input type="text" placeholder="Ваше имя или Компания" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none">
+            <input type="email" placeholder="Email или Телефон" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none">
+            <select id="coopType" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none" onchange="document.getElementById('coopOther').classList.toggle('hidden', this.value !== 'other')">
+                <option value="team">🏢 Корпоративная подписка (TEAM на 10 мест)</option>
+                <option value="dealer">🤝 Стать дилером / партнером</option>
+                <option value="ads">📢 Реклама на платформе</option>
+                <option value="other">💡 Другое (свой вариант)</option>
+            </select>
+            <textarea id="coopOther" class="hidden w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none" rows="3" placeholder="Опишите ваше предложение..."></textarea>
+            <button type="submit" class="w-full btn-premium font-black py-3 rounded-xl">Отправить заявку</button>
+        </form>
+    </div>
+</div>
 </body>
 </html>
