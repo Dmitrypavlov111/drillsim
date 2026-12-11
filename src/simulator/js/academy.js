@@ -20,8 +20,9 @@ function renderCoursesCatalog() {
         const role = item.track; // TASK-39/TASK-40: роль профессии для фильтра карточек модулей
         const tag = item.roleLabel;
         const card = document.createElement('div');
+        card.setAttribute('data-role', item.track);
         card.innerHTML = `
-            <div data-role="${item.track}" class="h-full">
+            <div class="h-full">
                 <div class="premium-card p-5 rounded-2xl border border-slate-700 hover:border-amber-500 transition h-full flex flex-col justify-between shadow-lg">
                     <div>
                         <div class="flex justify-between items-start mb-3">
