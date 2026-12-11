@@ -15545,10 +15545,8 @@
                 }
 
                 if (closeBtn) closeBtn.classList.toggle('hidden', !st.active);
-                if (!st.active) {
-                    const m = document.getElementById('licenseGateModal');
-                    if (m) m.classList.remove('hidden');
-                }
+                // TASK-44: авто-попап подписки при загрузке отключён.
+                // Модалка открывается ТОЛЬКО по клику на кнопку «Подписка PRO» в меню.
             }
 
             const TOKEN_SIGN_SALT = 'DS-EXAM-HMAC-2026-99F1A4';
@@ -15648,7 +15646,8 @@
 
             window.addEventListener('load', () => {
                 updateLicenseUI();
-                enforceMandatoryRegistration();
+                // TASK-44: авто-попап регистрации/подписки при загрузке отключён.
+                // Модалка #modalRegister открывается только по явному действию пользователя.
             });
             updateLicenseUI();
         })();

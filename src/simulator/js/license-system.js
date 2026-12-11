@@ -233,9 +233,8 @@
         }
 
         if (closeBtn) closeBtn.classList.toggle('hidden', !st.active);
-        if (!st.active) {
-            window.openLicenseGateModal();
-        }
+        // TASK-44: авто-попап подписки при загрузке отключён.
+        // Модалка #pricingModal открывается ТОЛЬКО по клику на кнопку «Подписка PRO» в меню.
     }
 
     const TOKEN_SIGN_SALT = 'DS-EXAM-HMAC-2026-99F1A4';
