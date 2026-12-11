@@ -3637,7 +3637,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Жесткая фильтрация экзаменов
         examCards.forEach(card => {
-            card.style.display = (card.dataset.role === filter) ? 'flex' : 'none';
+            if (card.dataset.role === filter) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
         });
 
         // Жесткая фильтрация курсов (по data-role)
@@ -3646,7 +3650,11 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!card.classList.contains('exam-center-card')) {
                 // Если это карточка модуля, скрываем/показываем всю обертку таймлайна
                 const wrapper = card.closest('.relative.pl-8') || card; 
-                wrapper.style.display = (card.dataset.role === filter) ? 'block' : 'none';
+                if (card.dataset.role === filter) {
+                    wrapper.classList.remove('hidden');
+                } else {
+                    wrapper.classList.add('hidden');
+                }
             }
         });
     }
