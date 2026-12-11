@@ -19,6 +19,7 @@ function renderCoursesCatalog() {
         };
         const card = document.createElement('div');
         card.className = `bg-slate-900 rounded-2xl p-5 border flex flex-col justify-between transition shadow-lg ${done ? 'border-emerald-500/70' : (locked ? 'border-slate-700/80' : 'border-slate-700 hover:border-amber-400/70')}`;
+        card.dataset.role = item.track; // TASK-39: роль профессии для фильтра карточек модулей
         card.innerHTML = `
             <div class="space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
