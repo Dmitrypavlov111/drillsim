@@ -155,34 +155,3 @@ body.no-aos [data-aos] {
     to { opacity: 1; transform: translateY(0); }
 }
 
-/* Строгий список для курсов (без изменения JS) */
-#coursesCatalogGrid {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 12px !important;
-}
-
-#coursesCatalogGrid > div {
-    display: flex;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    padding: 16px 24px !important;
-    width: 100% !important;
-    margin: 0 !important;
-}
-
-/* Делаем текст внутри карточки горизонтальным */
-#coursesCatalogGrid > div > div:first-child {
-    display: flex !important;
-    align-items: center !important;
-    gap: 16px !important;
-    flex: 1 !important;
-}
-
-/* Кнопка "Открыть" прижимается вправо */
-#coursesCatalogGrid > div > button {
-    margin-top: 0 !important;
-    width: auto !important;
-    white-space: nowrap !important;
-}

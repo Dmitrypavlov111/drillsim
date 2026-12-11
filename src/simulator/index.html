@@ -1076,87 +1076,6 @@
                     </div>
                 </div>
 
-                <!-- ЦЕНТР ПРОФИЛЬНОЙ ПОДГОТОВКИ И АТТЕСТАЦИИ: ПОШАГОВЫЙ КУРС (ТЕОРИЯ -> СТЕНД -> ЭКЗАМЕН) -->
-                <div id="roleExamsCenterBox" class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border-2 border-amber-500/50 rounded-3xl p-5 space-y-4 shadow-2xl">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-800 pb-3">
-                        <div>
-                            <div class="text-[11px] font-extrabold text-amber-400 uppercase tracking-wider">🎓 Пошаговое обучение по специальностям (Шаг 1: Полная теория → Шаг 2: Лабораторный стенд → Шаг 3: Экзамен 20 вопросов)</div>
-                            <h3 class="text-base sm:text-lg font-black text-white mt-0.5">Комплексные программы подготовки и аттестации по профессиям</h3>
-                            <p class="text-xs text-slate-400">Выберите вашу специальность: сначала вы спокойно изучаете подробный инженерный конспект, затем тренируетесь на лабораторном стенде (или пульте бурильщика) и после этого сдаёте итоговый экзамен на сертификат:</p>
-                        </div>
-                        <button id="btnOpenKeyFromCourses" type="button" onclick="if(typeof shareSiteLink==='function')shareSiteLink()" class="bg-emerald-950/80 hover:bg-emerald-900 border border-emerald-500/60 text-emerald-300 font-extrabold text-xs px-3.5 py-2 rounded-xl shrink-0 transition">
-                            🔗 Отправить ссылку на курс
-                        </button>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div class="bg-slate-950 border border-amber-500/40 rounded-2xl p-4 flex flex-col justify-between space-y-3 hover:border-amber-400 transition">
-                            <div class="space-y-2">
-                                <div class="flex items-center justify-between text-[10px] font-extrabold text-amber-300 uppercase">
-                                    <span>🛢 Специальность №1</span>
-                                    <span class="mono bg-amber-500/20 px-2 py-0.5 rounded">6 глав + Пульт + 20 вопр.</span>
-                                </div>
-                                <div class="text-sm font-black text-white">Курс и экзамен Бурильщика и Помбура</div>
-                                <p class="text-[11px] text-slate-400 leading-snug">Полная теория по пульту СВП Gen-2, блокировкам PH-75 и тормозов, КШЦ, Stand Jump, проработке ствола и действиям при ГНВП.</p>
-                                <div class="text-[10px] text-amber-200/90 bg-amber-500/10 border border-amber-500/20 rounded-lg px-2.5 py-1.5 font-semibold">
-                                    1️⃣ Изучить теорию → 2️⃣ Отработать на пульте → 3️⃣ Сдать экзамен
-                                </div>
-                            </div>
-                            <div class="space-y-1.5 pt-1">
-                                <button type="button" data-launch-role-exam="exam_driller" data-start-step="theory" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs py-2.5 px-3 rounded-xl shadow transition">
-                                    Начать курс →
-                                </button>
-                                <button type="button" data-launch-role-exam="exam_driller" data-start-step="quiz" class="w-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 font-bold text-[11px] py-1.5 px-3 rounded-xl transition">
-                                    Сразу к тесту (20 вопр.)
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-950 border border-emerald-500/40 rounded-2xl p-4 flex flex-col justify-between space-y-3 hover:border-emerald-400 transition">
-                            <div class="space-y-2">
-                                <div class="flex items-center justify-between text-[10px] font-extrabold text-emerald-300 uppercase">
-                                    <span>🔧 Специальность №2</span>
-                                    <span class="mono bg-emerald-500/20 px-2 py-0.5 rounded">6 глав + Стенд + 20 вопр.</span>
-                                </div>
-                                <div class="text-sm font-black text-white">Курс и экзамен Механика СВП</div>
-                                <p class="text-[11px] text-slate-400 leading-snug">Полная теория по гидросхеме 11415740-SCH, клапанам UV1, RV1, RV2, PCC, SJR, PC1, AR5, всем 10 соленоидам, азоту N2, редуктору и Washpipe.</p>
-                                <div class="text-[10px] text-emerald-200/90 bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-2.5 py-1.5 font-semibold">
-                                    1️⃣ Изучить теорию → 2️⃣ Гидростенд (10 клапанов) → 3️⃣ Сдать экзамен
-                                </div>
-                            </div>
-                            <div class="space-y-1.5 pt-1">
-                                <button type="button" data-launch-role-exam="exam_mechanic" data-start-step="theory" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs py-2.5 px-3 rounded-xl shadow transition">
-                                    Начать курс →
-                                </button>
-                                <button type="button" data-launch-role-exam="exam_mechanic" data-start-step="quiz" class="w-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-emerald-300 font-bold text-[11px] py-1.5 px-3 rounded-xl transition">
-                                    Сразу к тесту (20 вопр.)
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-950 border border-cyan-500/40 rounded-2xl p-4 flex flex-col justify-between space-y-3 hover:border-cyan-400 transition">
-                            <div class="space-y-2">
-                                <div class="flex items-center justify-between text-[10px] font-extrabold text-cyan-300 uppercase">
-                                    <span>⚡ Специальность №3</span>
-                                    <span class="mono bg-cyan-500/20 px-2 py-0.5 rounded">6 глав + Стенд ЧРП + 20 вопр.</span>
-                                </div>
-                                <div class="text-sm font-black text-white">Курс и экзамен Электрика ЧРП и КИПиА</div>
-                                <p class="text-[11px] text-slate-400 leading-snug">Полная теория по шкафу ABB ACS880 (2×R8i), предзаряду PC01 (700В/350В), BCU AINF2, кодам 3210/3220/2340, энкодерам и карте ПЛК WAGO.</p>
-                                <div class="text-[10px] text-cyan-200/90 bg-cyan-500/10 border border-cyan-500/20 rounded-lg px-2.5 py-1.5 font-semibold">
-                                    1️⃣ Изучить теорию → 2️⃣ Стенд ЧРП ABB / WAGO → 3️⃣ Сдать экзамен
-                                </div>
-                            </div>
-                            <div class="space-y-1.5 pt-1">
-                                <button type="button" data-launch-role-exam="exam_electrician" data-start-step="theory" class="w-full bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-black text-xs py-2.5 px-3 rounded-xl shadow transition">
-                                    Начать курс →
-                                </button>
-                                <button type="button" data-launch-role-exam="exam_electrician" data-start-step="quiz" class="w-full bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300 font-bold text-[11px] py-1.5 px-3 rounded-xl transition">
-                                    Сразу к тесту (20 вопр.)
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
 
                 <!-- Сетка модулей -->
                             <div id="coursesRoleHeaderBar" class="hidden flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-2.5">
@@ -1169,6 +1088,7 @@
             <div id="coursesCatalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     <!-- Генерируется динамически -->
                 </div>
+            </div>
             </div>
 
             <!-- РЕЖИМ ОТКРЫТОГО УЧЕБНОГО МОДУЛЯ (КЛАССНАЯ КОМНАТА: ТЕОРИЯ + ИНТЕРАКТИВНЫЙ СТЕНД + ВОПРОСЫ) -->
@@ -3624,9 +3544,9 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const tabs = document.querySelectorAll('.course-tab-btn');
-    
+
     function filterContent(filter) {
-        // Красим активную кнопку
+        // 1. Красим кнопки
         tabs.forEach(t => {
             if (t.dataset.filter === filter) {
                 t.className = 'course-tab-btn px-6 py-2 rounded-xl font-bold bg-amber-500 text-slate-950 transition';
@@ -3635,27 +3555,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Ищем ВСЕ карточки внутри контейнера курсов
-        const container = document.getElementById('coursesCatalogGrid');
-        if (!container) return;
+        // 2. Фильтруем карточки экзаменов (Центр аттестации)
+        document.querySelectorAll('.exam-center-card').forEach(card => {
+            card.style.display = (card.dataset.role === filter) ? 'flex' : 'none';
+        });
 
-        const cards = container.querySelectorAll('.premium-card, .doc-card, .relative');
-        
-        cards.forEach(card => {
-            const text = card.textContent.toLowerCase();
-            let match = false;
-
-            if (filter === 'driller' && (text.includes('бурильщик') || text.includes('д-1') || text.includes('д-2') || text.includes('д-3') || text.includes('д-4'))) match = true;
-            if (filter === 'mechanic' && (text.includes('механик') || text.includes('м-1') || text.includes('м-2') || text.includes('м-3') || text.includes('м-4'))) match = true;
-            if (filter === 'electrician' && (text.includes('электрик') || text.includes('э-1') || text.includes('э-2') || text.includes('э-3') || text.includes('э-4'))) match = true;
-
-            if (match) {
-                card.classList.remove('hidden');
-                card.style.display = '';
-            } else {
-                card.classList.add('hidden');
-                card.style.display = 'none';
-            }
+        // 3. Фильтруем карточки курсов (по data-role)
+        document.querySelectorAll('#coursesCatalogGrid [data-role]').forEach(card => {
+            card.style.display = (card.dataset.role === filter) ? 'flex' : 'none';
         });
     }
 
@@ -3663,8 +3570,8 @@ document.addEventListener('DOMContentLoaded', () => {
         tab.addEventListener('click', () => filterContent(tab.dataset.filter));
     });
 
-    // Запускаем для Бурильщика по умолчанию
-    setTimeout(() => filterContent('driller'), 500); 
+    // Даем время academy.js отрисовать карточки и включаем Бурильщика
+    setTimeout(() => filterContent('driller'), 300);
 });
 </script>
 
