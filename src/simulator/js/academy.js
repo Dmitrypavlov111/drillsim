@@ -21,17 +21,17 @@ function renderCoursesCatalog() {
         const tag = item.roleLabel;
         const card = document.createElement('div');
         card.innerHTML = `
-            <div data-role="${role}" class="h-full">
+            <div data-role="${item.track}" class="h-full">
                 <div class="premium-card p-5 rounded-2xl border border-slate-700 hover:border-amber-500 transition h-full flex flex-col justify-between shadow-lg">
                     <div>
                         <div class="flex justify-between items-start mb-3">
-                            <span class="text-[10px] font-black text-amber-400 uppercase tracking-wider bg-slate-800 px-2 py-1 rounded">${module.tag || 'Модуль'}</span>
+                            <span class="text-[10px] font-black text-amber-400 uppercase tracking-wider bg-slate-800 px-2 py-1 rounded">${item.tag || item.type || 'Модуль'}</span>
                             <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-1 rounded">Открыт</span>
                         </div>
-                        <h3 class="text-base font-bold text-white mb-2 leading-tight">${module.title}</h3>
-                        <p class="text-xs text-slate-400 mb-4 line-clamp-3">${module.desc}</p>
+                        <h3 class="text-base font-bold text-white mb-2 leading-tight">${item.title}</h3>
+                        <p class="text-xs text-slate-400 mb-4 line-clamp-3">${item.desc}</p>
                     </div>
-                    <button class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 rounded-xl transition text-sm">
+                    <button data-open-lesson="${item.id}" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 rounded-xl transition text-sm">
                         Открыть урок
                     </button>
                 </div>
