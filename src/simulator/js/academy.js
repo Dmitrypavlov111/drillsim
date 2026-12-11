@@ -25,7 +25,9 @@ function renderCoursesCatalog() {
                 <div class="premium-card p-5 rounded-2xl border border-slate-700 hover:border-amber-500 transition h-full flex flex-col justify-between shadow-lg">
                     <div>
                         <div class="flex justify-between items-start mb-3">
-                            <span class="text-[10px] font-black text-amber-400 uppercase tracking-wider bg-slate-800 px-2 py-1 rounded">${item.tag || item.type || 'Модуль'}</span>
+                            <span class="text-[10px] font-black text-amber-400 uppercase tracking-wider bg-slate-800 px-2 py-1 rounded">
+                                ${item.track === 'driller' ? '🛢 Бурильщик' : item.track === 'mechanic' ? '🔧 Механик' : '⚡ Электрик'} • ${item.id ? item.id.toUpperCase() : 'Модуль'}
+                            </span>
                             <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-1 rounded">Открыт</span>
                         </div>
                         <h3 class="text-base font-bold text-white mb-2 leading-tight">${item.title}</h3>
