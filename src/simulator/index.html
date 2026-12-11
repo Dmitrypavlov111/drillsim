@@ -3624,11 +3624,9 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const tabs = document.querySelectorAll('.course-tab-btn');
-    const examCards = document.querySelectorAll('.exam-center-card'); // Карточки экзаменов
-    const courseCards = document.querySelectorAll('#coursesCatalogGrid > div'); // Карточки курсов
+    const examCards = document.querySelectorAll('.exam-center-card');
 
     function filterContent(filter) {
-        // 1. Меняем стиль активной кнопки
         tabs.forEach(t => {
             if (t.dataset.filter === filter) {
                 t.className = 'course-tab-btn px-6 py-2 rounded-xl font-bold bg-amber-500 text-slate-950 transition';
@@ -3637,24 +3635,19 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // 2. Фильтруем карточки экзаменов (в Центре аттестации)
+        // Жесткая фильтрация экзаменов
         examCards.forEach(card => {
-            const text = card.textContent.toLowerCase();
-            let show = false;
-            if (filter === 'driller' && text.includes('бурильщик')) show = true;
-            if (filter === 'mechanic' && text.includes('механик')) show = true;
-            if (filter === 'electrician' && text.includes('электрик')) show = true;
-            card.style.display = show ? 'flex' : 'none';
+            card.style.display = (card.dataset.role === filter) ? 'flex' : 'none';
         });
 
-        // 3. Фильтруем карточки курсов (в каталоге)
-        courseCards.forEach(card => {
-            const text = card.textContent.toLowerCase();
-            let show = false;
-            if (filter === 'driller' && (text.includes('бурильщик') || text.includes('пульт'))) show = true;
-            if (filter === 'mechanic' && (text.includes('механик') || text.includes('гидравлика'))) show = true;
-            if (filter === 'electrician' && (text.includes('электрик') || text.includes('чрп') || text.includes('acs880'))) show = true;
-            card.style.display = show ? 'flex' : 'none';
+        // Жесткая фильтрация курсов (по data-role)
+        document.querySelectorAll('[data-role]').forEach(card => {
+            // Проверяем только карточки, которые не являются экзаменами (чтобы не скрыть контейнер)
+            if (!card.classList.contains('exam-center-card')) {
+                // Если это карточка модуля, скрываем/показываем всю обертку таймлайна
+                const wrapper = card.closest('.relative.pl-8') || card; 
+                wrapper.style.display = (card.dataset.role === filter) ? 'block' : 'none';
+            }
         });
     }
 
@@ -3662,8 +3655,7 @@ document.addEventListener('DOMContentLoaded', () => {
         tab.addEventListener('click', () => filterContent(tab.dataset.filter));
     });
 
-    // По умолчанию показываем Бурильщика
-    filterContent('driller');
+    filterContent('driller'); // По умолчанию
 });
 </script>
 

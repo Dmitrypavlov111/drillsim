@@ -17,32 +17,25 @@ function renderCoursesCatalog() {
             mechanic: 'border-emerald-500/40 text-emerald-300 bg-emerald-500/10',
             electrician: 'border-cyan-500/40 text-cyan-300 bg-cyan-500/10'
         };
+        const role = item.track; // TASK-39/TASK-40: роль профессии для фильтра карточек модулей
+        const tag = item.roleLabel;
         const card = document.createElement('div');
-        card.className = `bg-slate-900 rounded-2xl p-5 border flex flex-col justify-between transition shadow-lg ${done ? 'border-emerald-500/70' : (locked ? 'border-slate-700/80' : 'border-slate-700 hover:border-amber-400/70')}`;
-        card.dataset.role = item.track; // TASK-39: роль профессии для фильтра карточек модулей
         card.innerHTML = `
-            <div class="space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${trackColors[item.track]}">
-                        ${item.roleLabel}
-                    </span>
-                    <span class="text-[11px] mono font-bold ${done ? 'text-emerald-400' : 'text-slate-400'}">
-                        ${done ? '✅ АТТЕСТОВАН' : (locked ? '🔒 PRO' : 'ОТКРЫТ')}
-                    </span>
+            <div class="relative pl-8 pb-8 border-l-2 border-slate-700 ml-4" data-role="${role}">
+                <!-- Маркер таймлайна -->
+                <div class="absolute -left-[9px] top-2 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-slate-950"></div>
+
+                <!-- Сама карточка -->
+                <div class="premium-card p-5 rounded-2xl border border-slate-700 hover:border-amber-500 transition shadow-lg">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs font-black text-amber-400 uppercase tracking-wider">${tag}</span>
+                        <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded">Открыт</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">${item.title}</h3>
+                    <p class="text-sm text-slate-400 mb-4">${item.desc}</p>
+                    <button data-open-lesson="${item.id}" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-2 rounded-xl transition">Открыть урок</button>
                 </div>
-                <h3 class="text-base font-bold text-white leading-snug">${item.title}</h3>
-                <button type="button" class="text-xs text-amber-400 hover:text-amber-300 mt-2 font-bold" onclick="this.nextElementSibling.classList.toggle('hidden')">Подробнее ▼</button>
-                <div class="course-desc hidden mt-2"><p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p></div>
-                <div class="flex flex-wrap gap-1.5 pt-1 text-[10px] font-semibold text-slate-300">
-                    <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">📖 Теория (${item.pages})</span>
-                    <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">${item.track === 'driller' ? '🎛 Практика на пульте' : '🛠 Стенд наладки узла'}</span>
-                    <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700">📝 Вопросы (${item.quiz.length})</span>
-                </div>
-                <div class="mt-4"><div class="course-progress-track"><div class="course-progress-fill" style="width: 0%;"></div></div></div>
             </div>
-            <button data-open-lesson="${item.id}" class="mt-4 w-full py-2.5 px-3 rounded-xl font-extrabold text-xs transition ${locked ? 'bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 border border-amber-500/50' : 'bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow'}">
-                ${locked ? '🔒 Разблокировать спецкурс в PRO / B2B' : '📖 Открыть урок: Теория + Стенд + Тест →'}
-            </button>
         `;
         grid.appendChild(card);
     });
