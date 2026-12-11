@@ -3624,9 +3624,9 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
     const tabs = document.querySelectorAll('.course-tab-btn');
-    const examCards = document.querySelectorAll('.exam-center-card');
-
+    
     function filterContent(filter) {
+        // Красим активную кнопку
         tabs.forEach(t => {
             if (t.dataset.filter === filter) {
                 t.className = 'course-tab-btn px-6 py-2 rounded-xl font-bold bg-amber-500 text-slate-950 transition';
@@ -3635,26 +3635,26 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Жесткая фильтрация экзаменов
-        examCards.forEach(card => {
-            if (card.dataset.role === filter) {
+        // Ищем ВСЕ карточки внутри контейнера курсов
+        const container = document.getElementById('coursesCatalogGrid');
+        if (!container) return;
+
+        const cards = container.querySelectorAll('.premium-card, .doc-card, .relative');
+        
+        cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            let match = false;
+
+            if (filter === 'driller' && (text.includes('бурильщик') || text.includes('д-1') || text.includes('д-2') || text.includes('д-3') || text.includes('д-4'))) match = true;
+            if (filter === 'mechanic' && (text.includes('механик') || text.includes('м-1') || text.includes('м-2') || text.includes('м-3') || text.includes('м-4'))) match = true;
+            if (filter === 'electrician' && (text.includes('электрик') || text.includes('э-1') || text.includes('э-2') || text.includes('э-3') || text.includes('э-4'))) match = true;
+
+            if (match) {
                 card.classList.remove('hidden');
+                card.style.display = '';
             } else {
                 card.classList.add('hidden');
-            }
-        });
-
-        // Жесткая фильтрация курсов (по data-role)
-        document.querySelectorAll('[data-role]').forEach(card => {
-            // Проверяем только карточки, которые не являются экзаменами (чтобы не скрыть контейнер)
-            if (!card.classList.contains('exam-center-card')) {
-                // Если это карточка модуля, скрываем/показываем всю обертку таймлайна
-                const wrapper = card.closest('.relative.pl-8') || card; 
-                if (card.dataset.role === filter) {
-                    wrapper.classList.remove('hidden');
-                } else {
-                    wrapper.classList.add('hidden');
-                }
+                card.style.display = 'none';
             }
         });
     }
@@ -3663,7 +3663,8 @@ document.addEventListener('DOMContentLoaded', () => {
         tab.addEventListener('click', () => filterContent(tab.dataset.filter));
     });
 
-    filterContent('driller'); // По умолчанию
+    // Запускаем для Бурильщика по умолчанию
+    setTimeout(() => filterContent('driller'), 500); 
 });
 </script>
 
