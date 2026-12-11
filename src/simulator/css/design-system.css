@@ -163,7 +163,7 @@ body.no-aos [data-aos] {
 }
 
 #coursesCatalogGrid > div {
-    display: flex !important;
+    display: flex;
     flex-direction: row !important;
     align-items: center !important;
     justify-content: space-between !important;
