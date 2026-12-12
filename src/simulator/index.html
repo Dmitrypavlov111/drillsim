@@ -1715,7 +1715,7 @@
                     </div>
 
                     <div class="lg:col-span-5 bg-slate-900 border border-slate-700 rounded-3xl p-5 space-y-4">
-                        <h3 class="text-base font-black text-white">2. Контроль кованых штропов (p. 7-8) и ремня энкодера (p. 6-5)</h3>
+                        <h3 class="text-base font-black text-white">2. Контроль кованых штропов (p. 7-8)</h3>
                         <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-2.5 text-xs">
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
@@ -1733,19 +1733,13 @@
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-2">
-                                <input id="linkDimC" type="number" step="0.01" placeholder="Замер C (верх, in)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white mono">
-                                <input id="linkDimA" type="number" step="0.01" placeholder="Замер A (низ, in)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white mono">
+                                <input id="linkInputC" type="number" step="0.01" placeholder="Замер C (верх, in)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white mono">
+                                <input id="linkInputA" type="number" step="0.01" placeholder="Замер A (низ, in)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white mono">
                             </div>
                             <div id="linkResultBox" class="mt-4 p-3 rounded-xl border hidden text-sm font-bold"></div>
                             <div id="linkNoteOut" class="text-slate-400 leading-relaxed">
                                 Сверьте замеры верхнего уха <b>C</b> и нижнего уха <b>A</b> с таблицей допуска для выбранного тоннажа в разделе 7-8 SM00856; при локальном износе или трещинах штропы бракуются.
                             </div>
-                        </div>
-                        <div id="encoderBeltBox" class="bg-amber-950/30 border border-amber-500/40 rounded-2xl p-4 text-xs space-y-1.5 text-slate-300">
-                            <div class="font-black text-amber-300">⚠ Ремень энкодера и крышки (SM00856 p. 6-5):</div>
-                            <p>• Натяжение ремня энкодера <b>строго пружинное</b> — <b>запрещено натягивать вручную!</b></p>
-                            <p>• Болты салазок (sled hold-down): <b>7 ft-lb</b> (9.5 Н·м).</p>
-                            <p>• Крышки доступа (access covers): <b>15 ft-lb</b> (20.3 Н·м).</p>
                         </div>
                     </div>
                 </div>
@@ -3647,59 +3641,35 @@ window.openCheckout = function(plan) {
 };
 </script>
 <script>
-// TASK-35: Разблокировка, печать и динамическое заполнение сертификата
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Логика разблокировки
     const isPassed = localStorage.getItem('drillsim_exam_passed') === 'true';
     const overlay = document.getElementById('certLockOverlay');
     const actionBtns = document.getElementById('certActionButtons');
-
     if (isPassed && overlay && actionBtns) {
         overlay.style.display = 'none';
         actionBtns.classList.remove('hidden');
         actionBtns.classList.add('flex');
     }
-
-    // 2. Кнопка печати
     const printBtn = document.getElementById('btnPrintCert');
     if (printBtn) printBtn.addEventListener('click', () => window.print());
 
-    // 3. Динамическое заполнение
     const certName = document.getElementById('certStudentName');
     if (certName) {
         certName.textContent = localStorage.getItem('drillsim_user_name') || 'Выпускник DrillSim';
         document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
-
         const role = localStorage.getItem('drillsim_passed_role') || 'Бурильщик СВП';
         document.getElementById('certProfession').textContent = role;
-
-        // Выбор модулей в зависимости от профессии
         const modulesMap = {
-            'Бурильщик СВП': [
-                'Теория: Пульт управления Gen-2 и блокировки',
-                'Практика: Наращивание свечи и режим Stand Jump',
-                'Практика: Ликвидация ГНВП и работа с КШЦ'
-            ],
-            'Механик СВП': [
-                'Теория: Гидроманифольд и уставки клапанов (RV1, UV1)',
-                'Практика: Обслуживание Washpipe и системы смазки',
-                'Практика: Моменты затяжки фланцевых соединений (DS00008)'
-            ],
-            'Электрик ЧРП': [
-                'Теория: ЧРП ABB ACS880 и схема предзаряда',
-                'Практика: Диагностика ПЛК WAGO и чтение кодов ошибок',
-                'Практика: Проверка цепей аварийного останова (E-Stop)'
-            ]
+            'Бурильщик СВП': ['Теория: Пульт управления Gen-2 и блокировки', 'Практика: Наращивание свечи и режим Stand Jump', 'Практика: Ликвидация ГНВП и работа с КШЦ'],
+            'Механик СВП': ['Теория: Гидроманифольд и уставки клапанов (RV1, UV1)', 'Практика: Обслуживание Washpipe и системы смазки', 'Практика: Моменты затяжки фланцевых соединений (DS00008)'],
+            'Электрик ЧРП': ['Теория: ЧРП ABB ACS880 и схема предзаряда', 'Практика: Диагностика ПЛК WAGO и чтение кодов ошибок', 'Практика: Проверки цепей аварийного останова (E-Stop)']
         };
-
         const modulesList = document.getElementById('certModulesList');
         if (modulesList) {
             modulesList.innerHTML = '';
             const mods = modulesMap[role] || modulesMap['Бурильщик СВП'];
             mods.forEach(m => {
-                const li = document.createElement('li');
-                li.textContent = m;
-                modulesList.appendChild(li);
+                const li = document.createElement('li'); li.textContent = m; modulesList.appendChild(li);
             });
         }
     }
@@ -3764,19 +3734,16 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 <script>
+// TASK-55: Калькулятор штропов (Пункт 2) — сравнение с допуском 2.5 in
 document.addEventListener('DOMContentLoaded', () => {
-    const headers = Array.from(document.querySelectorAll('h3, h2, div'));
-    const header = headers.find(el => el.textContent.includes('Контроль кованых штропов'));
-    if (!header) return;
-
-    const card = header.closest('.premium-card') || header.parentElement.parentElement;
-    const inputs = card.querySelectorAll('input');
+    const inputC = document.getElementById('linkInputC');
+    const inputA = document.getElementById('linkInputA');
     const resultBox = document.getElementById('linkResultBox');
-    if (!resultBox) return;
+    if (!inputC || !inputA || !resultBox) return;
 
     const calculate = () => {
-        const valC = parseFloat(inputs[0].value);
-        const valA = parseFloat(inputs[1].value);
+        const valC = parseFloat(inputC.value);
+        const valA = parseFloat(inputA.value);
         if (isNaN(valC) || isNaN(valA)) {
             resultBox.classList.add('hidden');
             return;
@@ -3790,7 +3757,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    inputs.forEach(input => input.addEventListener('input', calculate));
+    inputC.addEventListener('input', calculate);
+    inputA.addEventListener('input', calculate);
 });
 </script>
 
