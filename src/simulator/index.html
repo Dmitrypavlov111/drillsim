@@ -3744,16 +3744,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const calculate = () => {
         const valC = parseFloat(inputC.value);
         const valA = parseFloat(inputA.value);
+        
         if (isNaN(valC) || isNaN(valA)) {
             resultBox.classList.add('hidden');
             return;
         }
-        if (valC > 2.5 && valA > 2.5) {
+
+        // Защита от дурака: замер не может быть меньше 1 и больше 6 дюймов
+        if (valC < 1.0 || valC > 6.0 || valA < 1.0 || valA > 6.0) {
+            resultBox.textContent = '⚠️ Некорректный замер. Введите значение от 1.0 до 6.0 дюймов';
+            resultBox.className = 'mt-4 p-3 rounded-xl border border-amber-500 bg-amber-500/10 text-amber-400 text-sm font-bold block';
+            return;
+        }
+
+        // Если замеры вменяемые, проверяем износ (порог 2.5 дюйма)
+        if (valC >= 2.5 && valA >= 2.5) {
             resultBox.textContent = '✅ Штропы годны к эксплуатации';
-            resultBox.className = 'mt-4 p-3 rounded-xl border border-emerald-500 bg-emerald-500/10 text-emerald-400 text-sm font-bold';
+            resultBox.className = 'mt-4 p-3 rounded-xl border border-emerald-500 bg-emerald-500/10 text-emerald-400 text-sm font-bold block';
         } else {
             resultBox.textContent = '❌ Износ превышает допуск. Штропы подлежат списанию';
-            resultBox.className = 'mt-4 p-3 rounded-xl border border-red-500 bg-red-500/10 text-red-400 text-sm font-bold';
+            resultBox.className = 'mt-4 p-3 rounded-xl border border-red-500 bg-red-500/10 text-red-400 text-sm font-bold block';
         }
     };
 
