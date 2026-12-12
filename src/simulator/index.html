@@ -1736,6 +1736,7 @@
                                 <input id="linkDimC" type="number" step="0.01" placeholder="Замер C (верх, in)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white mono">
                                 <input id="linkDimA" type="number" step="0.01" placeholder="Замер A (низ, in)" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-2 text-white mono">
                             </div>
+                            <div id="linkResultBox" class="mt-4 p-3 rounded-xl border hidden text-sm font-bold"></div>
                             <div id="linkNoteOut" class="text-slate-400 leading-relaxed">
                                 Сверьте замеры верхнего уха <b>C</b> и нижнего уха <b>A</b> с таблицей допуска для выбранного тоннажа в разделе 7-8 SM00856; при локальном износе или трещинах штропы бракуются.
                             </div>
@@ -3759,6 +3760,37 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const headers = Array.from(document.querySelectorAll('h3, h2, div'));
+    const header = headers.find(el => el.textContent.includes('Контроль кованых штропов'));
+    if (!header) return;
+
+    const card = header.closest('.premium-card') || header.parentElement.parentElement;
+    const inputs = card.querySelectorAll('input');
+    const resultBox = document.getElementById('linkResultBox');
+    if (!resultBox) return;
+
+    const calculate = () => {
+        const valC = parseFloat(inputs[0].value);
+        const valA = parseFloat(inputs[1].value);
+        if (isNaN(valC) || isNaN(valA)) {
+            resultBox.classList.add('hidden');
+            return;
+        }
+        if (valC > 2.5 && valA > 2.5) {
+            resultBox.textContent = '✅ Штропы годны к эксплуатации';
+            resultBox.className = 'mt-4 p-3 rounded-xl border border-emerald-500 bg-emerald-500/10 text-emerald-400 text-sm font-bold';
+        } else {
+            resultBox.textContent = '❌ Износ превышает допуск. Штропы подлежат списанию';
+            resultBox.className = 'mt-4 p-3 rounded-xl border border-red-500 bg-red-500/10 text-red-400 text-sm font-bold';
+        }
+    };
+
+    inputs.forEach(input => input.addEventListener('input', calculate));
 });
 </script>
 
