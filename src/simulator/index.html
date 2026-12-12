@@ -156,7 +156,7 @@
             <button data-switch-tab="sim" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🎛</span> Пульт СВП</button>
             <button data-switch-tab="hydraulic" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🔧</span> Гидростенд</button>
             <button data-switch-tab="s7studio" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">💻</span> S7 TD Studio</button>
-            <button data-switch-tab="tools" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🛠</span> Справочник</button>
+            <button data-switch-tab="tools" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-bold text-slate-700 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"><span class="text-lg">🛠</span> Инженерные инструменты</button>
         </div>
         <div class="space-y-1">
             <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-2">ЛИЧНОЕ</div>
@@ -1353,12 +1353,17 @@
         <div class="max-w-5xl mx-auto px-4 py-8 sm:py-10 space-y-6">
             <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
                 <div>
-                    <div class="text-xs font-extrabold text-cyan-400 uppercase tracking-wider">Справочник и Диагностика СВП TDS-11SA</div>
+                    <div class="text-xs font-extrabold text-cyan-400 uppercase tracking-wider">Инженерные инструменты</div>
                     <h2 class="text-2xl sm:text-3xl font-black text-white mt-0.5">Выберите нужный инструмент</h2>
                 </div>
                 <button type="button" data-route="#/home" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl transition">
                     ← На главную
                 </button>
+            </div>
+
+            <div class="mb-8 relative max-w-md mx-auto">
+                <input type="text" id="toolSearchInput" placeholder="Поиск инструмента (например: моменты, ГСМ, ошибки)..." class="w-full bg-slate-900 border border-slate-700 rounded-2xl px-5 py-3.5 text-white focus:border-amber-500 outline-none transition shadow-lg">
+                <span class="absolute right-4 top-3.5 text-slate-500">🔍</span>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -3696,6 +3701,63 @@ document.addEventListener('DOMContentLoaded', () => {
                 modulesList.appendChild(li);
             });
         }
+    }
+});
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const container = document.querySelector('#tabView-tools .grid');
+    if (!container) return; // Если сетки нет, выходим
+
+    // Получаем все карточки
+    const allCards = Array.from(container.children);
+    container.innerHTML = ''; // Очищаем старую сетку
+
+    // Создаем 3 категории
+    const categories = [
+        { title: '📐 Калькуляторы и расчеты', ids: ['Калькулятор моментов', 'Допуски износа', 'Подбор ГСМ'] },
+        { title: '🔍 Диагностика и коды', ids: ['Поиск отказов', 'Коды ЧРП'] },
+        { title: '📖 Справочные данные', ids: ['График ТО', 'Карта портов', 'Учебный мануал', 'SOP'] }
+    ];
+
+    categories.forEach(cat => {
+        // Создаем заголовок категории
+        const header = document.createElement('h3');
+        header.className = 'text-xl font-bold text-white mt-8 mb-4 border-b border-slate-800 pb-2';
+        header.textContent = cat.title;
+        container.parentNode.insertBefore(header, container);
+
+        // Создаем новую сетку для этой категории
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8';
+
+        // Ищем подходящие карточки и переносим их
+        cat.ids.forEach(idText => {
+            const card = allCards.find(c => c.textContent.includes(idText));
+            if (card) grid.appendChild(card);
+        });
+
+        container.parentNode.insertBefore(grid, container);
+    });
+
+    container.remove(); // Удаляем старую пустую сетку
+
+    // Логика поиска
+    const searchInput = document.getElementById('toolSearchInput');
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            document.querySelectorAll('#tabView-tools .grid > div, #tabView-tools .grid > button').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = '';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
     }
 });
 </script>
