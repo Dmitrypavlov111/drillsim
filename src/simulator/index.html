@@ -16,6 +16,8 @@
     </script>
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/design-system.css">
+    <!-- TASK-59: стили печати сертификата -->
+    <link rel="stylesheet" href="css/print.css" media="print">
     <!-- TASK-10: AOS (Animate On Scroll) — мягкое появление секций главной страницы -->
     <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
     <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
@@ -1299,8 +1301,15 @@
                         </div>
                     </div>
 
-                    <!-- TASK-35: Сертификат (дата, замок, динамические модули) -->
-                    <div id="certificateBox" class="mt-8 relative premium-card rounded-3xl p-8 border-4 border-amber-500 max-w-3xl mx-auto overflow-hidden">
+                    <!-- TASK-59: Переключатель сертификатов под 3 профессии -->
+                    <div class="flex justify-center gap-2 mt-8 mb-4" id="certTabs">
+                        <button onclick="switchCert('driller')" data-cert="driller" class="cert-tab-btn px-4 py-2 rounded-xl font-bold bg-amber-500 text-slate-950 transition">🛢 Бурильщик</button>
+                        <button onclick="switchCert('mechanic')" data-cert="mechanic" class="cert-tab-btn px-4 py-2 rounded-xl font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">🔧 Механик</button>
+                        <button onclick="switchCert('electrician')" data-cert="electrician" class="cert-tab-btn px-4 py-2 rounded-xl font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">⚡ Электрик</button>
+                    </div>
+
+                    <!-- TASK-59: Сертификат (дата, замок, динамические модули) -->
+                    <div id="certificateBox" class="mt-4 relative premium-card rounded-3xl p-8 border-4 border-amber-500 max-w-3xl mx-auto overflow-hidden">
                         <!-- Контент сертификата -->
                         <div class="text-center space-y-4 relative z-0">
                             <img id="certCompanyLogo" src="" class="hidden h-16 mx-auto object-contain mb-4" alt="Логотип компании">
@@ -1327,14 +1336,14 @@
                         <div id="certLockOverlay" class="absolute inset-0 bg-slate-900/90 backdrop-blur-md flex flex-col items-center justify-center z-10">
                             <div class="text-5xl mb-4">🔒</div>
                             <h3 class="text-xl font-black text-white mb-2">Сертификат заблокирован</h3>
-                            <p class="text-sm text-slate-400 text-center px-4 mb-4">Экзамен по данной специальности ещё не сдан.<br>Пройдите тест в разделе «Курсы», чтобы получить сертификат.</p>
+                            <p class="text-sm text-slate-400 text-center px-4 mb-4">Экзамен по данной специальности ещё не сдан.<br>Пройдите тест в разделе «Курсы».</p>
                             <button type="button" data-route="#/courses" class="btn-premium px-6 py-2 rounded-xl text-sm font-bold">Перейти к курсам</button>
                         </div>
                     </div>
 
                     <!-- Кнопка печати (вне сертификата) -->
                     <div id="certActionButtons" class="hidden justify-center mt-6">
-                        <button id="btnPrintCert" class="btn-premium px-8 py-3 rounded-xl font-bold text-sm">🖨 Скачать PDF</button>
+                        <button id="btnPrintCert" onclick="window.print()" class="btn-premium px-8 py-3 rounded-xl font-bold text-sm">🖨 Скачать PDF</button>
                     </div>
                 </div>
             </div>
@@ -2520,6 +2529,21 @@
         </div>
     </div>
 
+    <!-- TASK-59: Фикс мигания при F5 — мгновенный показ нужной вкладки до загрузки внешних скриптов -->
+    <script>
+    (function() {
+        var hash = (location.hash || '').replace('#/', '').replace('#', '') || 'home';
+        var tabs = document.querySelectorAll('.site-view');
+        tabs.forEach(function(t) {
+            if (t.id === 'tabView-' + hash) {
+                t.classList.remove('hidden');
+            } else {
+                t.classList.add('hidden');
+            }
+        });
+    })();
+    </script>
+
     <!-- ОБЯЗАТЕЛЬНЫЙ ЮРИДИЧЕСКИЙ ПОДВАЛ САЙТА (ПОДВАЛ САЙТА) -->
     <footer class="bg-slate-950 border-t border-slate-800/90 py-5 px-4 text-xs text-slate-400 mt-auto">
         <div class="max-w-[1650px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -3641,39 +3665,125 @@ window.openCheckout = function(plan) {
 };
 </script>
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-    const isPassed = localStorage.getItem('drillsim_exam_passed') === 'true';
-    const overlay = document.getElementById('certLockOverlay');
-    const actionBtns = document.getElementById('certActionButtons');
-    if (isPassed && overlay && actionBtns) {
-        overlay.style.display = 'none';
-        actionBtns.classList.remove('hidden');
-        actionBtns.classList.add('flex');
-    }
-    const printBtn = document.getElementById('btnPrintCert');
-    if (printBtn) printBtn.addEventListener('click', () => window.print());
+(function() {
+    const ROLES = {
+        driller: { title: 'Бурильщик СВП', modules: [
+            'Теория: Пульт управления Gen-2 и блокировки',
+            'Практика: Наращивание свечи и режим Stand Jump',
+            'Практика: Ликвидация ГНВП и работа с КШЦ'
+        ]},
+        mechanic: { title: 'Механик СВП', modules: [
+            'Теория: Гидроманифольд и уставки клапанов (RV1, UV1)',
+            'Практика: Обслуживание Washpipe и системы смазки',
+            'Практика: Моменты затяжки фланцевых соединений (DS00008)'
+        ]},
+        electrician: { title: 'Электрик ЧРП', modules: [
+            'Теория: ЧРП ABB ACS880 и схема предзаряда',
+            'Практика: Диагностика ПЛК WAGO и чтение кодов ошибок',
+            'Практика: Проверка цепей аварийного останова (E-Stop)'
+        ]}
+    };
 
-    const certName = document.getElementById('certStudentName');
-    if (certName) {
-        certName.textContent = localStorage.getItem('drillsim_user_name') || 'Выпускник DrillSim';
+    let currentCertRole = 'driller';
+    let serverStatus = {};
+
+    function getEmail() {
+        return localStorage.getItem('drillsim_user_contact') || localStorage.getItem('drillsim_user_email') || '';
+    }
+
+    function updateCertTabs(activeRole) {
+        document.querySelectorAll('.cert-tab-btn').forEach(btn => {
+            const isActive = btn.dataset.cert === activeRole;
+            btn.className = isActive
+                ? 'cert-tab-btn px-4 py-2 rounded-xl font-bold bg-amber-500 text-slate-950 transition'
+                : 'cert-tab-btn px-4 py-2 rounded-xl font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+        });
+    }
+
+    function renderCert(role) {
+        const info = ROLES[role];
+        if (!info) return;
+        document.getElementById('certProfession').textContent = info.title;
+        document.getElementById('certStudentName').textContent =
+            localStorage.getItem('drillsim_user_name') || 'Выпускник DrillSim';
         document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
-        const role = localStorage.getItem('drillsim_passed_role') || 'Бурильщик СВП';
-        document.getElementById('certProfession').textContent = role;
-        const modulesMap = {
-            'Бурильщик СВП': ['Теория: Пульт управления Gen-2 и блокировки', 'Практика: Наращивание свечи и режим Stand Jump', 'Практика: Ликвидация ГНВП и работа с КШЦ'],
-            'Механик СВП': ['Теория: Гидроманифольд и уставки клапанов (RV1, UV1)', 'Практика: Обслуживание Washpipe и системы смазки', 'Практика: Моменты затяжки фланцевых соединений (DS00008)'],
-            'Электрик ЧРП': ['Теория: ЧРП ABB ACS880 и схема предзаряда', 'Практика: Диагностика ПЛК WAGO и чтение кодов ошибок', 'Практика: Проверки цепей аварийного останова (E-Stop)']
-        };
-        const modulesList = document.getElementById('certModulesList');
-        if (modulesList) {
-            modulesList.innerHTML = '';
-            const mods = modulesMap[role] || modulesMap['Бурильщик СВП'];
-            mods.forEach(m => {
-                const li = document.createElement('li'); li.textContent = m; modulesList.appendChild(li);
-            });
+
+        const list = document.getElementById('certModulesList');
+        list.innerHTML = '';
+        info.modules.forEach(m => {
+            const li = document.createElement('li');
+            li.textContent = m;
+            list.appendChild(li);
+        });
+
+        const passedLocal = localStorage.getItem('drillsim_passed_' + role) === 'true';
+        const passedServer = serverStatus[role] && serverStatus[role].passed;
+        const isPassed = passedLocal || passedServer;
+
+        const overlay = document.getElementById('certLockOverlay');
+        const actionBtns = document.getElementById('certActionButtons');
+        if (isPassed) {
+            overlay.style.display = 'none';
+            actionBtns.classList.remove('hidden');
+            actionBtns.classList.add('flex');
+        } else {
+            overlay.style.display = '';
+            actionBtns.classList.add('hidden');
+            actionBtns.classList.remove('flex');
         }
     }
-});
+
+    window.switchCert = function(role) {
+        currentCertRole = role;
+        updateCertTabs(role);
+        renderCert(role);
+    };
+
+    async function loadServerStatus() {
+        const email = getEmail();
+        if (!email) return;
+        try {
+            const res = await fetch('/api/exam.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({action: 'status', email})
+            });
+            const data = await res.json();
+            if (data.ok && data.results) {
+                serverStatus = data.results;
+                // Обновляем localStorage для консистентности
+                Object.keys(serverStatus).forEach(r => {
+                    if (serverStatus[r].passed) {
+                        localStorage.setItem('drillsim_passed_' + r, 'true');
+                    }
+                });
+            }
+        } catch (e) { /* offline */ }
+        renderCert(currentCertRole);
+    }
+
+    function init() {
+        updateCertTabs(currentCertRole);
+        renderCert(currentCertRole);
+        loadServerStatus();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+    // Обновление при переходе на профиль
+    window.addEventListener('hashchange', () => {
+        if (location.hash === '#/profile' || location.hash === '#profile') {
+            loadServerStatus();
+        }
+    });
+
+    // Экспорт для exams-engine.js
+    window.updateCertificateState = function() { renderCert(currentCertRole); };
+})();
 </script>
 
 

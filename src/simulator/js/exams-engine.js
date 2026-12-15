@@ -73,10 +73,31 @@ function finishExam() {
     if (percent >= 80) {
         // Успех
         localStorage.setItem('drillsim_exam_passed', 'true');
+        // TASK-59: раздельный флаг сдачи по каждой роли
+        localStorage.setItem('drillsim_passed_' + state.role, 'true');
         localStorage.setItem('drillsim_passed_role', window.ExamsData[state.role].title);
         document.getElementById('examSuccessRole').textContent = window.ExamsData[state.role].title;
         document.getElementById('examSuccessScore').textContent = `${state.score} из ${total} (${percent}%)`;
         document.getElementById('examSuccessModal').classList.replace('hidden', 'flex');
+
+        // TASK-59: Отправляем результат на сервер
+        try {
+            const email = localStorage.getItem('drillsim_user_contact') || localStorage.getItem('drillsim_user_email') || '';
+            if (email && email.includes('@')) {
+                fetch('/api/exam.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        action: 'save',
+                        email: email,
+                        role: state.role,
+                        score: state.score,
+                        total: state.questions.length,
+                        passed: true
+                    })
+                }).catch(() => {});
+            }
+        } catch (e) {}
     } else {
         // Провал
         document.getElementById('examFailScore').textContent = `${state.score} из ${total} (${percent}%)`;
