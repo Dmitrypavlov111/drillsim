@@ -1323,9 +1323,9 @@
             <div class="text-xs font-bold text-slate-400 uppercase mb-2">Пройденные модули:</div>
             <ul id="certModulesList" class="text-sm text-slate-300 list-disc pl-5 space-y-1"></ul>
         </div>
-        <div class="flex justify-between items-end pt-8 text-xs text-slate-500">
+        <div class="flex justify-between items-end pt-8 pb-16 text-xs text-slate-500">
             <div>Дата выдачи: <span id="certDate"></span></div>
-            <div class="text-right">Электронный документ</div>
+            <div class="text-right pr-24">Электронный документ</div>
         </div>
     </div>
 
@@ -1336,7 +1336,7 @@
     </div>
 
     <!-- Печать DRILLSIM PRO -->
-    <div id="certStamp" class="absolute bottom-6 right-6 w-28 h-28 pointer-events-none" style="opacity: 0.85">
+    <div id="certStamp" class="absolute bottom-2 right-2 w-24 h-24 pointer-events-none" style="opacity: 0.8">
         <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
             <circle cx="100" cy="100" r="88" fill="none" stroke="#d97706" stroke-width="4"/>
             <circle cx="100" cy="100" r="78" fill="none" stroke="#d97706" stroke-width="1.5"/>
@@ -3757,7 +3757,7 @@ window.openCheckout = function(plan) {
         const srv = serverStatus[role] || {};
         const certNum = srv.cert_number || '';
         if (certNumberEl) {
-            certNumberEl.textContent = certNum ? '№ ' + certNum : '№ —';
+            certNumberEl.textContent = certNum ? '№ ' + certNum : '';
         }
 
         // TASK-61: QR-код на страницу проверки
