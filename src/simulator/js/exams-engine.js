@@ -103,6 +103,20 @@ function finishExam() {
         try {
             const email = localStorage.getItem('drillsim_user_contact') || localStorage.getItem('drillsim_user_email') || '';
             if (email && email.includes('@')) {
+                // TASK-61: определяем fio из localStorage
+                let fio = localStorage.getItem('drillsim_user_name') || '';
+                if (!fio) {
+                    try {
+                        const info = JSON.parse(localStorage.getItem('drillsim_user_info') || '{}');
+                        if (info.fio) fio = info.fio;
+                    } catch (e) {}
+                }
+                if (!fio) {
+                    try {
+                        const arr = JSON.parse(localStorage.getItem('drillsim_local_profiles_v1') || '[]');
+                        if (arr[0] && arr[0].fio) fio = arr[0].fio;
+                    } catch (e) {}
+                }
                 fetch('/api/exam.php', {
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
@@ -110,6 +124,7 @@ function finishExam() {
                         action: 'save',
                         email: email,
                         role: state.role,
+                        fio: fio,
                         score: state.score,
                         total: state.questions.length,
                         passed: true

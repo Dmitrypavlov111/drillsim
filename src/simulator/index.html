@@ -1309,37 +1309,49 @@
                     </div>
 
                     <!-- TASK-59: Сертификат (дата, замок, динамические модули) -->
-                    <div id="certificateBox" class="mt-4 relative premium-card rounded-3xl p-8 border-4 border-amber-500 max-w-3xl mx-auto overflow-hidden">
-                        <!-- Контент сертификата -->
-                        <div class="text-center space-y-4 relative z-0">
-                            <img id="certCompanyLogo" src="" class="hidden h-16 mx-auto object-contain mb-4" alt="Логотип компании">
-                            <div class="text-xs font-black uppercase tracking-widest text-amber-500">DrillSim PRO • Официальный сертификат</div>
-                            <h2 class="text-3xl font-black text-white">СЕРТИФИКАТ</h2>
-                            <p class="text-sm text-slate-400">Настоящим подтверждается, что</p>
-                            <div class="text-2xl font-black text-white border-b border-slate-700 pb-2" id="certStudentName">ФИО Ученика</div>
-                            <p class="text-sm text-slate-400">успешно прошёл обучение по профессии</p>
-                            <div class="text-xl font-bold text-amber-400" id="certProfession">Бурильщик СВП</div>
+                    <div id="certificateBox" class="mt-8 relative premium-card rounded-3xl p-8 border-4 border-amber-500 max-w-3xl mx-auto overflow-hidden">
+    <div class="text-center space-y-4 relative z-0">
+        <img id="certCompanyLogo" src="" class="hidden h-16 mx-auto object-contain mb-4" alt="Логотип компании">
+        <div class="text-xs font-black uppercase tracking-widest text-amber-500">DrillSim PRO • Официальный сертификат</div>
+        <h2 class="text-3xl font-black text-white">СЕРТИФИКАТ</h2>
+        <div class="text-xs font-mono text-slate-400" id="certNumber">№ —</div>
+        <p class="text-sm text-slate-400">Настоящим подтверждается, что</p>
+        <div class="text-2xl font-black text-white border-b border-slate-700 pb-2" id="certStudentName">ФИО Ученика</div>
+        <p class="text-sm text-slate-400">успешно прошёл обучение по профессии</p>
+        <div class="text-xl font-bold text-amber-400" id="certProfession">Бурильщик СВП</div>
+        <div class="bg-slate-950/50 p-4 rounded-xl text-left border border-slate-800 my-4">
+            <div class="text-xs font-bold text-slate-400 uppercase mb-2">Пройденные модули:</div>
+            <ul id="certModulesList" class="text-sm text-slate-300 list-disc pl-5 space-y-1"></ul>
+        </div>
+        <div class="flex justify-between items-end pt-8 text-xs text-slate-500">
+            <div>Дата выдачи: <span id="certDate"></span></div>
+            <div class="text-right">Электронный документ</div>
+        </div>
+    </div>
 
-                            <div class="bg-slate-950/50 p-4 rounded-xl text-left border border-slate-800 my-4">
-                                <div class="text-xs font-bold text-slate-400 uppercase mb-2">Пройденные модули:</div>
-                                <ul id="certModulesList" class="text-sm text-slate-300 list-disc pl-5 space-y-1"></ul>
-                            </div>
+    <!-- QR-код для проверки -->
+    <div id="certQRBox" class="absolute top-6 right-6 text-center pointer-events-none">
+        <img id="certQR" src="" class="w-16 h-16 bg-white p-1 rounded-lg" alt="QR-код">
+        <div class="text-[9px] text-slate-500 mt-1 font-mono">ПРОВЕРКА</div>
+    </div>
 
-                            <!-- ОДНА ЕДИНСТВЕННАЯ ДАТА -->
-                            <div class="flex justify-between items-end pt-8 text-xs text-slate-500">
-                                <div>Дата выдачи: <span id="certDate"></span></div>
-                                <div>Подпись: _________________</div>
-                            </div>
-                        </div>
+    <!-- Печать DRILLSIM PRO -->
+    <div id="certStamp" class="absolute bottom-6 right-6 w-28 h-28 pointer-events-none" style="opacity: 0.85">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#d97706" stroke-width="4"/>
+            <circle cx="100" cy="100" r="78" fill="none" stroke="#d97706" stroke-width="1.5"/>
+            <path d="M 68 58 H 132 V 74 H 112 V 130 H 88 V 74 H 68 Z" fill="#d97706"/>
+            <text x="100" y="158" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" font-weight="900" fill="#d97706" letter-spacing="1.5">DRILLSIM PRO</text>
+        </svg>
+    </div>
 
-                        <!-- Плашка блокировки (поверх контента) -->
-                        <div id="certLockOverlay" class="absolute inset-0 bg-slate-900/90 backdrop-blur-md flex flex-col items-center justify-center z-10">
-                            <div class="text-5xl mb-4">🔒</div>
-                            <h3 class="text-xl font-black text-white mb-2">Сертификат заблокирован</h3>
-                            <p class="text-sm text-slate-400 text-center px-4 mb-4">Экзамен по данной специальности ещё не сдан.<br>Пройдите тест в разделе «Курсы».</p>
-                            <button type="button" data-route="#/courses" class="btn-premium px-6 py-2 rounded-xl text-sm font-bold">Перейти к курсам</button>
-                        </div>
-                    </div>
+    <div id="certLockOverlay" class="absolute inset-0 bg-slate-900/90 backdrop-blur-md flex flex-col items-center justify-center z-10">
+        <div class="text-5xl mb-4">🔒</div>
+        <h3 class="text-xl font-black text-white mb-2">Сертификат заблокирован</h3>
+        <p class="text-sm text-slate-400 text-center px-4 mb-4">Экзамен по данной специальности ещё не сдан.<br>Пройдите тест в разделе «Курсы».</p>
+        <button type="button" data-route="#/courses" class="btn-premium px-6 py-2 rounded-xl text-sm font-bold">Перейти к курсам</button>
+    </div>
+</div>
 
                     <!-- Кнопка печати (вне сертификата) -->
                     <div id="certActionButtons" class="hidden justify-center mt-6">
@@ -3738,6 +3750,27 @@ window.openCheckout = function(plan) {
             overlay.style.display = '';
             actionBtns.classList.add('hidden');
             actionBtns.classList.remove('flex');
+        }
+
+        // TASK-61: Номер сертификата
+        const certNumberEl = document.getElementById('certNumber');
+        const srv = serverStatus[role] || {};
+        const certNum = srv.cert_number || '';
+        if (certNumberEl) {
+            certNumberEl.textContent = certNum ? '№ ' + certNum : '№ —';
+        }
+
+        // TASK-61: QR-код на страницу проверки
+        const qrEl = document.getElementById('certQR');
+        const qrBox = document.getElementById('certQRBox');
+        if (qrEl && qrBox) {
+            if (certNum) {
+                const verifyUrl = 'https://drillsim.ru/verify.html?cert=' + encodeURIComponent(certNum);
+                qrEl.src = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(verifyUrl);
+                qrBox.classList.remove('hidden');
+            } else {
+                qrBox.classList.add('hidden');
+            }
         }
     }
 
