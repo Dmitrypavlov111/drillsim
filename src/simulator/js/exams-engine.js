@@ -73,9 +73,28 @@ function finishExam() {
     if (percent >= 80) {
         // Успех
         localStorage.setItem('drillsim_exam_passed', 'true');
-        // TASK-59: раздельный флаг сдачи по каждой роли
+        // TASK-59/TASK-60: раздельный флаг сдачи по каждой роли
         localStorage.setItem('drillsim_passed_' + state.role, 'true');
         localStorage.setItem('drillsim_passed_role', window.ExamsData[state.role].title);
+
+        // TASK-60: дублируем имя в drillsim_user_name для сертификата (из user_info / local_profiles)
+        try {
+            if (!localStorage.getItem('drillsim_user_name')) {
+                let fio = '';
+                try {
+                    const info = JSON.parse(localStorage.getItem('drillsim_user_info') || '{}');
+                    if (info.fio) fio = info.fio;
+                } catch (e) {}
+                if (!fio) {
+                    try {
+                        const arr = JSON.parse(localStorage.getItem('drillsim_local_profiles_v1') || '[]');
+                        if (Array.isArray(arr) && arr[0] && arr[0].fio) fio = arr[0].fio;
+                    } catch (e) {}
+                }
+                if (fio) localStorage.setItem('drillsim_user_name', fio);
+            }
+        } catch (e) {}
+
         document.getElementById('examSuccessRole').textContent = window.ExamsData[state.role].title;
         document.getElementById('examSuccessScore').textContent = `${state.score} из ${total} (${percent}%)`;
         document.getElementById('examSuccessModal').classList.replace('hidden', 'flex');
