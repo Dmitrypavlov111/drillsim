@@ -1,19 +1,46 @@
+@page {
+    size: A4 portrait;
+    margin: 0;
+}
+
 @media print {
-    body * { visibility: hidden !important; }
-    #certificateBox, #certificateBox * { visibility: visible !important; }
+    html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+    body * {
+        visibility: hidden !important;
+    }
+    #certificateBox, #certificateBox * {
+        visibility: visible !important;
+    }
     #certificateBox {
         position: absolute !important;
         left: 0 !important;
         top: 0 !important;
         width: 100% !important;
+        max-width: 100% !important;
+        padding: 20mm !important;
         border: none !important;
         box-shadow: none !important;
         background: #ffffff !important;
         color: #0f172a !important;
+        page-break-inside: avoid;
     }
     #certLockOverlay, #certActionButtons, #certTabs,
-    #mainNavHeader, #mobileBottomNav, footer { display: none !important; }
-    #certificateBox h2, #certificateBox .text-white { color: #0f172a !important; }
-    #certificateBox .text-amber-500, #certificateBox .text-amber-400 { color: #b45309 !important; }
-    #certificateBox .text-slate-400, #certificateBox .text-slate-300 { color: #475569 !important; }
+    #mainNavHeader, #mobileBottomNav, footer,
+    #certQRBox, #certStamp {
+        display: none !important;
+    }
+    #certificateBox h2,
+    #certificateBox .text-white { color: #0f172a !important; }
+    #certificateBox .text-amber-500,
+    #certificateBox .text-amber-400,
+    #certificateBox .text-amber-300 { color: #b45309 !important; }
+    #certificateBox .text-slate-400,
+    #certificateBox .text-slate-300 { color: #475569 !important; }
+    #certificateBox .bg-slate-950\/50 { background: #f8fafc !important; border-color: #cbd5e1 !important; }
+    #certificateBox .border-slate-800 { border-color: #cbd5e1 !important; }
+    #certificateBox .border-slate-700 { border-color: #cbd5e1 !important; }
 }

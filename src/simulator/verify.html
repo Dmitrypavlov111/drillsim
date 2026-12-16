@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проверка сертификата — DrillSim PRO</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>tailwind.config = { darkMode: 'class' };</script>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <nav class="border-b border-slate-800 bg-slate-900">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="/" class="inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black rounded-xl px-3 py-2 text-sm">
+                <span>DRILLSIM</span>
+                <span>← На главную</span>
+            </a>
+        </div>
+    </nav>
+    <main class="flex-1 max-w-3xl mx-auto w-full p-4 sm:p-8 space-y-6">
+        <h1 class="text-3xl sm:text-4xl font-black text-white">Проверка сертификата</h1>
+        <p class="text-slate-400">Введите номер сертификата (например, <span class="font-mono text-amber-400">DS-MECH-2026-000123</span>) или отсканируйте QR-код с сертификата.</p>
+        <form id="verifyForm" class="flex flex-col sm:flex-row gap-3">
+            <input id="certInput" type="text" placeholder="DS-MECH-2026-000123" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none font-mono">
+            <button type="submit" id="btnVerify" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-6 py-3 rounded-xl transition">Проверить</button>
+        </form>
+        <div id="verifyResult"></div>
+    </main>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('verifyForm');
+        const input = document.getElementById('certInput');
+        const btn = document.getElementById('btnVerify');
+        const result = document.getElementById('verifyResult');
+
+        async function doVerify(cert) {
+            if (!cert) return;
+            result.innerHTML = '<div class="text-slate-400 text-sm">Проверяем...</div>';
+            btn.disabled = true;
+            try {
+                const res = await fetch('/api/exam.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({action: 'verify', cert: cert})
+                });
+                const data = await res.json();
+                if (data.ok && data.cert) {
+                    const c = data.cert;
+                    result.innerHTML = `
+                        <div class="bg-emerald-500/10 border-2 border-emerald-500 rounded-3xl p-6 space-y-2">
+                            <div class="text-3xl">✅</div>
+                            <div class="text-lg font-black text-emerald-400">Сертификат подлинный</div>
+                            <div class="text-sm text-slate-300 space-y-1 pt-2">
+                                <div><span class="text-slate-500">Номер:</span> <span class="font-mono text-white">${escapeHtml(c.number)}</span></div>
+                                <div><span class="text-slate-500">Владелец:</span> <span class="font-bold text-white">${escapeHtml(c.fio)}</span></div>
+                                <div><span class="text-slate-500">Профессия:</span> <span class="font-bold text-white">${escapeHtml(c.role_title)}</span></div>
+                                <div><span class="text-slate-500">Дата выдачи:</span> ${escapeHtml(c.issued_at)}</div>
+                                <div><span class="text-slate-500">Результат экзамена:</span> ${c.score} / ${c.total}</div>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    result.innerHTML = `
+                        <div class="bg-red-500/10 border-2 border-red-500 rounded-3xl p-6 space-y-2">
+                            <div class="text-3xl">❌</div>
+                            <div class="text-lg font-black text-red-400">Сертификат не найден</div>
+                            <div class="text-sm text-slate-400">Проверьте номер и попробуйте снова. Если ошибка повторяется — напишите на support@drillsim.ru.</div>
+                        </div>
+                    `;
+                }
+            } catch (e) {
+                result.innerHTML = '<div class="text-red-400 text-sm">Ошибка сети. Попробуйте позже.</div>';
+            }
+            btn.disabled = false;
+        }
+
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            doVerify(input.value.trim().toUpperCase());
+        });
+
+        const params = new URLSearchParams(location.search);
+        const certParam = params.get('cert');
+        if (certParam) {
+            input.value = certParam;
+            doVerify(certParam.toUpperCase());
+        }
+    });
+    </script>
+</body>
+</html>
