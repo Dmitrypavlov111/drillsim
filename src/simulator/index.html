@@ -3417,20 +3417,7 @@
         };
     };
 
-    // TASK-22/TASK-24: хук успешной сдачи экзамена (вызывается из js/exams-engine.js через window.finishExam)
-    window.finishExam = function(result) {
-        const role = result && result.role;
-        if (role && window.ExamsData && window.ExamsData[role]) {
-            // В момент успешной сдачи экзамена сохраняем профессию
-            localStorage.setItem('drillsim_passed_role', window.ExamsData[role].title);
-        }
-        // Сохраняем имя пользователя для динамического сертификата
-        const nameInput = document.getElementById('certNameInput');
-        const userName = (nameInput && nameInput.value.trim())
-            || (typeof siteState !== 'undefined' && siteState.userInfo && siteState.userInfo.fio)
-            || localStorage.getItem('drillsim_user_name');
-        if (userName) localStorage.setItem('drillsim_user_name', userName);
-    };
+    // TASK-60: старый finishExam из TASK-20/TASK-24 удалён — эксклюзивная реализация в js/exams-engine.js
 </script>
 
 <!-- Модалка старта экзамена -->
@@ -3691,6 +3678,27 @@ window.openCheckout = function(plan) {
         return localStorage.getItem('drillsim_user_contact') || localStorage.getItem('drillsim_user_email') || '';
     }
 
+    // TASK-60: получение ФИО ученика из нескольких источников
+    function getStudentName() {
+        // 1. Прямой ключ
+        let name = localStorage.getItem('drillsim_user_name');
+        if (name && name.trim()) return name;
+
+        // 2. JSON drillsim_user_info
+        try {
+            const info = JSON.parse(localStorage.getItem('drillsim_user_info') || '{}');
+            if (info.fio) return info.fio;
+        } catch (e) {}
+
+        // 3. Массив drillsim_local_profiles_v1
+        try {
+            const arr = JSON.parse(localStorage.getItem('drillsim_local_profiles_v1') || '[]');
+            if (Array.isArray(arr) && arr[0] && arr[0].fio) return arr[0].fio;
+        } catch (e) {}
+
+        return 'Выпускник DrillSim';
+    }
+
     function updateCertTabs(activeRole) {
         document.querySelectorAll('.cert-tab-btn').forEach(btn => {
             const isActive = btn.dataset.cert === activeRole;
@@ -3704,8 +3712,8 @@ window.openCheckout = function(plan) {
         const info = ROLES[role];
         if (!info) return;
         document.getElementById('certProfession').textContent = info.title;
-        document.getElementById('certStudentName').textContent =
-            localStorage.getItem('drillsim_user_name') || 'Выпускник DrillSim';
+        // TASK-60: имя берём из нескольких источников (user_name / user_info.fio / local_profiles_v1)
+        document.getElementById('certStudentName').textContent = getStudentName();
         document.getElementById('certDate').textContent = new Date().toLocaleDateString('ru-RU');
 
         const list = document.getElementById('certModulesList');
