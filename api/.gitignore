@@ -1,4 +1,5 @@
 api/licenses.db
 api/licenses.db-wal
 api/licenses.db-shm
-api/data/
+api/data/*
+!api/data/.htaccess

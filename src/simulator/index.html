@@ -7,6 +7,9 @@
     <meta name="theme-color" content="#0f172a">
     <meta name="description" content="Интерактивный тренажер верхнего привода СВП NOV Varco TDS-11SA">
     <title>Тренажер СВП NOV TDS-11SA — DrillSim PRO</title>
+    <!-- TASK-65: favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M18 14h28v8H36v28h-8V22H18z' fill='%23f59e0b'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="../../icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -3585,9 +3588,9 @@ document.addEventListener('DOMContentLoaded', () => {
         <button onclick="document.getElementById('cooperationModal').classList.replace('flex', 'hidden')" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">✕</button>
         <h2 class="text-2xl font-black text-white mb-2">Стать партнером</h2>
         <p class="text-sm text-slate-400 mb-6">Заполните форму, и мы свяжемся с вами в течение 24 часов.</p>
-        <form class="space-y-4" onsubmit="event.preventDefault(); alert('Заявка отправлена! Мы свяжемся с вами.'); document.getElementById('cooperationModal').classList.replace('flex', 'hidden');">
-            <input type="text" placeholder="Ваше имя или Компания" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none">
-            <input type="email" placeholder="Email или Телефон" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none">
+        <form id="cooperationForm" class="space-y-4" onsubmit="event.preventDefault(); submitCooperationForm(this);">
+            <input type="text" name="name" placeholder="Ваше имя или Компания" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none">
+            <input type="text" name="contact" placeholder="Email или Телефон" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none">
             <select id="coopType" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none" onchange="document.getElementById('coopOther').classList.toggle('hidden', this.value !== 'other')">
                 <option value="team">🏢 Корпоративная подписка (TEAM на 10 мест)</option>
                 <option value="dealer">🤝 Стать дилером / партнером</option>

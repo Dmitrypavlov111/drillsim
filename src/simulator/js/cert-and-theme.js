@@ -358,3 +358,50 @@ applyLanguage(siteState.lang || 'ru');
     }
     requestAnimationFrame(mainLoop);
 };
+
+// =========================================================================
+// TASK-65: роутер — синхронизация hash (#/route) <-> состояние вкладок.
+// При смене hash (кнопка «назад», ручное редактирование адреса, ссылка)
+// страница переключается на соответствующий раздел без перезагрузки.
+// =========================================================================
+window.addEventListener('hashchange', function () {
+    var h = window.location.hash || '';
+    if (h.indexOf('#/') === 0 && typeof navigateToRoute === 'function') {
+        navigateToRoute(h, false);
+    }
+});
+
+// =========================================================================
+// TASK-65: форма «Сотрудничество» -> POST /api/cooperation.php
+// =========================================================================
+window.submitCooperationForm = function (formEl) {
+    var modal = document.getElementById('cooperationModal');
+    var fd = new FormData(formEl);
+    var payload = {
+        name: (fd.get('name') || '').toString().trim(),
+        contact: (fd.get('contact') || '').toString().trim(),
+        type: document.getElementById('coopType') ? document.getElementById('coopType').value : '',
+        other_text: document.getElementById('coopOther') ? document.getElementById('coopOther').value : ''
+    };
+    var base = (location.hostname === 'localhost' || location.protocol === 'file:')
+        ? '/api/cooperation.php'
+        : 'https://drillsim.ru/api/cooperation.php';
+    fetch(base, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    })
+    .then(function (r) { return r.json().catch(function () { return {}; }); })
+    .then(function (res) {
+        if (res && res.ok) {
+            alert('Заявка отправлена! Мы свяжемся с вами.');
+            formEl.reset();
+            if (modal) modal.classList.replace('flex', 'hidden');
+        } else {
+            alert((res && res.error) ? res.error : 'Не удалось отправить заявку. Попробуйте позже.');
+        }
+    })
+    .catch(function () {
+        alert('Нет связи с сервером. Попробуйте позже.');
+    });
+};
