@@ -44,12 +44,25 @@ try {
     echo json_encode(['ok'=>false,'error'=>'DB error: ' . $e->getMessage()]); exit;
 }
 
-function generateCertNumber(string $role): string {
+// TASK-66: уникальный номер формата DS-{DRIL|MECH|ELEC}-{YEAR}-{8HEX}
+function generateCertNumber(string $role, ?PDO $pdo = null): string {
     $codes = ['driller'=>'DRIL','mechanic'=>'MECH','electrician'=>'ELEC'];
     $code = $codes[$role] ?? 'CERT';
     $year = gmdate('Y');
-    $num = str_pad((string)random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-    return "DS-{$code}-{$year}-{$num}";
+    for ($i = 0; $i < 10; $i++) {
+        $hex = strtoupper(bin2hex(random_bytes(4))); // 8 hex символов
+        $num = "DS-{$code}-{$year}-{$hex}";
+        if ($pdo !== null) {
+            try {
+                $chk = $pdo->prepare("SELECT 1 FROM exam_results WHERE cert_number = ? LIMIT 1");
+                $chk->execute([$num]);
+                if (!$chk->fetchColumn()) return $num;
+                continue;
+            } catch (Throwable $e) { return $num; }
+        }
+        return $num;
+    }
+    return "DS-{$code}-{$year}-" . strtoupper(bin2hex(random_bytes(4)));
 }
 
 if ($action === 'save') {
@@ -68,7 +81,7 @@ if ($action === 'save') {
     }
 
     $now = gmdate('Y-m-d H:i:s');
-    $certNumber = $passed ? generateCertNumber($role) : '';
+    $certNumber = $passed ? generateCertNumber($role, $pdo) : '';
 
     $stmt = $pdo->prepare("INSERT INTO exam_results (email, role, fio, score, total, passed, cert_number, cert_issued_at, updated_at)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -98,7 +111,7 @@ if ($action === 'status') {
     $result = [];
     foreach ($rows as $r) {
         if ($r['passed'] && empty($r['cert_number'])) {
-            $num = generateCertNumber($r['role']);
+            $num = generateCertNumber($r['role'], $pdo);
             $upd = $pdo->prepare("UPDATE exam_results SET cert_number = ?, cert_issued_at = COALESCE(NULLIF(cert_issued_at,''), ?) WHERE id = ?");
             $upd->execute([$num, $r['updated_at'], $r['id']]);
             $r['cert_number'] = $num;

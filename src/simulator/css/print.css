@@ -23,9 +23,8 @@
     #certLockOverlay, #certActionButtons, #certTabs,
     #mainNavHeader, #mobileBottomNav, footer { display: none !important; }
 
-    /* Печать и QR — оставляем видимыми в печати */
+    /* Печать — оставляем штамп видимым в печати */
     #certStamp { display: block !important; }
-    #certQRBox { display: block !important; }
 
     #certificateBox h2, #certificateBox .text-white { color: #0f172a !important; }
     #certificateBox .text-amber-500,

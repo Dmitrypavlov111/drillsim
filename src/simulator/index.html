@@ -192,7 +192,7 @@
     <!-- =========================================================================================
          ВКЛАДКА 0: ГЛАВНАЯ ВИТРИНА САЙТА (О ПЛАТФОРМЕ)
          ========================================================================================= -->
-<div id="tabView-home" class="site-view flex-1">
+<div id="tabView-home" class="site-view hidden flex-1">
     <div class="max-w-6xl mx-auto px-4 py-12 space-y-16">
         <!-- HERO -->
         <section class="text-center space-y-6 pt-8">
@@ -1330,12 +1330,6 @@
             <div>Дата выдачи: <span id="certDate"></span></div>
             <div class="text-right pr-24">Электронный документ</div>
         </div>
-    </div>
-
-    <!-- QR-код для проверки -->
-    <div id="certQRBox" class="absolute top-6 right-6 text-center pointer-events-none">
-        <img id="certQR" src="" class="w-16 h-16 bg-white p-1 rounded-lg" alt="QR-код">
-        <div class="text-[9px] text-slate-500 mt-1 font-mono">ПРОВЕРКА</div>
     </div>
 
     <!-- Печать DRILLSIM PRO -->
@@ -2544,10 +2538,10 @@
         </div>
     </div>
 
-    <!-- TASK-59: Фикс мигания при F5 — мгновенный показ нужной вкладки до загрузки внешних скриптов -->
+    <!-- TASK-59/66: Фикс мигания при F5 — мгновенный показ нужной вкладки до загрузки внешних скриптов -->
     <script>
     (function() {
-        var hash = (location.hash || '').replace('#/', '').replace('#', '') || 'home';
+        var hash = (location.hash || '').replace('#/', '').split('/')[0].replace('#', '') || 'home';
         var tabs = document.querySelectorAll('.site-view');
         tabs.forEach(function(t) {
             if (t.id === 'tabView-' + hash) {
@@ -3755,25 +3749,12 @@ window.openCheckout = function(plan) {
             actionBtns.classList.remove('flex');
         }
 
-        // TASK-61: Номер сертификата
+        // TASK-61/66: Номер сертификата
         const certNumberEl = document.getElementById('certNumber');
         const srv = serverStatus[role] || {};
         const certNum = srv.cert_number || '';
         if (certNumberEl) {
             certNumberEl.textContent = certNum ? '№ ' + certNum : '';
-        }
-
-        // TASK-61: QR-код на страницу проверки
-        const qrEl = document.getElementById('certQR');
-        const qrBox = document.getElementById('certQRBox');
-        if (qrEl && qrBox) {
-            if (certNum) {
-                const verifyUrl = 'https://drillsim.ru/verify.html?cert=' + encodeURIComponent(certNum);
-                qrEl.src = 'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(verifyUrl);
-                qrBox.classList.remove('hidden');
-            } else {
-                qrBox.classList.add('hidden');
-            }
         }
     }
 
