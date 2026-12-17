@@ -1,0 +1,152 @@
+<?php
+/**
+ * smtp_mailer.php — лёгкий SMTP-мейлер для DrillSim PRO (TASK-65, Фаза 2).
+ *
+ * Не требует PHPMailer/Composer: говорит по SMTP напрямую (STARTTLS или AUTH LOGIN
+ * поверх TLS на 465). Все параметры читаются из api/config.php (не в git) либо из
+ * переменных окружения DRILLSIM_SMTP_*.
+ *
+ * Использование:
+ *   require_once __DIR__ . '/smtp_mailer.php';
+ *   $res = sendMailSafe($to, $subject, $html);   // ['ok'=>bool,'error'=>string]
+ */
+
+declare(strict_types=1);
+
+/**
+ * Прочитать конфиг SMTP. config.php может определить константы или задать массив $SMTP_CONFIG.
+ */
+function smtpConfig(): array
+{
+    $cfgFile = __DIR__ . '/config.php';
+    $fromConfig = [];
+    if (is_file($cfgFile)) {
+        $__smtp = include $cfgFile; // config.php может вернуть массив
+        if (is_array($__smtp) && isset($__smtp['smtp'])) {
+            $fromConfig = $__smtp['smtp'];
+        } elseif (is_array($__smtp)) {
+            $fromConfig = $__smtp;
+        }
+    }
+
+    $get = function (string $key, string $default = '') use ($fromConfig): string {
+        $env = getenv('DRILLSIM_SMTP_' . strtoupper($key));
+        if ($env !== false && $env !== '') return $env;
+        if (defined('SMTP_' . strtoupper($key))) return constant('SMTP_' . strtoupper($key));
+        if (isset($fromConfig[$key])) return (string)$fromConfig[$key];
+        return $default;
+    };
+
+    return [
+        'host'     => $get('host', 'smtp.beget.com'),
+        'port'     => (int)$get('port', '465'),
+        'secure'   => $get('secure', 'ssl'),          // ssl | tls
+        'user'     => $get('user'),
+        'pass'     => $get('pass'),
+        'from'     => $get('from'),                    // адрес отправителя (должен совпадать с user на многих хостингах)
+        'fromname' => $get('fromname', 'DrillSim PRO'),
+        'admin'    => $get('admin'),                   // доп. получатель заявок (опционально)
+    ];
+}
+
+/**
+ * Отправка письма по SMTP. Возвращает true при успехе, бросает RuntimeException при ошибке.
+ */
+function smtpSend(string $to, string $subject, string $htmlBody, ?array $cfg = null): bool
+{
+    $cfg = $cfg ?? smtpConfig();
+    if ($cfg['user'] === '' || $cfg['pass'] === '' || $cfg['from'] === '') {
+        throw new RuntimeException('SMTP не настроен (smtp_mailer: пустой user/pass/from).');
+    }
+
+    $errno = 0; $errstr = '';
+    $prefix = ($cfg['secure'] === 'ssl') ? 'ssl://' : '';
+    $sock = @stream_socket_client($prefix . $cfg['host'] . ':' . $cfg['port'], $errno, $errstr, 15);
+    if (!$sock) {
+        throw new RuntimeException("Не удалось подключиться к SMTP {$cfg['host']}:{$cfg['port']} — {$errstr} ({$errno})");
+    }
+    stream_set_timeout($sock, 15);
+
+    $read = function () use ($sock): string {
+        $data = '';
+        while (($line = fgets($sock, 515)) !== false) {
+            $data .= $line;
+            if (strlen($line) < 4 || $line[3] !== '-') break;
+        }
+        return $data;
+    };
+    $expect = function (string $resp, int $code) use ($read): string {
+        if ((int)substr($resp, 0, 3) !== $code) {
+            throw new RuntimeException('SMTP ошибка (ожидался ' . $code . '): ' . trim($resp));
+        }
+        return $resp;
+    };
+    $send = function (string $cmd) use ($sock, $read) {
+        fwrite($sock, $cmd . "\r\n");
+        return $read();
+    };
+
+    try {
+        $expect($read(), 220);
+        $host = php_uname('n') ?: 'drillsim.local';
+        $expect($send("EHLO {$host}"), 250);
+
+        if ($cfg['secure'] === 'tls') {
+            $expect($send('STARTTLS'), 220);
+            if (!@stream_socket_enable_crypto($sock, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
+                throw new RuntimeException('Не удалось включить STARTTLS.');
+            }
+            $expect($send("EHLO {$host}"), 250);
+        }
+
+        $expect($send('AUTH LOGIN'), 334);
+        $expect($send(base64_encode($cfg['user'])), 334);
+        $expect($send(base64_encode($cfg['pass'])), 235);
+
+        $expect($send('MAIL FROM:<' . $cfg['from'] . '>'), 250);
+        $expect($send('RCPT TO:<' . $to . '>'), 250);
+        $expect($send('DATA'), 354);
+
+        $boundary = 'drillsim-' . bin2hex(random_bytes(8));
+        $headers = [
+            'Date: ' . gmdate('D, d M Y H:i:s +0000'),
+            'From: ' . "=?UTF-8?B?" . base64_encode($cfg['fromname']) . "?= <{$cfg['from']}>",
+            'To: <' . $to . '>',
+            'Subject: =?UTF-8?B?' . base64_encode($subject) . '?=',
+            'MIME-Version: 1.0',
+            'Content-Type: text/html; charset=UTF-8',
+            'Content-Transfer-Encoding: base64',
+            'Message-ID: <' . bin2hex(random_bytes(12)) . '@drillsim>',
+        ];
+        $message = implode("\r\n", $headers) . "\r\n\r\n" . chunk_split(base64_encode($htmlBody), 76, "\r\n");
+        // Экранирование точек в начале строк (dot-stuffing) не нужен: тело base64.
+        $expect($send($message . "\r\n."), 250);
+        $send('QUIT');
+        return true;
+    } finally {
+        @fclose($sock);
+    }
+}
+
+/**
+ * Безопасная обёртка: никогда не бросает наружу, возвращает понятную ошибку.
+ * @return array{ok:bool,error:string}
+ */
+function sendMailSafe(string $to, string $subject, string $htmlBody, ?string $ccAdmin = null): array
+{
+    try {
+        if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
+            return ['ok' => false, 'error' => 'Некорректный email получателя.'];
+        }
+        $cfg = smtpConfig();
+        smtpSend($to, $subject, $htmlBody, $cfg);
+        if ($ccAdmin && $cfg['admin'] && $ccAdmin !== 'skip') {
+            // Копию админу —_best effort, не влияет на результат
+            try { smtpSend($cfg['admin'], '[DrillSim] ' . $subject, $htmlBody, $cfg); } catch (Throwable $e) {}
+        }
+        return ['ok' => true, 'error' => ''];
+    } catch (Throwable $e) {
+        error_log('[smtp_mailer] ' . $e->getMessage());
+        return ['ok' => false, 'error' => 'Не удалось отправить письмо: ' . $e->getMessage()];
+    }
+}
