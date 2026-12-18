@@ -329,6 +329,130 @@
 
     // Обработка формы #regForm выполняется в основном модуле регистрации (с подтверждением email)
 
+    // =====================================================================
+    // TASK-69 фаза 4: синхронизация триала с сервером (/api/trial-server.php)
+    // ВАЖНО: для браузера используется trial-server.php (email-based),
+    // а НЕ trial.php (тот занят из TASK-8 для APK/EXE, hwid-based).
+    // =====================================================================
+    const TRIAL_SERVER_ENDPOINT = '/api/trial-server.php';
+    const SYNC_MIN_INTERVAL_MS = 60 * 1000; // не чаще раза в минуту
+    const SYNC_FLAG_KEY = 'drillsim_trial_sync_ts';
+
+    async function syncTrialWithServer() {
+        const email = localStorage.getItem('drillsim_user_contact') || '';
+        if (!email || !email.includes('@')) return;
+
+        let lic = {};
+        try { lic = JSON.parse(localStorage.getItem('drillsim_lic_v1') || '{}'); } catch (e) {}
+
+        const hwid = lic.hwid || ('DSP-' + Math.random().toString(36).slice(2, 10).toUpperCase());
+
+        try {
+            const res = await fetch(TRIAL_SERVER_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'check', email })
+            });
+            let data = await res.json();
+
+            if (data.ok && data.has_trial === false) {
+                const startRes = await fetch(TRIAL_SERVER_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'start', email, hwid })
+                });
+                data = await startRes.json();
+            }
+
+            if (data.ok && data.has_trial) {
+                lic.trial_end = data.trial_end;
+                lic.days_left = data.days_left;
+                lic.expired = data.expired;
+                if (!lic.hwid) lic.hwid = hwid;
+                localStorage.setItem('drillsim_lic_v1', JSON.stringify(lic));
+                // обновить бейдж/модалку если есть
+                updateTrialBadge(data.days_left, data.expired);
+            }
+        } catch (e) { /* graceful degradation — работаем по локальному кэшу */ }
+    }
+
+    function updateTrialBadge(daysLeft, expired) {
+        if (expired === true) {
+            showTrialExpiredModal();
+            return;
+        }
+        if (daysLeft > 0) {
+            // Обновляем существующий бейдж «Триал: N дн.», если такой элемент есть.
+            // Новый элемент не создаём.
+            const badge = document.getElementById('btnTrialBadge');
+            if (badge) {
+                const lang = (typeof siteState !== 'undefined' && siteState.lang) ? siteState.lang : 'ru';
+                badge.textContent = lang === 'en' ? `⏳ Trial: ${daysLeft}d`
+                    : lang === 'az' ? `⏳ Sınaq: ${daysLeft} gün`
+                    : `⏳ Триал: ${daysLeft} дн.`;
+            }
+        }
+    }
+
+    function showTrialExpiredModal() {
+        // Не показываем повторно в рамках одной сессии
+        if (sessionStorage.getItem('drillsim_trial_expired_shown') === '1') return;
+        sessionStorage.setItem('drillsim_trial_expired_shown', '1');
+
+        // Если на странице есть встроенная модалка тарифов — открываем её
+        const pricing = document.getElementById('pricingModal');
+        if (pricing) {
+            try { window.openLicenseGateModal && window.openLicenseGateModal(); } catch (e) {}
+            return;
+        }
+
+        // Иначе — простой fallback-оверлей с кнопкой, ведущей к ценам (#pricing)
+        const overlay = document.createElement('div');
+        overlay.id = 'trialExpiredOverlay';
+        overlay.className = 'fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-4';
+        overlay.innerHTML =
+            '<div class="max-w-md w-full rounded-2xl bg-slate-900 border border-rose-500/50 p-6 text-center shadow-2xl">' +
+            '<div class="text-3xl mb-3">🔒</div>' +
+            '<h3 class="text-lg font-black text-rose-300 mb-2">Триал закончился</h3>' +
+            '<p class="text-sm text-slate-300 mb-5">Оформите подписку PRO, чтобы продолжить работу со всеми разделами DrillSim.</p>' +
+            '<div class="flex gap-3 justify-center">' +
+            '<button id="btnTrialExpiredPricing" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm">Открыть тарифы PRO</button>' +
+            '<button id="btnTrialExpiredClose" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-sm">Позже</button>' +
+            '</div></div>';
+        document.body.appendChild(overlay);
+        const btnPricing = overlay.querySelector('#btnTrialExpiredPricing');
+        if (btnPricing) btnPricing.addEventListener('click', () => {
+            overlay.remove();
+            const pm = document.getElementById('pricingModal');
+            if (pm) {
+                pm.classList.remove('hidden');
+                pm.classList.add('flex');
+            } else {
+                const anchor = document.getElementById('pricing');
+                if (anchor) anchor.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+        const btnClose = overlay.querySelector('#btnTrialExpiredClose');
+        if (btnClose) btnClose.addEventListener('click', () => overlay.remove());
+    }
+
+    window.syncDrillSimTrialWithServer = syncTrialWithServer;
+
+    // Запуск синхронизации при загрузке DOM (не чаще раза в минуту — sessionStorage-флаг)
+    function maybeSyncTrialOnLoad() {
+        try {
+            const last = Number(sessionStorage.getItem(SYNC_FLAG_KEY) || 0);
+            if (Date.now() - last < SYNC_MIN_INTERVAL_MS) return;
+            sessionStorage.setItem(SYNC_FLAG_KEY, String(Date.now()));
+        } catch (e) {}
+        syncTrialWithServer();
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', maybeSyncTrialOnLoad);
+    } else {
+        maybeSyncTrialOnLoad();
+    }
+
     // Периодическая проверка часов и статуса триала каждые 30 секунд
     setInterval(() => {
         licState = loadLicState();
