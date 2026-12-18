@@ -101,7 +101,10 @@ if ($written === false) {
 }
 
 /* -------- Уведомление на почту (best-effort) -------- */
-$mailNote = '';
+$mailNote = '';       // пусто => письмо отправлено; иначе — текст ошибки
+$mailSent = false;
+$mailError = '';
+$sendRes = null;
 $mailer = __DIR__ . '/smtp_mailer.php';
 if (is_file($mailer)) {
     require_once $mailer;
@@ -115,16 +118,40 @@ if (is_file($mailer)) {
           . '<b>IP:</b> ' . htmlspecialchars($ip) . '</p>';
     $to = smtpConfig()['admin'] ?: smtpConfig()['user'];
     if ($to) {
+        // Сигнатура sendMailSafe(string $to, string $subject, string $htmlBody, ?string $ccAdmin = null)
+        // 4-й параметр 'skip' подавляет копию админу (письмо и так идёт админу).
         $res = sendMailSafe($to, $subject, $html, 'skip');
-        if (!$res['ok']) $mailNote = $res['error'];
+        $sendRes = $res;
+        if (!empty($res['ok'])) {
+            $mailSent = true;
+        } else {
+            $mailNote = $res['error'] ?? 'unknown error';
+            $mailError = $mailNote;
+        }
     } else {
         $mailNote = 'email-получатель не настроен';
+        $mailError = $mailNote;
     }
 } else {
     $mailNote = 'smtp_mailer.php отсутствует';
+    $mailError = $mailNote;
 }
 
+/* -------- Логирование результата отправки (TASK-67) -------- */
+try {
+    $mailLogLine = date('c') . ' | to=' . ($to ?? '') . ' | ok=' . (($sendRes['ok'] ?? false) ? '1' : '0')
+                 . ' | err=' . (($sendRes['error'] ?? '') ?: $mailNote) . PHP_EOL;
+    @file_put_contents($rateDir . '/cooperation_mail.log', $mailLogLine, FILE_APPEND | LOCK_EX);
+} catch (Throwable $e) { /* лог не критичен */ }
+
+/* -------- Добавляем mail_status в сохранённую заявку (переписываем последнюю запись) -------- */
+$entry['mail_status'] = $mailNote === '' ? 'sent' : 'mail_error';
+$entries[count($entries) - 1] = $entry;
+@file_put_contents($file, json_encode($entries, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT), LOCK_EX);
+
 echo json_encode([
-    'ok'    => true,
-    'mail'  => $mailNote === '' ? 'sent' : ('mail-failed: ' . $mailNote),
+    'ok'        => true,
+    'mail_sent' => $mailSent,
+    'mail_error'=> $mailError,
+    'mail'      => $mailNote === '' ? 'sent' : ('mail-failed: ' . $mailNote),
 ], JSON_UNESCAPED_UNICODE);

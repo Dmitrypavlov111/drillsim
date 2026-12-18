@@ -129,7 +129,131 @@ function smtpSend(string $to, string $subject, string $htmlBody, ?array $cfg = n
 }
 
 /**
- * Безопасная обёртка: никогда не бросает наружу, возвращает понятную ошибку.
+ * TASK-67: Fallback по портам/шифрованиям.
+ * Если основной конфиг (например, порт 465 / implicit SSL) не сработал,
+ * пробуем альтернативные варианты: 587 STARTTLS и 465 ssl:// через tcp-обёртку.
+ * Возвращает true при успехе; если все попытки неудачны — бросает последнюю ошибку.
+ */
+function smtpSendWithFallback(string $to, string $subject, string $htmlBody, array $cfg): bool
+{
+    $attempts = [$cfg];
+
+    // Вариант 1: порт 587 + STARTTLS (если основной конфиг не такой)
+    if (!((int)$cfg['port'] === 587 && $cfg['secure'] === 'tls')) {
+        $alt = $cfg;
+        $alt['port'] = 587;
+        $alt['secure'] = 'tls';
+        $attempts[] = $alt;
+    }
+
+    // Вариант 2: порт 465 + implicit ssl через явную tcp:// обёртку stream context
+    if (!((int)$cfg['port'] === 465 && $cfg['secure'] === 'ssl')) {
+        $alt = $cfg;
+        $alt['port'] = 465;
+        $alt['secure'] = 'ssl';
+        $attempts[] = $alt;
+    }
+
+    $lastError = null;
+    foreach ($attempts as $i => $attempt) {
+        try {
+            if ($i > 0 && $attempt['secure'] === 'ssl') {
+                // Явный stream context с SNI/peer_name для ssl:// подключений
+                $ctx = stream_context_create(['ssl' => [
+                    'verify_peer'      => false,
+                    'verify_peer_name' => false,
+                    'SNI_enabled'      => true,
+                    'peer_name'        => $attempt['host'],
+                ]]);
+                return smtpSendTcp($to, $subject, $htmlBody, $attempt, $ctx);
+            }
+            return smtpSend($to, $subject, $htmlBody, $attempt);
+        } catch (Throwable $e) {
+            $lastError = $e;
+            error_log('[smtp_mailer] attempt#' . $i . ' (' . $attempt['host'] . ':' . $attempt['port']
+                . '/' . $attempt['secure'] . ') failed: ' . $e->getMessage());
+        }
+    }
+    throw $lastError ?? new RuntimeException('SMTP: все попытки отправки исчерпаны.');
+}
+
+/**
+ * Выполняет SMTP-сессию (AUTH LOGIN + письмо) поверх уже открытого (и зашифрованного) сокета.
+ */
+function smtpSession($sock, string $to, string $subject, string $htmlBody, array $cfg): bool
+{
+    $read = function () use ($sock): string {
+        $data = '';
+        while (($line = fgets($sock, 515)) !== false) {
+            $data .= $line;
+            if (strlen($line) < 4 || $line[3] !== '-') break;
+        }
+        return $data;
+    };
+    $expect = function (string $resp, int $code) use ($read): string {
+        if ((int)substr($resp, 0, 3) !== $code) {
+            throw new RuntimeException('SMTP ошибка (ожидался ' . $code . '): ' . trim($resp));
+        }
+        return $resp;
+    };
+    $send = function (string $cmd) use ($sock, $read) {
+        fwrite($sock, $cmd . "\r\n");
+        return $read();
+    };
+
+    try {
+        $expect($read(), 220);
+        $host = php_uname('n') ?: 'drillsim.local';
+        $expect($send("EHLO {$host}"), 250);
+
+        $expect($send('AUTH LOGIN'), 334);
+        $expect($send(base64_encode($cfg['user'])), 334);
+        $expect($send(base64_encode($cfg['pass'])), 235);
+
+        $expect($send('MAIL FROM:<' . $cfg['from'] . '>'), 250);
+        $expect($send('RCPT TO:<' . $to . '>'), 250);
+        $expect($send('DATA'), 354);
+
+        $headers = [
+            'Date: ' . gmdate('D, d M Y H:i:s +0000'),
+            'From: ' . "=?UTF-8?B?" . base64_encode($cfg['fromname']) . "?= <{$cfg['from']}>",
+            'To: <' . $to . '>',
+            'Subject: =?UTF-8?B?' . base64_encode($subject) . '?=',
+            'MIME-Version: 1.0',
+            'Content-Type: text/html; charset=UTF-8',
+            'Content-Transfer-Encoding: base64',
+            'Message-ID: <' . bin2hex(random_bytes(12)) . '@drillsim>',
+        ];
+        $message = implode("\r\n", $headers) . "\r\n\r\n" . chunk_split(base64_encode($htmlBody), 76, "\r\n");
+        $expect($send($message . "\r\n."), 250);
+        $send('QUIT');
+        return true;
+    } finally {
+        @fclose($sock);
+    }
+}
+
+/**
+ * Тот же smtpSend, но соединение открывается явно через tcp:// с fallback-контекстом,
+ * а TLS включается вручную (для случая, когда ssl:// поток не создаётся напрямую).
+ */
+function smtpSendTcp(string $to, string $subject, string $htmlBody, array $cfg, $context): bool
+{
+    $errno = 0; $errstr = '';
+    $sock = @stream_socket_client('tcp://' . $cfg['host'] . ':' . $cfg['port'], $errno, $errstr, 15, STREAM_CLIENT_CONNECT, $context);
+    if (!$sock) {
+        throw new RuntimeException("Не удалось подключиться (tcp) к SMTP {$cfg['host']}:{$cfg['port']} — {$errstr} ({$errno})");
+    }
+    stream_set_timeout($sock, 15);
+    if (!@stream_socket_enable_crypto($sock, true, STREAM_CRYPTO_METHOD_SSLv23_CLIENT)) {
+        @fclose($sock);
+        throw new RuntimeException("Не удалось включить TLS(SSL) на {$cfg['host']}:{$cfg['port']}");
+    }
+    return smtpSession($sock, $to, $subject, $htmlBody, $cfg);
+}
+
+/**
+ * Безопасная обёртка: никогда не бросает наружу, возвращает массив ['ok'=>bool,'error'=>string].
  * @return array{ok:bool,error:string}
  */
 function sendMailSafe(string $to, string $subject, string $htmlBody, ?string $ccAdmin = null): array
@@ -139,9 +263,9 @@ function sendMailSafe(string $to, string $subject, string $htmlBody, ?string $cc
             return ['ok' => false, 'error' => 'Некорректный email получателя.'];
         }
         $cfg = smtpConfig();
-        smtpSend($to, $subject, $htmlBody, $cfg);
-        if ($ccAdmin && $cfg['admin'] && $ccAdmin !== 'skip') {
-            // Копию админу —_best effort, не влияет на результат
+        smtpSendWithFallback($to, $subject, $htmlBody, $cfg);
+        if ($ccAdmin && $ccAdmin !== 'skip' && $cfg['admin'] && strcasecmp($ccAdmin, $cfg['admin']) !== 0) {
+            // Копию админу — best effort, не влияет на результат
             try { smtpSend($cfg['admin'], '[DrillSim] ' . $subject, $htmlBody, $cfg); } catch (Throwable $e) {}
         }
         return ['ok' => true, 'error' => ''];

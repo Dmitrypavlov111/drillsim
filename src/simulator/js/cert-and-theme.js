@@ -394,15 +394,45 @@ window.submitCooperationForm = function (formEl) {
     })
     .then(function (r) { return r.json().catch(function () { return {}; }); })
     .then(function (res) {
-        if (res && res.ok) {
-            alert('Заявка отправлена! Мы свяжемся с вами.');
+        if (res && res.ok && res.mail_sent) {
+            showCoopMessage('green', 'Заявка отправлена! Мы свяжемся с вами.');
             formEl.reset();
-            if (modal) modal.classList.replace('flex', 'hidden');
+            setTimeout(function () {
+                if (modal) modal.classList.replace('flex', 'hidden');
+            }, 1500);
+        } else if (res && res.ok && !res.mail_sent) {
+            var err = res.mail_error || res.mail || 'неизвестная ошибка';
+            showCoopMessage('yellow', 'Заявка сохранена, но письмо не отправлено. Мы свяжемся с вами вручную. Ошибка: ' + err);
+            formEl.reset();
         } else {
-            alert((res && res.error) ? res.error : 'Не удалось отправить заявку. Попробуйте позже.');
+            showCoopMessage('red', (res && res.error) ? res.error : 'Не удалось отправить заявку. Попробуйте позже.');
         }
     })
     .catch(function () {
-        alert('Нет связи с сервером. Попробуйте позже.');
+        showCoopMessage('red', 'Нет связи с сервером. Попробуйте позже.');
     });
 };
+
+// TASK-67: цветной инлайн-блок сообщения под формой сотрудничества (зелёный/жёлтый/красный)
+function showCoopMessage(kind, text) {
+    var box = document.getElementById('coopMsg');
+    if (!box) {
+        var form = document.getElementById('cooperationForm');
+        if (!form) { alert(text); return; }
+        box = document.createElement('div');
+        box.id = 'coopMsg';
+        box.setAttribute('role', 'status');
+        box.className = 'mt-4 rounded-xl px-4 py-3 text-sm font-bold';
+        form.parentNode.appendChild(box);
+    }
+    var styles = {
+        green:  'bg-green-500/15 border border-green-500 text-green-400',
+        yellow: 'bg-yellow-500/15 border border-yellow-500 text-yellow-400',
+        red:    'bg-red-500/15 border border-red-500 text-red-400'
+    };
+    box.className = 'mt-4 rounded-xl px-4 py-3 text-sm font-bold ' + (styles[kind] || styles.red);
+    box.textContent = text;
+    box.classList.remove('hidden');
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+window.showCoopMessage = showCoopMessage;
