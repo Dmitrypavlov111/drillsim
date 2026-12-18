@@ -23,6 +23,23 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 $raw  = file_get_contents('php://input') ?: '{}';
 $data = json_decode($raw, true) ?: [];
 
+/* -------- TASK-68: конфиг (api/config.php не в git, только читаем) -------- */
+$cfgFile = __DIR__ . '/config.php';
+$cfg = is_file($cfgFile) ? (array)(require $cfgFile) : [];
+// Поддержка вложенного вида ['smtp' => [...]] если config.php возвращает такую структуру
+if (empty($cfg['admin_email']) && empty($cfg['smtp_user']) && isset($cfg['smtp']) && is_array($cfg['smtp'])) {
+    $s = $cfg['smtp'];
+    $cfg += [
+        'smtp_host'   => $s['host'] ?? '',
+        'smtp_port'   => $s['port'] ?? '',
+        'smtp_user'   => $s['user'] ?? '',
+        'smtp_pass'   => $s['pass'] ?? '',
+        'from_email'  => $s['from'] ?? '',
+        'from_name'   => $s['fromname'] ?? '',
+        'admin_email' => $s['admin'] ?? '',
+    ];
+}
+
 $name    = trim((string)($data['name'] ?? ''));
 $contact = trim((string)($data['contact'] ?? ''));
 $type    = trim((string)($data['type'] ?? ''));
@@ -58,7 +75,7 @@ if (!is_dir($rateDir)) @mkdir($rateDir, 0775, true);
 $rateFile = $rateDir . '/coop_rate_' . preg_replace('/[^a-z0-9._-]/i', '_', $ip) . '.json';
 $now = time();
 $last = (int)@file_get_contents($rateFile);
-if ($last && ($now - $last) < 30) {
+if ($last && ($now - $last) < 5) { // TASK-68: 30 -> 5 сек (для удобства тестирования)
     http_response_code(429);
     echo json_encode(['ok' => false, 'error' => 'Слишком часто. Подождите немного.']);
     exit;
@@ -116,8 +133,10 @@ if (is_file($mailer)) {
           . ($other !== '' ? '<b>Подробнее:</b> ' . nl2br(htmlspecialchars($other)) . '<br>' : '')
           . '<b>Дата:</b> ' . htmlspecialchars($entry['ts']) . '<br>'
           . '<b>IP:</b> ' . htmlspecialchars($ip) . '</p>';
-    $to = smtpConfig()['admin'] ?: smtpConfig()['user'];
-    if ($to) {
+    // TASK-68: получатель письма — из api/config.php (admin_email, fallback smtp_user)
+    $to = trim((string)($cfg['admin_email'] ?? ''));
+    if ($to === '') $to = trim((string)($cfg['smtp_user'] ?? ''));
+    if (filter_var($to, FILTER_VALIDATE_EMAIL)) {
         // Сигнатура sendMailSafe(string $to, string $subject, string $htmlBody, ?string $ccAdmin = null)
         // 4-й параметр 'skip' подавляет копию админу (письмо и так идёт админу).
         $res = sendMailSafe($to, $subject, $html, 'skip');

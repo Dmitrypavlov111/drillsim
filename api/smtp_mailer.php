@@ -263,6 +263,19 @@ function sendMailSafe(string $to, string $subject, string $htmlBody, ?string $cc
             return ['ok' => false, 'error' => 'Некорректный email получателя.'];
         }
         $cfg = smtpConfig();
+        // TASK-68: если в api/config.php заданы плоские ключи smtp_host/smtp_user/...,
+        // они имеют приоритет (на Рег.ру getenv() пустой).
+        if (is_file(__DIR__ . '/config.php')) {
+            $__flat = (array)(require __DIR__ . '/config.php');
+            if (!empty($__flat['smtp_host']))  $cfg['host']     = (string)$__flat['smtp_host'];
+            if (!empty($__flat['smtp_port']))  $cfg['port']     = (int)$__flat['smtp_port'];
+            if (!empty($__flat['smtp_secure']))$cfg['secure']   = (string)$__flat['smtp_secure'];
+            if (!empty($__flat['smtp_user']))  $cfg['user']     = (string)$__flat['smtp_user'];
+            if (!empty($__flat['smtp_pass']))  $cfg['pass']     = (string)$__flat['smtp_pass'];
+            if (!empty($__flat['from_email'])) $cfg['from']     = (string)$__flat['from_email'];
+            if (!empty($__flat['from_name']))  $cfg['fromname'] = (string)$__flat['from_name'];
+            if (!empty($__flat['admin_email']))$cfg['admin']    = (string)$__flat['admin_email'];
+        }
         smtpSendWithFallback($to, $subject, $htmlBody, $cfg);
         if ($ccAdmin && $ccAdmin !== 'skip' && $cfg['admin'] && strcasecmp($ccAdmin, $cfg['admin']) !== 0) {
             // Копию админу — best effort, не влияет на результат
