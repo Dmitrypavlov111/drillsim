@@ -1,2 +1,5 @@
 src/hydraulic/dist/
 tools/test/node_modules/
+
+# TASK-68: реальный конфиг с секретами НЕ заливать в git (шаблон не коммитить)
+api/config.php

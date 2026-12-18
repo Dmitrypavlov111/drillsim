@@ -3586,9 +3586,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <input type="text" name="name" placeholder="Ваше имя или Компания" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none">
             <input type="text" name="contact" placeholder="Email или Телефон" required class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none">
             <select id="coopType" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none" onchange="document.getElementById('coopOther').classList.toggle('hidden', this.value !== 'other')">
-                <option value="team">🏢 Корпоративная подписка (TEAM на 10 мест)</option>
+                <option value="enterprise">🏢 Корпоративная подписка (TEAM на 10 мест)</option>
                 <option value="dealer">🤝 Стать дилером / партнером</option>
-                <option value="ads">📢 Реклама на платформе</option>
+                <option value="training">🎓 Учебный центр / обучение</option>
+                <option value="edu">🏫 Учебное заведение (колледж/вуз)</option>
+                <option value="franchise">🌍 Франшиза</option>
                 <option value="other">💡 Другое (свой вариант)</option>
             </select>
             <textarea id="coopOther" class="hidden w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white focus:border-amber-500 outline-none" rows="3" placeholder="Опишите ваше предложение..."></textarea>
