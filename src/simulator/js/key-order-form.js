@@ -23,7 +23,7 @@
         }
         try {
             const url = (location.protocol === 'https:' && location.hostname.endsWith('drillsim.ru'))
-                ? '/api/license.php' : 'https://drillsim.ru/api/license.php';
+                ? '/api/license-orders.php' : 'https://drillsim.ru/api/license-orders.php';
             const resp = await fetch(url, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
