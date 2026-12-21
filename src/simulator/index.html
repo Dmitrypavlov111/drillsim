@@ -2634,32 +2634,37 @@
             </section>
         </div>
 
-        <!-- Тарифы и автоматическая выдача ключей HYDK1 / S7TD / DSK1 (единый эндпоинт license-orders.php) -->
+        <!-- Единая подписка DrillSim PRO: один ключ DSK1 = сайт + S7 TD Studio + Гидравлика (эндпоинт license-orders.php) -->
         <section id="hydOrderBox" class="mt-12 mb-8 bg-slate-900 border border-amber-500/40 rounded-3xl p-6 space-y-5 max-w-[1200px] mx-auto">
             <div class="text-center space-y-1.5">
-                <h2 class="text-xl sm:text-2xl font-black text-white">Подписка на программы — ключи выдаются автоматически</h2>
-                <p class="text-xs text-slate-400">Ключ формата <code class="text-amber-300">HYDK1-YYYYMMDD-...</code> привязывается к ID устройства (<code class="text-sky-300">HYD-XXXX-XXXX-XXXX</code>) и автоматически отправляется на ваш email после подтверждения оплаты через Lava.top.</p>
+                <h2 class="text-xl sm:text-2xl font-black text-white">Единая подписка DrillSim PRO — один ключ на все программы и сайт</h2>
+                <p class="text-xs text-slate-400">Один ключ формата <code class="text-amber-300">DSK1-YYYYMMDD-XXXX-XXXX-XXXX</code> активирует <b>сайт-тренажёр, S7 TD Studio и TDS-11SA Гидравлику</b>. Срок действия — как у выбранного тарифа (30 дней или 1 год). Ключ приходит на email автоматически после оплаты через Lava.top.</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-1.5">
                     <div class="text-xs font-bold text-slate-400">30 дней</div>
                     <div class="text-2xl font-black text-white">Полный доступ на 1 месяц</div>
-                    <p class="text-xs text-slate-400">Удобно для разовой наладки и экзаменов. Стоимость — при оформлении заказа.</p>
+                    <p class="text-xs text-slate-400">Все три продукта по одному ключу. Удобно для разовой наладки и экзаменов. Стоимость — при оформлении заказа.</p>
                 </div>
                 <div class="bg-slate-950 border-2 border-amber-500 rounded-2xl p-4 space-y-1.5">
                     <div class="text-xs font-black text-amber-400">1 год • Выгоднее</div>
                     <div class="text-2xl font-black text-white">Полный доступ на 12 месяцев</div>
                     <p class="text-xs text-slate-400">Годовая подписка обходится дешевле помесячной. Стоимость — при оформлении заказа.</p>
                 </div>
+                <div class="bg-slate-950 border border-sky-500/50 rounded-2xl p-4 space-y-1.5">
+                    <div class="text-xs font-black text-sky-400">Компания • 10 ключей</div>
+                    <div class="text-2xl font-black text-white">Мастер-ключ + бригада</div>
+                    <p class="text-xs text-slate-400">Для учебных компаний: Мастер-ключ Инструктора (INST) + 10 ролевых ключей бригады на тот же срок (30 дней или 1 год).</p>
+                </div>
             </div>
 
             <form id="autoKeyOrderForm" class="bg-slate-950 border border-slate-800 rounded-2xl p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
                 <div>
-                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Программа</label>
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Продукт</label>
                     <select id="ordProduct" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
-                        <option value="hydraulic" selected>TDS-11SA Гидравлика (HYDK1)</option>
-                        <option value="s7studio">S7 TD Studio (S7TD)</option>
-                        <option value="drillsim">DrillSim PRO (DSK1)</option>
+                        <option value="drillsim" selected>DrillSim PRO — единый ключ на всё (рекомендуется)</option>
+                        <option value="s7studio">Только S7 TD Studio (S7TD)</option>
+                        <option value="hydraulic">Только TDS-11SA Гидравлика (HYDK1)</option>
                     </select>
                 </div>
                 <div>
@@ -2667,11 +2672,17 @@
                     <select id="ordPlan" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
                         <option value="30d">30 дней</option>
                         <option value="1y" selected>1 год</option>
+                        <option value="corp30">Компания • 30 дней (10 ключей)</option>
+                        <option value="corp1y">Компания • 1 год (10 ключей)</option>
                     </select>
+                </div>
+                <div id="ordCompanyWrap" class="hidden">
+                    <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Название компании *</label>
+                    <input id="ordCompany" type="text" placeholder="ООО Бурсервис" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
                 </div>
                 <div>
                     <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">ID устройства (HWID) *</label>
-                    <input id="ordHwid" type="text" required placeholder="HYD-XXXX-XXXX-XXXX" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono font-bold text-amber-300 uppercase">
+                    <input id="ordHwid" type="text" required placeholder="DSP-XXXX-XXXX-XXXX" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-mono font-bold text-amber-300 uppercase">
                 </div>
                 <div>
                     <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Ваш Email для ключа *</label>
@@ -3204,23 +3215,33 @@
                 }
             } catch (e) {}
             const prodSel = document.getElementById('ordProduct');
+            const planSel = document.getElementById('ordPlan');
             const hwidInp = document.getElementById('ordHwid');
-            if (prodSel && hwidInp) {
-                prodSel.addEventListener('change', () => {
-                    hwidInp.placeholder = prodSel.value === 's7studio' ? 'S7TD-XXXX-XXXX-XXXX'
-                                : prodSel.value === 'drillsim' ? 'DSP-XXXX-XXXX-XXXX'
-                                : 'HYD-XXXX-XXXX-XXXX';
-                });
-            }
+            const corpWrap = document.getElementById('ordCompanyWrap');
+            const syncForm = () => {
+                const isCorp = planSel && (planSel.value === 'corp30' || planSel.value === 'corp1y');
+                if (corpWrap) corpWrap.classList.toggle('hidden', !isCorp);
+                if (hwidInp) {
+                    hwidInp.required = !isCorp;
+                    if (isCorp) { hwidInp.value = ''; hwidInp.placeholder = 'не требуется для корпоративного пакета'; }
+                    else hwidInp.placeholder = (prodSel && prodSel.value === 's7studio') ? 'S7TD-XXXX-XXXX-XXXX'
+                                : (prodSel && prodSel.value === 'hydraulic') ? 'HYD-XXXX-XXXX-XXXX'
+                                : 'DSP-XXXX-XXXX-XXXX';
+                }
+            };
+            if (prodSel) prodSel.addEventListener('change', syncForm);
+            if (planSel) planSel.addEventListener('change', syncForm);
+            syncForm();
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const resBox = document.getElementById('ordApiResult');
                 const btn = document.getElementById('btnSubmitAutoOrder');
                 const payload = {
-                    product: document.getElementById('ordProduct')?.value || 'hydraulic',
+                    product: document.getElementById('ordProduct')?.value || 'drillsim',
                     plan: document.getElementById('ordPlan')?.value || '1y',
                     hwid: (document.getElementById('ordHwid')?.value || '').trim().toUpperCase(),
                     email: (document.getElementById('ordEmail')?.value || '').trim(),
+                    company: (document.getElementById('ordCompany')?.value || '').trim(),
                     fio: (typeof siteState !== 'undefined' && siteState.userInfo?.fio) ? siteState.userInfo.fio : ''
                 };
                 if (btn) btn.disabled = true;

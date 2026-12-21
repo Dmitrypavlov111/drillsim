@@ -49,20 +49,31 @@ $saltDrillsim  = $cfgGet('lic_drillsim_salt')  ?: (getenv('DRILLSIM_LICENSE_SALT
 $lavaPublic    = $cfgGet('LAVA_PUBLIC_ID')     ?: $cfgGet('lava_public_id');
 $lavaSecret    = $cfgGet('LAVA_SECRET_KEY')    ?: $cfgGet('lava_secret_key');
 
-/* ---------------- продукты и планы (цены только на стороне Lava.top) ---------------- */
+/* ---------------- продукты и планы (единый ключ: один продукт = доступ ко ВСЕМУ) ----------------
+   product=drillsim — главный единый комплект «DrillSim PRO»: сайт + S7 TD Studio + Гидравлика.
+   Выданный DSK1-ключ принимается всеми приложениями (см. license-activate.php / verifyKey).
+   hydraulic / s7studio оставлены для совместимости со старыми заявками. */
 const PRODUCTS = [
+    'drillsim'  => ['prefix' => 'DSK1',  'hwid_re' => '/^[A-Z0-9][A-Z0-9_-]{6,40}$/',
+                    'name' => 'DrillSim PRO (единый ключ: сайт + S7 TD Studio + Гидравлика)'],
+    'pro'       => ['prefix' => 'DSK1',  'hwid_re' => '/^[A-Z0-9][A-Z0-9_-]{6,40}$/',
+                    'name' => 'DrillSim PRO (единый ключ: сайт + S7 TD Studio + Гидравлика)'],
+    'bundle'    => ['prefix' => 'DSK1',  'hwid_re' => '/^[A-Z0-9][A-Z0-9_-]{6,40}$/',
+                    'name' => 'DrillSim PRO (единый ключ: сайт + S7 TD Studio + Гидравлика)'],
     'hydraulic' => ['prefix' => 'HYDK1', 'hwid_re' => '/^HYD-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/',
                     'name' => 'TDS-11SA Гидравлика'],
     's7studio'  => ['prefix' => 'S7TD',  'hwid_re' => '/^S7TD-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/',
                     'name' => 'S7 TD Studio'],
-    'drillsim'  => ['prefix' => 'DSK1',  'hwid_re' => '/^[A-Z0-9][A-Z0-9_-]{6,40}$/',
-                    'name' => 'DrillSim PRO'],
 ];
 const PLANS = [
-    '30d' => ['days' => 30,  'label' => '30 дней'],
-    '1m'  => ['days' => 30,  'label' => '30 дней'],
-    '1y'  => ['days' => 365, 'label' => '1 год'],
-    'year'=> ['days' => 365, 'label' => '1 год'],
+    '30d'    => ['days' => 30,  'label' => '30 дней'],
+    '1m'     => ['days' => 30,  'label' => '30 дней'],
+    'month'  => ['days' => 30,  'label' => '30 дней'],
+    '1y'     => ['days' => 365, 'label' => '1 год'],
+    'year'   => ['days' => 365, 'label' => '1 год'],
+    // Корпоративный пакет: те же сроки, но выдаётся 1 Мастер-ключ Инструктора + 10 ключей бригады
+    'corp30' => ['days' => 30,  'label' => 'Компания • 30 дней (10 ключей)', 'corporate' => true],
+    'corp1y' => ['days' => 365, 'label' => 'Компания • 1 год (10 ключей)',   'corporate' => true],
 ];
 
 function loOut(array $obj, int $code = 200): never
@@ -104,6 +115,53 @@ function loMakeKey(string $product, string $hwid, int $days): array
     return [$key, $exp];
 }
 
+/* ---------------- корпоративный пакет: INST-мастер + 10 ролевых ключей бригады ----------------
+   Алгоритм подписи — тот же legacy sha256(HWID|EXP|lic_drillsim_salt)[:12], что и у DSK1.
+   Ключи вида <ROLE>-<SLUG>-<DSK1-ключ>; сайт (exams.js) распознаёт роль по префиксу,
+   а подпись DSK1 проверяется сервером license-activate.php. */
+function loSlugify(string $company): string
+{
+    $translit = ['А'=>'A','Б'=>'B','В'=>'V','Г'=>'G','Д'=>'D','Е'=>'E','Ж'=>'Z','З'=>'Z','И'=>'I','Й'=>'Y','К'=>'K','Л'=>'L','М'=>'M','Н'=>'N','О'=>'O','П'=>'P','Р'=>'R','С'=>'S','Т'=>'T','У'=>'U','Ф'=>'F','Х'=>'H','Ц'=>'C','Ч'=>'C','Ш'=>'S','Щ'=>'S','Э'=>'E','Ю'=>'U','Я'=>'A','Ё'=>'E'];
+    $u = mb_strtoupper(preg_replace('/[^A-Za-zА-Яа-я0-9]/u', '', $company), 'UTF-8');
+    $out = '';
+    for ($i = 0, $n = mb_strlen($u, 'UTF-8'); $i < $n && strlen($out) < 7; $i++) {
+        $ch = mb_substr($u, $i, 1, 'UTF-8');
+        $out .= $translit[$ch] ?? (ctype_alnum($ch) ? $ch : '');
+    }
+    return $out !== '' ? $out : 'CORP';
+}
+
+function loMakeCorpKeys(string $company, int $days): array
+{
+    global $saltDrillsim;
+    if ($saltDrillsim === '') {
+        loOut(['ok' => false, 'error' => 'На сервере не настроен секрет lic_drillsim_salt для корпоративных ключей.'], 500);
+    }
+    $slug = loSlugify($company);
+    $exp  = strtoupper(date('Ymd', time() + $days * 86400));
+    $roles = [
+        ['INST', 'Мастер-ключ Инструктора УКК'],
+        ['DRL',  'Бурильщик / Помбура'],
+        ['MECH', 'Механик СВП'],
+        ['ELEC', 'Электрик ЧРП и КИПиА'],
+        ['SUP',  'Супервайзер / Мастер БУ'],
+    ];
+    // 1 мастер + 10 бригадных ключей (2 бурильщика, 3 механика, 3 электрика, 2 супервайзера)
+    $plan10 = [['DRL'],['DRL'],['MECH'],['MECH'],['MECH'],['ELEC'],['ELEC'],['ELEC'],['SUP'],['SUP']];
+    $keys = [];
+    foreach ($roles as $ri => [$role, $title]) {
+        $n = $role === 'INST' ? 1 : count(array_filter($plan10, fn($p) => $p[0] === $role));
+        for ($j = 1; $j <= $n; $j++) {
+            $tag = sprintf('%02d', $role === 'INST' ? 99 : $j);
+            $hwidPart = $role . '-' . $slug . '-' . $tag;                    // псевдо-HWID для подписи
+            $sig = strtoupper(substr(hash('sha256', $hwidPart . '|' . $exp . '|' . $saltDrillsim), 0, 12));
+            $dsk = 'DSK1-' . $exp . '-' . substr($sig, 0, 4) . '-' . substr($sig, 4, 4) . '-' . substr($sig, 8, 4);
+            $keys[] = ['key' => $hwidPart . '-' . $dsk, 'role' => $role, 'title' => $title];
+        }
+    }
+    return [$keys, $exp];
+}
+
 /* ---------------- SQLite заявок (единая таблица на все продукты) ---------------- */
 $dataDir = __DIR__ . '/data';
 if (!is_dir($dataDir)) { @mkdir($dataDir, 0775, true); }
@@ -122,6 +180,7 @@ try {
         hwid TEXT NOT NULL,
         status TEXT NOT NULL DEFAULT 'pending',
         license_key TEXT NOT NULL DEFAULT '',
+        company TEXT NOT NULL DEFAULT '',
         created_at TEXT DEFAULT (datetime('now')),
         paid_at TEXT
     )");
@@ -130,6 +189,8 @@ try {
     error_log('[license-orders] db: ' . $e->getMessage());
     loOut(['ok' => false, 'error' => 'База данных заявок недоступна на сервере.'], 500);
 }
+// Миграция старых БД без колонки company
+try { $pdo->exec("ALTER TABLE key_orders ADD COLUMN company TEXT NOT NULL DEFAULT ''"); } catch (Throwable $e) { /* уже есть */ }
 
 /* ---------------- маршрутизация ---------------- */
 $action = (string)($_GET['action'] ?? '');
@@ -177,6 +238,45 @@ case 'webhook':
 
     $product = (string)$order['product'];
     $days    = PLANS[$order['plan']]['days'] ?? 30;
+    $isCorp  = !empty(PLANS[$order['plan']]['corporate']);
+
+    if ($isCorp) {
+        /* Корпоративный пакет: 1 Мастер-ключ INST + 10 ролевых ключей бригады */
+        $company = trim((string)($order['company'] ?? '')) ?: 'DrillSim Company';
+        [$corpKeys, $exp] = loMakeCorpKeys($company, $days);
+        $master = '';
+        foreach ($corpKeys as $ck) { if ($ck['role'] === 'INST') { $master = $ck['key']; break; } }
+        $keyList = implode("\n", array_map(fn($c) => $c['title'] . ': ' . $c['key'], $corpKeys));
+        $licField = $master; // в license_key храним мастер-ключ (getkey вернёт весь пакет ниже)
+        $upd = $pdo->prepare("UPDATE key_orders SET status='paid', license_key=?, paid_at=datetime('now') WHERE id=?");
+        $upd->execute([$licField, $order['id']]);
+
+        $subject  = 'Корпоративные ключи DrillSim PRO — ' . $company . ' — drillsim.ru';
+        $bodyHtml = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#0f172a">'
+                  . '<h2 style="color:#f59e0b">Спасибо за корпоративную подписку!</h2>'
+                  . '<p>Компания: <b>' . htmlspecialchars($company, ENT_QUOTES) . '</b><br>Действует до: <b>' . date('d.m.Y', strtotime($exp)) . '</b></p>'
+                  . '<p>Ваш пакет из <b>11 ключей</b> (Мастер-ключ Инструктора + 10 ключей бригады):</p>'
+                  . '<pre style="background:#0f172a;color:#22d3ee;font-family:monospace;font-size:13px;padding:14px;border-radius:10px;white-space:pre-wrap">'
+                  .   htmlspecialchars($keyList, ENT_QUOTES) . '</pre>'
+                  . '<p>Мастер-ключ введите в «Кабинет инструктора», ключи бригады раздайте сотрудникам на странице входа по ключу компании.</p>'
+                  . '<p><a href=\"https://drillsim.ru\" style=\"color:#f59e0b\">drillsim.ru</a></p></div>';
+        $sent = false;
+        if (is_file(__DIR__ . '/smtp_mailer.php')) {
+            require_once __DIR__ . '/smtp_mailer.php';
+            if (function_exists('sendMailSafe')) {
+                $r = sendMailSafe($order['email'], $subject, $bodyHtml, 'skip');
+                $sent = !empty($r['ok']);
+            }
+        }
+        if (!$sent) {
+            $bodyTxt = "Корпоративная подписка DrillSim PRO (" . $company . ", до " . date('d.m.Y', strtotime($exp)) . ").\n\n" . $keyList;
+            $sent = @mail($order['email'], $subject, $bodyTxt,
+                "MIME-Version: 1.0\r\nContent-type: text/plain; charset=UTF-8\r\nFrom: DrillSim PRO <support@drillsim.ru>");
+        }
+        if (!$sent) { error_log("[license-orders] CORP MAIL FAILED to {$order['email']}:\n$keyList"); }
+        loOut(['ok' => true, 'sent_to' => $order['email'], 'corporate' => true, 'keys_issued' => count($corpKeys), 'product' => $product]);
+    }
+
     [$key, $exp] = loMakeKey($product, (string)$order['hwid'], $days);   // <<< АВТОВЫДАЧА
 
     $upd = $pdo->prepare("UPDATE key_orders SET status='paid', license_key=?, paid_at=datetime('now') WHERE id=?");
@@ -225,9 +325,18 @@ case 'getkey':
     $row = $st->fetch();
     if ($row) {
         $key = (string)$row['license_key'];
-        $expTs = strtotime(substr($key, 6, 4) . '-' . substr($key, 10, 2) . '-' . substr($key, 12, 2) . ' 23:59:59');
+        $expTagLo = (preg_match('/-(\d{8})-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/', $key, $mx)) ? $mx[1] : substr($key, 6, 8);
+        $expTs = strtotime($expTagLo . ' 23:59:59');
         if ($expTs !== false && $expTs < time()) {
             loOut(['ok' => false, 'error' => 'Срок подписки истёк — продлите на drillsim.ru']);
+        }
+        // Корпоративный пакет: возвращаем все 11 ключей (мастер INST хранится в license_key)
+        if (preg_match('/^INST-/', $key)) {
+            $company = trim((string)($row['company'] ?? ''));
+            $days = PLANS[$row['plan']]['days'] ?? 30;
+            [$corpKeys, $exp] = loMakeCorpKeys($company, $days);
+            loOut(['ok' => true, 'key' => $key, 'corporate' => true, 'keys' => $corpKeys,
+                   'expires' => date('Y-m-d', strtotime($exp)), 'product' => $product]);
         }
         loOut(['ok' => true, 'key' => $key, 'product' => $product]);
     }
@@ -240,13 +349,19 @@ default:
     $mail    = strtolower(trim((string)($body['email'] ?? '')));
     $plan    = strtolower(trim((string)($body['plan'] ?? '30d')));
     $hwid    = strtoupper(trim((string)($body['hwid'] ?? '')));
+    $company = trim((string)($body['company'] ?? ($body['fio'] ?? '')));
+    $isCorpPlan = !empty(PLANS[$plan]['corporate']);
 
-    if (!isset(PRODUCTS[$product])) { loOut(['ok' => false, 'error' => 'Неизвестный продукт (hydraulic | s7studio | drillsim)'], 400); }
+    if (!isset(PRODUCTS[$product])) { loOut(['ok' => false, 'error' => 'Неизвестный продукт (drillsim | hydraulic | s7studio)'], 400); }
     if (!filter_var($mail, FILTER_VALIDATE_EMAIL)) { loOut(['ok' => false, 'error' => 'Некорректный e-mail'], 400); }
-    if (!isset(PLANS[$plan])) { loOut(['ok' => false, 'error' => 'Неизвестный тариф (30d или 1y)'], 400); }
-    if (!preg_match(PRODUCTS[$product]['hwid_re'], $hwid)) {
+    if (!isset(PLANS[$plan])) { loOut(['ok' => false, 'error' => 'Неизвестный тариф (30d, 1y, corp30 или corp1y)'], 400); }
+    if (!$isCorpPlan && !preg_match(PRODUCTS[$product]['hwid_re'], $hwid)) {
         loOut(['ok' => false, 'error' => 'Некорректный ID устройства для «' . PRODUCTS[$product]['name'] . '»'], 400);
     }
+    if ($isCorpPlan && $company === '') {
+        loOut(['ok' => false, 'error' => 'Для корпоративного пакета укажите название компании'], 400);
+    }
+    if ($isCorpPlan) { $product = 'drillsim'; $hwid = substr('CORP-' . preg_replace('/[^A-Z0-9]/', '', strtoupper($company)), 0, 41); }
 
     // Уже есть оплаченный активный ключ на это устройство?
     $st = $pdo->prepare("SELECT license_key FROM key_orders
@@ -256,14 +371,15 @@ default:
     $row = $st->fetch();
     if ($row) {
         $key = (string)$row['license_key'];
-        $expTs = strtotime(substr($key, 6, 4) . '-' . substr($key, 10, 2) . '-' . substr($key, 12, 2) . ' 23:59:59');
+        $expTagLo = (preg_match('/-(\d{8})-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/', $key, $mx)) ? $mx[1] : substr($key, 6, 8);
+        $expTs = strtotime($expTagLo . ' 23:59:59');
         if ($expTs === false || $expTs >= time()) {
             loOut(['ok' => true, 'key' => $key, 'message' => 'Ключ уже выдан ранее и ещё действует']);
         }
     }
 
-    $ins = $pdo->prepare('INSERT INTO key_orders (product, email, plan, hwid, status) VALUES (?,?,?,?,\'pending\')');
-    $ins->execute([$product, $mail, $plan, $hwid]);
+    $ins = $pdo->prepare('INSERT INTO key_orders (product, email, plan, hwid, company, status) VALUES (?,?,?,?,?,\'pending\')');
+    $ins->execute([$product, $mail, $plan, $hwid, $company]);
     $orderId = (int)$pdo->lastInsertId();
 
     $prodName = PRODUCTS[$product]['name'];

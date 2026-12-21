@@ -153,6 +153,22 @@ function licValidateKey(string $key, string $hwid): ?array
 {
     global $CFG;
 
+    // Корпоративные ключи DrillSim: <ROLE>-<SLUG>-<NN>-DSK1-<EXP>-XXXX-XXXX-XXXX
+    // (проверяем ДО универсального разбора — у них другой префикс)
+    if (preg_match('/^(INST|DRL|MECH|ELEC|SUP)-([A-Z0-9]+-\d{2})-(DSK1-(LIFETIME|\d{8})-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4})$/', $key, $mc)) {
+        $altSaltC = (string)($CFG['lic_drillsim_salt'] ?? '');
+        if ($altSaltC !== '') {
+            $hwidPart = $mc[1] . '-' . $mc[2];                       // псевдо-HWID вида ROLE-SLUG-NN
+            $expTagC  = $mc[4];                                       // YYYYMMDD или LIFETIME
+            $sigC = strtoupper(substr(hash('sha256', $hwidPart . '|' . $expTagC . '|' . $altSaltC), 0, 12));
+            $expectedC = 'DSK1-' . $expTagC . '-' . substr($sigC, 0, 4) . '-' . substr($sigC, 4, 4) . '-' . substr($sigC, 8, 4);
+            if (hash_equals($expectedC, $mc[3])) {
+                return ['plan' => 'drillsim_corp', 'exp_tag' => $expTagC];
+            }
+        }
+        return null;
+    }
+
     // Универсальный разбор: <PREFIX>-<EXP>-XXXX-XXXX[-XXXX] (DSK1/S7K1/HYDK1/S7TD)
     if (!preg_match('/^(DSK1|S7K1|HYDK1|S7TD)-(LIFETIME|\d{8})-[0-9A-F]{4}-[0-9A-F]{4}(?:-[0-9A-F]{4})?$/', $key, $m)) {
         return null;
@@ -178,6 +194,22 @@ function licValidateKey(string $key, string $hwid): ?array
     }
 
     if ($prefix === 'DSK1') {
+        // Корпоративные ключи DrillSim: <ROLE>-<SLUG>-<NN>-DSK1-<EXP>-XXXX-XXXX-XXXX
+        if (preg_match('/^(INST|DRL|MECH|ELEC|SUP)-([A-Z0-9]+-\d{2})-(DSK1-\d{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4})$/', $key, $mc)) {
+            $altSaltC = (string)($CFG['lic_drillsim_salt'] ?? '');
+            if ($altSaltC !== '') {
+                $hwidPart = $mc[1] . '-' . $mc[2];                       // псевдо-HWID вида ROLE-SLUG-NN
+                $expTagC  = $mc[3];                                       // DSK1-YYYYMMDD-...
+                if (preg_match('/^DSK1-(\d{8})/', $expTagC, $me)) {
+                    $sigC = strtoupper(substr(hash('sha256', $hwidPart . '|' . $me[1] . '|' . $altSaltC), 0, 12));
+                    $expectedC = 'DSK1-' . $me[1] . '-' . substr($sigC, 0, 4) . '-' . substr($sigC, 4, 4) . '-' . substr($sigC, 8, 4);
+                    if (hash_equals($expectedC, $expTagC)) {
+                        return ['plan' => 'drillsim_corp', 'exp_tag' => $me[1]];
+                    }
+                }
+            }
+            return null;
+        }
         // Основной формат DrillSim — используем готовую проверку из license.php
         // (HMAC-sha256 с солью + legacy sha256(hwid|exp|salt), совместимо с tools/license_keygen.py).
         try {
@@ -306,26 +338,57 @@ switch ($action) {
         if ($hwid === '') {
             licJson(['ok' => false, 'error' => 'HWID обязателен'], 400);
         }
-        if (!preg_match('/^(DSK1-|S7K1-|HYDK1-|S7TD-)/', $key)) {
-            licJson(['ok' => false, 'error' => 'Некорректный формат ключа (DSK1-, S7K1-, HYDK1- или S7TD-)'], 400);
+        if (!preg_match('/^(DSK1-|S7K1-|HYDK1-|S7TD-|(INST|DRL|MECH|ELEC|SUP)-[A-Z0-9]+-\d{2}-DSK1-)/', $key)) {
+            licJson(['ok' => false, 'error' => 'Некорректный формат ключа (DSK1-, S7K1-, HYDK1-, S7TD- или корпоративный ROLE-...-DSK1-)'], 400);
         }
 
         try {
             // 1) Ключ уже активирован на ДРУГОМ устройстве (сверяем в обоих представлениях hwid:
-            //    как есть и с экранированием '-' -> '_', т.к. в токене используется последнее)
-            $hwidTok = str_replace('-', '_', $hwid);
-            $st = $pdo->prepare("SELECT hwid FROM license_activations WHERE license_key = ? AND status = 'active' LIMIT 5");
-            $st->execute([$key]);
-            foreach ($st->fetchAll() as $r) {
-                $stored = (string)$r['hwid'];
-                if ($stored !== $hwid && $stored !== $hwidTok && str_replace('-', '_', $stored) !== $hwidTok) {
-                    licJson(['ok' => false, 'error' => 'Ключ уже активирован на другом устройстве'], 409);
+            //    как есть и с экранированием '-' -> '_', т.к. в токене используется последнее).
+            //    ИСКЛЮЧЕНИЕ — единый ключ DrillSim PRO (DSK1-): по условиям подписки один купленный
+            //    DSK1-ключ активирует ВСЕ продукты (сайт, S7 TD Studio, Гидравлика) покупателя,
+            //    поэтому блокировка «другое устройство» для него не применяется (лимит устройств
+            //    задаётся тарифом; корпоративные ROLE-ключи — каждый на своё устройство).
+            $isUnified = strncmp($key, 'DSK1-', 5) === 0;
+            if (!$isUnified) {
+                $hwidTok = str_replace('-', '_', $hwid);
+                $st = $pdo->prepare("SELECT hwid FROM license_activations WHERE license_key = ? AND status = 'active' LIMIT 5");
+                $st->execute([$key]);
+                foreach ($st->fetchAll() as $r) {
+                    $stored = (string)$r['hwid'];
+                    if ($stored !== $hwid && $stored !== $hwidTok && str_replace('-', '_', $stored) !== $hwidTok) {
+                        licJson(['ok' => false, 'error' => 'Ключ уже активирован на другом устройстве'], 409);
+                    }
                 }
             }
 
             // 2) HMAC-валидация ключа именно для этого hwid (DSK1-ключи привязаны к hwid).
             //    Для S7K1/HYDK1 — проверка подписи по солям из config.php (см. licValidateKey).
             $v = licValidateKey($key, $hwid);
+            if ($v === null) {
+                // Корпоративные ключи (<ROLE>-...-DSK1-...) подписаны на псевдо-HWID роли:
+                // валидируем подпись без привязки к hwid устройства сотрудника.
+                $v = licValidateKey($key, '');
+            }
+            if ($v === null && strncmp($key, 'DSK1-', 5) === 0) {
+                // ЕДИНЫЙ ключ DrillSim PRO: куплен на одном устройстве (например, ПК),
+                // активируется на всех продуктах и устройствах покупателя (сайт, S7 TD Studio,
+                // Гидравлика). Подпись проверяется по исходному hwid из заказа; привязка
+                // "ключ+устройство" при этом остаётся уникальной записью в БД.
+                foreach (glob(__DIR__ . '/data/*.sqlite') ?: [] as $dbFile) {
+                    try {
+                        $pdoU = new PDO('sqlite:' . $dbFile, null, null, [PDO::ATTR_TIMEOUT => 3]);
+                        $stU = $pdoU->prepare("SELECT hwid FROM key_orders WHERE status='paid' AND license_key=? LIMIT 1");
+                        $stU->execute([$key]);
+                        $origHwid = (string)($stU->fetchColumn() ?: '');
+                        $pdoU = null;
+                        if ($origHwid !== '' && str_replace('-', '_', $origHwid) !== str_replace('-', '_', $hwid)) {
+                            $v = licValidateKey($key, $origHwid);
+                            if ($v !== null) { $v['unified'] = true; break; }
+                        }
+                    } catch (Throwable $e) { /* в этой базе таблицы заказов нет — идём дальше */ }
+                }
+            }
             if ($v === null) {
                 licLogError('invalid key for hwid: key=' . $key . ' hwid=' . $hwid);
                 licJson(['ok' => false, 'error' => 'Лицензионный ключ недействителен для этого устройства'], 403);
