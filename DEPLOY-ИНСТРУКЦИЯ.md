@@ -12,7 +12,7 @@
 
 | Файл в репозитории | Куда на хостинге | Статус |
 |---|---|---|
-| `index.html` | `/index.html` | ✏️ ОБНОВЛЁН (форма заказа, без цен, без «Бессрочно») |
+| `src/simulator/index.html` | `/index.html` (главный файл сайта!) | ✏️ ОБНОВЛЁН: формы заказа S7/Gidravlika/DrillSim на `/api/license-orders.php`, без цен, без «Бессрочно». Корневой `index.html` в репо УДАЛЁН — не ориентируйтесь на него |
 | `hydraulic_index.html` | `/hydraulic_index.html` | ✔️ как есть (страница симулятора гидравлики) |
 | `api/license-orders.php` | `/api/license-orders.php` | 🆕 НОВЫЙ — главный файл автовыдачи ключей |
 | `api/register.php` | `/api/register.php` | ✏️ ОБНОВЛЁН (тарифы s7_30d / s7_1y) |
