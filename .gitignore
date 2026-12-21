@@ -3,3 +3,8 @@ tools/test/node_modules/
 
 # TASK-68: реальный конфиг с секретами НЕ заливать в git (шаблон не коммитить)
 api/config.php
+
+api/data/*.sqlite
+api/data/*.sqlite-journal
+api/data/*.sqlite-wal
+api/data/*.sqlite-shm

@@ -52,6 +52,9 @@ const REG_PLANS = [
     'pro_year'       => ['label' => 'DrillSim PRO+ — 1 год',   'rub' => 15990, 'period' => 'year'],
     'edu'            => ['label' => 'Учебный центр (семестр)','rub' => 29900, 'period' => 'semester'],
     'corp'           => ['label' => 'Корпоративная лицензия', 'rub' => 99000, 'period' => 'year'],
+    // S7 TD Studio — единая подписка с сайтом и приложением (ключи S7TD-)
+    's7_30d'         => ['label' => 'S7 TD Studio — 30 дней',  'rub' => 4900,  'period' => 'month'],
+    's7_1y'          => ['label' => 'S7 TD Studio — 1 год',    'rub' => 29900, 'period' => 'year'],
 ];
 if (!isset(REG_PLANS[$plan])) {
     http_response_code(400);

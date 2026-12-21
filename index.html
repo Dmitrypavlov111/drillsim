@@ -3439,21 +3439,16 @@
                 <h2 class="text-lg font-black text-white">3. Пробный период (7 дней) и автоматическая выдача ключа</h2>
                 <p class="text-xs text-slate-300">Ключ формата <code>HYDK1-YYYYMMDD-...</code> привязывается к ID устройства (<code>HYD-XXXX-XXXX-XXXX</code>) и автоматически отправляется на ваш email после подтверждения оплаты.</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-1.5">
                     <div class="text-xs font-bold text-slate-400">30 дней</div>
-                    <div class="text-2xl font-black text-white">4 900 ₽</div>
-                    <p class="text-xs text-slate-400">Полный доступ на 1 месяц — удобно для разовой наладки и экзаменов.</p>
+                    <div class="text-2xl font-black text-white">Полный доступ на 1 месяц</div>
+                    <p class="text-xs text-slate-400">Удобно для разовой наладки и экзаменов. Стоимость — при оформлении заказа на drillsim.ru.</p>
                 </div>
                 <div class="bg-slate-950 border-2 border-amber-500 rounded-2xl p-4 space-y-1.5">
-                    <div class="text-xs font-black text-amber-400">1 год • Выгода 49%</div>
-                    <div class="text-2xl font-black text-white">29 900 ₽</div>
-                    <p class="text-xs text-slate-400">~2 490 ₽/мес вместо 4 900 ₽/мес. Окупается за 6 месяцев.</p>
-                </div>
-                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-1.5">
-                    <div class="text-xs font-bold text-slate-400">Бессрочно</div>
-                    <div class="text-2xl font-black text-white">44 900 ₽</div>
-                    <p class="text-xs text-slate-400">Разовая покупка навсегда, все обновления ветки 1.x.</p>
+                    <div class="text-xs font-black text-amber-400">1 год • Выгоднее</div>
+                    <div class="text-2xl font-black text-white">Полный доступ на 12 месяцев</div>
+                    <p class="text-xs text-slate-400">Годовая подписка обходится дешевле помесячной. Стоимость — при оформлении заказа.</p>
                 </div>
             </div>
 
@@ -3462,16 +3457,15 @@
                     <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Программа</label>
                     <select id="ordProduct" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
                         <option value="hydraulic" selected>TDS-11SA Гидравлика (HYDK1)</option>
-                        <option value="s7studio">S7 TD Studio (S7K1)</option>
+                        <option value="s7studio">S7 TD Studio (S7TD)</option>
                         <option value="drillsim">DrillSim PRO (DSK1)</option>
                     </select>
                 </div>
                 <div>
                     <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Тариф</label>
                     <select id="ordPlan" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white">
-                        <option value="30d">30 дней (4 900 ₽)</option>
-                        <option value="1y" selected>1 год (29 900 ₽)</option>
-                        <option value="lifetime">Бессрочно (44 900 ₽)</option>
+                        <option value="30d">30 дней</option>
+                        <option value="1y" selected>1 год</option>
                     </select>
                 </div>
                 <div>
@@ -15355,7 +15349,6 @@
                 <select id="licPlanSelect" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white">
                     <option value="30d">30 дней — разовая подписка</option>
                     <option value="1y" selected>1 год — годовая лицензия (выгоднее)</option>
-                    <option value="lifetime">Бессрочно — навсегда на это устройство</option>
                 </select>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                     <button type="button" onclick="sendLicenseRequestEmail()" id="btnLicEmailReq" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs py-2.5 px-3 rounded-xl transition cursor-pointer">
@@ -15769,6 +15762,25 @@
         (function initAutoKeyOrderForm() {
             const form = document.getElementById('autoKeyOrderForm');
             if (!form) return;
+            // Автоподстановка HWID текущего устройства (если симулятор уже определил его)
+            try {
+                const hwidEl = document.getElementById('ordHwid');
+                if (hwidEl && !hwidEl.value) {
+                    const pre = (typeof siteState !== 'undefined' && siteState.deviceHwid) ? siteState.deviceHwid
+                              : (localStorage.getItem('drillsim_hyd_hwid_v1') || localStorage.getItem('s7td_hwid') || '');
+                    if (pre) hwidEl.value = String(pre).toUpperCase();
+                }
+            } catch (e) {}
+            // При смене продукта подсказываем формат HWID
+            const prodSel = document.getElementById('ordProduct');
+            const hwidInp = document.getElementById('ordHwid');
+            if (prodSel && hwidInp) {
+                prodSel.addEventListener('change', () => {
+                    hwidInp.placeholder = prodSel.value === 's7studio' ? 'S7TD-XXXX-XXXX-XXXX'
+                                : prodSel.value === 'drillsim' ? 'DSP-XXXX-XXXX-XXXX'
+                                : 'HYD-XXXX-XXXX-XXXX';
+                });
+            }
             form.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const resBox = document.getElementById('ordApiResult');
@@ -15787,7 +15799,7 @@
                 }
                 try {
                     const url = (location.protocol === 'https:' && location.hostname.endsWith('drillsim.ru'))
-                        ? '/api/license.php' : 'https://drillsim.ru/api/license.php';
+                        ? '/api/license-orders.php' : 'https://drillsim.ru/api/license-orders.php';
                     const resp = await fetch(url, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
