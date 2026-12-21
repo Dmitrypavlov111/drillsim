@@ -3307,34 +3307,38 @@
                     <p class="text-xs sm:text-sm text-slate-400 mt-0.5">После первого запуска все функции доступны бесплатно 7 календарных дней. Ключ формата <code class="text-amber-300">S7K1-YYYYMMDD-...</code> привязывается к HWID одного устройства (<code class="text-sky-300">S7TD-XXXX-XXXX-XXXX</code>).</p>
                 </div>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 flex flex-col justify-between space-y-3">
                     <div>
                         <div class="text-xs font-extrabold uppercase text-slate-400">30 дней</div>
-                        <div class="text-2xl font-black text-white mt-1">4 900 ₽</div>
-                        <p class="text-xs text-slate-300 mt-2">Полный доступ ко всем функциям на 1 месяц — удобно для разовой пусконаладки.</p>
+                        <div class="text-2xl font-black text-white mt-1">Подписка</div>
+                        <p class="text-xs text-slate-300 mt-2">Полный доступ ко всем функциям на 1 месяц — удобно для разовой пусконаладки. Ключ выдаётся автоматически на email сразу после оплаты через Lava.top.</p>
                     </div>
-                    <a href="mailto:support@drillsim.ru?subject=S7%20TD%20Studio%20%E2%80%94%20%D0%BA%D0%BB%D1%8E%D1%87%20%D0%BD%D0%B0%2030%20%D0%B4%D0%BD%D0%B5%D0%B9" class="text-center text-xs font-bold py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white transition">Запросить ключ →</a>
+                    <button type="button" onclick="s7Order('1m', this)" class="w-full text-center text-xs font-bold py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-white transition">Оформить на 30 дней →</button>
                 </div>
                 <div class="bg-slate-950/80 border-2 border-amber-500/70 rounded-xl p-4 flex flex-col justify-between space-y-3">
                     <div>
                         <div class="flex items-center justify-between">
                             <span class="text-xs font-extrabold uppercase text-amber-400">1 год</span>
-                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-amber-500 text-slate-950">Выгода 49%</span>
+                            <span class="text-[10px] font-black px-2 py-0.5 rounded bg-amber-500 text-slate-950">Выгоднее</span>
                         </div>
-                        <div class="text-2xl font-black text-white mt-1">29 900 ₽</div>
-                        <p class="text-xs text-slate-300 mt-2">~2 490 ₽/мес вместо 4 900 ₽/мес. Окупается за 6 месяцев работы.</p>
+                        <div class="text-2xl font-black text-white mt-1">Подписка</div>
+                        <p class="text-xs text-slate-300 mt-2">Годовая лицензия со скидкой против помесячной оплаты. Ключ приходит на email автоматически, приложение подхватывает его само.</p>
                     </div>
-                    <a href="mailto:support@drillsim.ru?subject=S7%20TD%20Studio%20%E2%80%94%20%D0%BA%D0%BB%D1%8E%D1%87%20%D0%BD%D0%B0%201%20%D0%B3%D0%BE%D0%B4" class="text-center text-xs font-black py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 transition">Запросить ключ →</a>
+                    <button type="button" onclick="s7Order('1y', this)" class="w-full text-center text-xs font-black py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 transition">Оформить на 1 год →</button>
                 </div>
-                <div class="bg-slate-950/80 border border-emerald-500/40 rounded-xl p-4 flex flex-col justify-between space-y-3">
-                    <div>
-                        <div class="text-xs font-extrabold uppercase text-emerald-400">Бессрочно</div>
-                        <div class="text-2xl font-black text-white mt-1">44 900 ₽</div>
-                        <p class="text-xs text-slate-300 mt-2">Разовая покупка навсегда, без продлений, все обновления ветки 1.x.</p>
-                    </div>
-                    <a href="mailto:support@drillsim.ru?subject=S7%20TD%20Studio%20%E2%80%94%20%D0%B1%D0%B5%D1%81%D1%81%D1%80%D0%BE%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BB%D1%8E%D1%87" class="text-center text-xs font-bold py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition">Запросить ключ →</a>
+            </div>
+            <div id="s7OrderBox" class="hidden bg-slate-950/70 border border-sky-500/40 rounded-xl p-4 space-y-3">
+                <div class="text-sm font-extrabold text-sky-300">Оформление подписки S7 TD Studio</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input id="s7OrderEmail" type="email" placeholder="Ваш email (на него придёт ключ)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white focus:border-sky-500 outline-none">
+                    <input id="s7OrderHwid" type="text" placeholder="HWID устройства (S7TD-XXXX-XXXX-XXXX)" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-white font-mono focus:border-sky-500 outline-none">
                 </div>
+                <div class="flex items-center gap-3">
+                    <button type="button" id="s7OrderBtn" onclick="s7SubmitOrder()" class="text-xs font-black py-2 px-4 rounded-lg bg-sky-600 hover:bg-sky-500 text-white transition">Перейти к оплате (Lava.top)</button>
+                    <span class="text-[10px] text-slate-500">Карта / СБП · ключ — автоматически после оплаты</span>
+                </div>
+                <div id="s7OrderStatus" class="hidden text-xs rounded-lg px-3 py-2"></div>
             </div>
             <div class="text-xs text-slate-400 bg-slate-950/60 border border-slate-800 rounded-xl p-3">
                 <b>Важно о привязке лицензии:</b> каждый ключ криптографически привязан к ID одного устройства (<code>S7TD-XXXX-XXXX-XXXX</code>). Перенос на другой ПК или телефон не сработает. Не переводите системные часы назад во время триала — защита заблокирует доступ до ввода ключа.
@@ -8203,6 +8207,70 @@
                 }
             } catch (e) {}
             return 'https://drillsim.ru/api/register.php';
+        }
+
+        /* ---------- S7 TD Studio: автозаказ подписки + выдача ключа через Lava.top ---------- */
+        let s7OrderPlan = '1m';
+        function getS7LicenseApiUrl() {
+            try {
+                if (location.protocol === 'https:' && location.hostname.endsWith('drillsim.ru')) {
+                    return '/api/license-s7studio.php';
+                }
+            } catch (e) {}
+            return 'https://drillsim.ru/api/license-s7studio.php';
+        }
+        function s7Order(plan, btn) {
+            s7OrderPlan = plan;
+            const box = document.getElementById('s7OrderBox');
+            if (!box) return;
+            box.classList.remove('hidden');
+            const hw = document.getElementById('s7OrderHwid');
+            // Если HWID уже сохранён приложением в localStorage — подставляем
+            try { if (hw && !hw.value) hw.value = localStorage.getItem('s7td_hwid') || ''; } catch (e) {}
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function s7Status(msg, tone) {
+            const el = document.getElementById('s7OrderStatus');
+            if (!el) return;
+            el.classList.remove('hidden', 'bg-emerald-950/70', 'border', 'border-emerald-500/60', 'text-emerald-200',
+                'bg-rose-950/70', 'border-rose-500/60', 'text-rose-200', 'bg-amber-950/70', 'border-amber-500/60', 'text-amber-200');
+            el.classList.add('border');
+            if (tone === 'ok') el.classList.add('bg-emerald-950/70', 'border-emerald-500/60', 'text-emerald-200');
+            else if (tone === 'err') el.classList.add('bg-rose-950/70', 'border-rose-500/60', 'text-rose-200');
+            else el.classList.add('bg-amber-950/70', 'border-amber-500/60', 'text-amber-200');
+            el.innerHTML = msg;
+        }
+        async function s7SubmitOrder() {
+            const email = (document.getElementById('s7OrderEmail')?.value || '').trim();
+            const hwid  = (document.getElementById('s7OrderHwid')?.value || '').trim().toUpperCase();
+            const btn   = document.getElementById('s7OrderBtn');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { s7Status('Укажите корректный email.', 'err'); return; }
+            if (!/^S7TD-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/.test(hwid)) {
+                s7Status('HWID должен быть вида <b>S7TD-XXXX-XXXX-XXXX</b> — скопируйте его из окна «Активация» в приложении.', 'err');
+                return;
+            }
+            try { localStorage.setItem('s7td_hwid', hwid); } catch (e) {}
+            if (btn) { btn.disabled = true; btn.textContent = 'Создаём заказ…'; }
+            try {
+                const resp = await fetch(getS7LicenseApiUrl(), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ product: 's7studio', plan: s7OrderPlan, email, hwid })
+                });
+                const j = await resp.json();
+                if (j.ok && j.payment_url) {
+                    s7Status('Оплата откроется в новом окне. Ключ придёт на <b>' + email + '</b> сразу после оплаты.', 'ok');
+                    window.open(j.payment_url, '_blank');
+                } else if (j.message) {
+                    s7Status((j.error ? j.error + '<br>' : '') + (j.message || ''), j.payment_url ? 'ok' : 'warn');
+                } else {
+                    s7Status(j.error || 'Не удалось создать заказ. Попробуйте позже.', 'err');
+                }
+            } catch (e) {
+                s7Status('Сервер недоступен: ' + e.message, 'err');
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = 'Перейти к оплате (Lava.top)'; }
+            }
         }
 
         function showRegStatus(msg, tone) {

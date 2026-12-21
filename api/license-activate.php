@@ -123,7 +123,7 @@ $tokenIn = trim(is_array($body) ? (string)($body['token'] ?? '') : '');
  * ========================================================================= */
 function licExpTagFromKey(string $key): ?string
 {
-    if (preg_match('/^(?:DSK1|S7K1|HYDK1)-(LIFETIME|\d{8})-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/', $key, $m)) {
+    if (preg_match('/^(?:DSK1|S7K1|HYDK1|S7TD)-(LIFETIME|\d{8})-[0-9A-F]{4}-[0-9A-F]{4}(?:-[0-9A-F]{4})?$/', $key, $m)) {
         return $m[1];
     }
     return null;
@@ -153,12 +153,29 @@ function licValidateKey(string $key, string $hwid): ?array
 {
     global $CFG;
 
-    // Универсальный разбор: <PREFIX>-<EXP>-XXXX-XXXX-XXXX (для DSK1/S7K1/HYDK1)
-    if (!preg_match('/^(DSK1|S7K1|HYDK1)-(LIFETIME|\d{8})-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}$/', $key, $m)) {
+    // Универсальный разбор: <PREFIX>-<EXP>-XXXX-XXXX[-XXXX] (DSK1/S7K1/HYDK1/S7TD)
+    if (!preg_match('/^(DSK1|S7K1|HYDK1|S7TD)-(LIFETIME|\d{8})-[0-9A-F]{4}-[0-9A-F]{4}(?:-[0-9A-F]{4})?$/', $key, $m)) {
         return null;
     }
     $prefix = $m[1];
     $expTag = $m[2];
+
+    if ($prefix === 'S7TD') {
+        // Ключи S7 TD Studio (единый сайт+приложение формат):
+        //   S7TD-YYYYMMDD-XXXX-XXXX-XXXX  (hwid = S7TD-XXXX-XXXX-XXXX приложения)
+        // Подпись совместима с api/license-s7studio.php и legacy HYDK1:
+        //   first16( sha256( HWID|EXP|ds_license_secret ) )
+        $salt = (string)($CFG['ds_license_secret'] ?: getenv('ds_license_secret') ?: getenv('DS_LICENSE_SECRET') ?: 'belochka');
+        if (!preg_match('/^S7TD-(\d{8})-([0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4})$/', $key, $mm)) {
+            return null;
+        }
+        $sig = strtoupper(substr(hash('sha256', $hwid . '|' . $mm[1] . '|' . $salt), 0, 12));
+        $expected = 'S7TD-' . $mm[1] . '-' . substr($sig, 0, 4) . '-' . substr($sig, 4, 4) . '-' . substr($sig, 8, 4);
+        if (hash_equals($expected, $key)) {
+            return ['plan' => 's7studio', 'exp_tag' => $expTag];
+        }
+        return null;
+    }
 
     if ($prefix === 'DSK1') {
         // Основной формат DrillSim — используем готовую проверку из license.php
@@ -289,8 +306,8 @@ switch ($action) {
         if ($hwid === '') {
             licJson(['ok' => false, 'error' => 'HWID обязателен'], 400);
         }
-        if (!preg_match('/^(DSK1-|S7K1-|HYDK1-)/', $key)) {
-            licJson(['ok' => false, 'error' => 'Некорректный формат ключа (DSK1-, S7K1- или HYDK1-)'], 400);
+        if (!preg_match('/^(DSK1-|S7K1-|HYDK1-|S7TD-)/', $key)) {
+            licJson(['ok' => false, 'error' => 'Некорректный формат ключа (DSK1-, S7K1-, HYDK1- или S7TD-)'], 400);
         }
 
         try {
